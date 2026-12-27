@@ -1,4 +1,4 @@
-import {handwriting} from './handwriting.js?v=2';
+import {handwriting} from './handwriting.js?v=3';
 const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const base=document.body.dataset.base||'', isStatic=document.body.dataset.static==='true',preview=location.pathname.endsWith('/preview');
 const asset=url=>url?.startsWith('/')?base+url:url;
@@ -6,7 +6,7 @@ const localUrl=section=>`${base}/#${section}`;
 const projectUrl=id=>isStatic?`${base}/?project=${encodeURIComponent(id)}`:`/projects/${encodeURIComponent(id)}`;
 function el(tag,className,text){const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n}
 function link(text,href,className='text-link'){const a=el('a',className,text);a.href=href;return a}
-let site,animations=[],reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let site,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let theme;try{theme=localStorage.getItem('portfolio-theme')}catch{}if(!theme)theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 function setTheme(){document.documentElement.dataset.theme=theme;$('.theme-toggle').setAttribute('aria-label',`Switch to ${theme==='light'?'dark':'light'} mode`);$('meta[name=theme-color]').content=theme==='light'?'#f7f7f5':'#1e1e1e'}setTheme();
 $('.theme-toggle').onclick=()=>{theme=theme==='light'?'dark':'light';try{localStorage.setItem('portfolio-theme',theme)}catch{}if(document.startViewTransition&&!reduced)document.startViewTransition(setTheme);else setTheme()};
@@ -74,7 +74,6 @@ try{
  renderHome();
  if(preview){const banner=el('div','preview-banner','Private draft preview — changes are not public until published.');document.body.prepend(banner)}
  const projectId=new URLSearchParams(location.search).get('project')||location.pathname.match(/\/projects\/([^/]+)/)?.[1];if(projectId)await renderProject(decodeURIComponent(projectId));
- animations=$$('.handwriting').map(svg=>handwriting(svg,(svg.dataset.words||'').split('|'),svg.hasAttribute('data-signature')));
- $('.motion-toggle').onclick=()=>{const paused=!animations[0].paused;animations.forEach(a=>a.pause(paused));$('.motion-toggle').textContent=paused?'▶':'Ⅱ';$('.motion-toggle').setAttribute('aria-label',paused?'Play animations':'Pause animations')};if(reduced){$('.motion-toggle').textContent='▶';$('.motion-toggle').setAttribute('aria-label','Play animations')}
+ $$('.handwriting').forEach(svg=>handwriting(svg,(svg.dataset.words||'').split('|'),svg.hasAttribute('data-signature')));
  observe();if(location.hash){requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}))}
 }catch(e){$('#site-status').textContent=e.message;observe()}

@@ -21,7 +21,7 @@ const ns='http://www.w3.org/2000/svg';
  };
 
 export function handwriting(svg,words,signature=false){
- let index=0,elapsed=0,previous=0,visible=false,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,animations=[],drawEnd=0;
+ let index=0,elapsed=0,previous=0,visible=false,paused=false,animations=[],drawEnd=0;
  function path(d,delay,duration,transform=''){
   const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('pathLength','1');p.style.strokeDasharray='1 1';if(transform)p.setAttribute('transform',transform);svg.append(p);
   const a=p.animate([{strokeDashoffset:1,opacity:0,offset:0},{strokeDashoffset:.98,opacity:1,offset:.03},{strokeDashoffset:0,opacity:1,offset:1}],{duration,delay,fill:'both',easing:'cubic-bezier(.25,.08,.35,1)'});a.pause();animations.push(a);
