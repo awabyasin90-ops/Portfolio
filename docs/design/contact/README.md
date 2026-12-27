@@ -1,25 +1,13 @@
-# Contact — simple and honest
+# Contact — established account and honest confirmation
 
-Status: implemented foundation, 28 December 2026. User approvals in the conversation supersede the historical reference brief.
+Email: awab.yasin.eng@gmail.com. Location: Istanbul, Turkey.
 
-## Agreed design
+The heading and contact details follow the old portfolio. Its existing Formspree ID, `mzezdevo`, is reused on both GitHub Pages and the Python preview. The ID is public routing information, not an API secret. The receiving account is managed in Formspree; changing the displayed email alone does not change its recipient.
 
-Email, LinkedIn and GitHub links, plus a short contact form. The Python deployment stores submissions in the private inbox. GitHub Pages opens a prepared email draft, with explicit wording.
+The owner can edit the Formspree ID in the private Profile editor. Submissions send name, email and message directly to Formspree using JSON. The button disables while pending; errors preserve the visitor’s text. Only a successful response resets the form and draws the red, underlined “Submitted” once. A visible note explains third-party processing. No live test message was sent during implementation.
 
-## Content and behavior
+If the ID is removed, Python falls back to its private inbox and GitHub Pages clearly opens an email draft instead. External Formspree submissions are managed in that account, not duplicated into the local inbox. Formspree account limits, spam filtering and recipient verification still apply.
 
-Never pretend the static site sent email. The user sends the draft in their email application. Python form uses server validation, a honeypot and rate limits. Message deletion is explicit.
+References: user-approved old portfolio Contact page; [Formspree AJAX guide](https://help.formspree.io/articles/building-your-form/submit-forms-with-javascript-ajax/); [History of Software Design](https://historyofsoftware.org/) for the handwritten confirmation idea.
 
-## References
-
-User-approved old portfolio Contact page; R10 simple professional ending.
-
-Reference sites are inspiration. Their text, identity, assets and project results are not portfolio content. Screenshots are not stored as assets.
-
-## Implementation
-
-app/main.py; app/static/app.js; app/static/admin.js
-
-## Boundaries and next content
-
-GitHub Pages has no Python backend. A separately hosted Python deployment can receive inbox messages.
+Implementation: app/static/contact.js, app/static/handwriting.js, app/static/app.js, app/templates/index.html. Reference screenshots are not stored as assets.

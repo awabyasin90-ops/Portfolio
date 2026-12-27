@@ -1,1 +1,14 @@
-{"name":"awab-portfolio","private":true,"version":"1.0.0","type":"module","scripts":{"build":"node scripts/build.mjs","check":"node --check app/static/app.js && node --check app/static/admin.js && node --check app/static/handwriting.js && node --check app/static/experiments.js"},"dependencies":{"three":"0.180.0"}}
+{
+  "name": "awab-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check app/static/app.js && node --check app/static/admin.js && node --check app/static/handwriting.js && node --check app/static/experiments.js && node --check app/static/contact.js && node --check app/static/motion.js",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  }
+}

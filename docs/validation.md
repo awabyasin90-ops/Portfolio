@@ -10,3 +10,7 @@
 - GitHub deployment requires authenticated repository write access and Pages enabled. Local tests do not establish a successful remote deployment.
 
 Actual CAD, videos and publications were not supplied; their real project content has not been validated. The generic motion model is illustrative only.
+
+## Contact and motion update
+
+Seven JavaScript checks cover Formspree request construction, success-only handwriting, error preservation, honeypot filtering, theme origin/reduced motion, scroll assembly reversal, and restored handwriting cadence. External sends are mocked: the Formspree account recipient and actual inbox delivery are not independently verified. The public form ID matches the old portfolio.

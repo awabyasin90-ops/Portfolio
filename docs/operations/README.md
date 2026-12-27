@@ -41,7 +41,7 @@ In Settings → Pages choose **GitHub Actions**. The workflow builds dependencie
 
 The artifact includes only the public website, published content and referenced public media. The admin, Python source, inbox, passwords and drafts are not in the artifact. Source code itself is in the user's existing public repository.
 
-Pages is static: contact uses an explicitly labelled email draft; it does not submit messages to the local inbox. `/admin` is local/Python-hosted only. Static case studies use `?project=slug`, avoiding fragile client-side path routing.
+Pages is static: contact uses the existing Formspree form (`mzezdevo`) to submit directly. Those messages are managed in Formspree, not the local inbox. Removing the Formspree ID enables a clearly labelled email-draft fallback on Pages and the private inbox on Python. `/admin` is local/Python-hosted only. Static case studies use `?project=slug`, avoiding fragile client-side path routing.
 
 Local artifact verification:
 

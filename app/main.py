@@ -95,7 +95,7 @@ async def security(request:Request,call_next):
     response.headers['Referrer-Policy']='strict-origin-when-cross-origin'
     response.headers['X-Frame-Options']='DENY'
     response.headers['Permissions-Policy']='camera=(), microphone=(), geolocation=()'
-    response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self' 'sha256-S5KHZ7Ykplaceholder'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+    response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self' 'sha256-S5KHZ7Ykplaceholder'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://formspree.io; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
     # The import map is the only inline script; authorize its exact bytes.
     response.headers['Content-Security-Policy']=response.headers['Content-Security-Policy'].replace('sha256-S5KHZ7Ykplaceholder','sha256-'+IMPORT_HASH)
     if request.url.path.startswith(('/api/','/admin','/lab','/preview')):response.headers['Cache-Control']='no-store'
@@ -145,6 +145,8 @@ def validate_content(content):
     if not isinstance(content['profile'],dict) or not isinstance(content['settings'],dict):raise HTTPException(422,'Invalid profile or settings.')
     for field in ('name','headline','intro','about','email'):
         if not isinstance(content['profile'].get(field),str):raise HTTPException(422,'Profile fields must be text.')
+    form_id=content['profile'].get('formspree_id','')
+    if not isinstance(form_id,str) or (form_id and not re.fullmatch(r'[a-zA-Z0-9]{6,32}',form_id)):raise HTTPException(422,'Invalid Formspree form ID.')
     for collection in ('projects','skills','courses'):
         if not isinstance(content[collection],list) or len(content[collection])>200:raise HTTPException(422,'Invalid collection.')
         ids=set()

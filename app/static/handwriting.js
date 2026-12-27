@@ -1,5 +1,9 @@
 const ns='http://www.w3.org/2000/svg';
  const glyph={
+ S:{w:37,p:['M33 20 C16 4 -4 25 15 36 C43 48 27 73 3 57']},
+ u:{w:29,p:['M6 37 Q-2 67 13 61 Q24 54 24 37 Q19 60 28 61']},
+ m:{w:43,p:['M4 61 L7 37 L5 52 Q17 27 20 40 L19 59 Q31 28 37 40 Q39 47 36 60']},
+ d:{w:30,p:['M24 39 C9 29 0 51 8 60 C21 69 25 43 24 39','M25 16 Q18 51 27 61']},
  A:{w:39,p:['M2 61 Q15 35 29 14 Q29 39 36 61','M10 44 Q22 39 36 40']},
  D:{w:39,p:['M6 16 Q5 39 5 61','M7 16 C44 7 46 64 7 61']},
  I:{w:23,p:['M3 17 Q13 15 22 16','M13 17 Q10 39 11 61','M2 62 Q12 60 22 61']},
@@ -20,8 +24,9 @@ const ns='http://www.w3.org/2000/svg';
  t:{w:23,p:['M14 20 Q5 47 8 59 Q11 65 21 58','M3 35 Q12 33 22 34']}
  };
 
-export function handwriting(svg,words,signature=false){
- let index=0,elapsed=0,previous=0,visible=false,paused=false,animations=[],drawEnd=0;
+export function handwriting(svg,words,signature=false,options={}){
+ let index=0,elapsed=0,previous=0,visible=false,paused=false,animations=[],drawEnd=0,frameId=0,destroyed=false;
+ const once=signature||options.once;
  function path(d,delay,duration,transform=''){
   const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('pathLength','1');p.style.strokeDasharray='1 1';if(transform)p.setAttribute('transform',transform);svg.append(p);
   const a=p.animate([{strokeDashoffset:1,opacity:0,offset:0},{strokeDashoffset:.98,opacity:1,offset:.03},{strokeDashoffset:0,opacity:1,offset:1}],{duration,delay,fill:'both',easing:'cubic-bezier(.25,.08,.35,1)'});a.pause();animations.push(a);
@@ -29,16 +34,16 @@ export function handwriting(svg,words,signature=false){
  function build(){
   animations.forEach(a=>a.cancel());animations=[];svg.replaceChildren();
   const text=signature?'Awab Yasin':words[index],width=[...text].reduce((n,c)=>n+(c===' '?25:(glyph[c]?.w||28)+6),0)-6;
-  let x=signature?(440-width-57)/2:10,t=signature?160:80;const first=x;
-  for(const c of text){if(c===' '){x+=25;t+=signature?100:60;continue}const g=glyph[c];if(!g)continue;const span=signature?(c===c.toUpperCase()?410:300):(c===c.toUpperCase()?230:170);g.p.forEach((d,j)=>path(d,t+j*span/g.p.length,span/g.p.length,`translate(${x} 4)`));x+=g.w+6;t+=span+(signature?38:20)}
-  const underlineDelay=signature?130:70,underlineDuration=signature?650:350;
+  let x=signature?(440-width-57)/2:10,t=160;const first=x;
+  for(const c of text){if(c===' '){x+=25;t+=100;continue}const g=glyph[c];if(!g)continue;const span=c===c.toUpperCase()?410:300;g.p.forEach((d,j)=>path(d,t+j*span/g.p.length,span/g.p.length,`translate(${x} 4)`));x+=g.w+6;t+=span+38}
+  const underlineDelay=130,underlineDuration=650;
   x-=6;path(`M${first+8} 99 Q${first+width*.46} 87 ${x+2} 91`,t+underlineDelay,underlineDuration);drawEnd=t+underlineDelay+underlineDuration;
   if(signature){const start=t+720;path(`M${x+24} 49 l.6 -.6`,start,110);path(`M${x+44} 46 l.6 -.6`,start+130,110);path(`M${x+16} 62 C${x+24} 77 ${x+46} 76 ${x+53} 57`,start+260,460);drawEnd=Math.max(drawEnd,start+720)}
   if(paused)elapsed=drawEnd;
  }
  build();
  const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting&&!visible){elapsed=paused?drawEnd:0;previous=0}visible=entry.isIntersecting},{threshold:.35});observer.observe(svg);
- function tick(now){if(visible&&!document.hidden&&!paused){if(previous)elapsed+=Math.min(now-previous,80);if(!signature&&elapsed>drawEnd+1150){elapsed=0;index=(index+1)%words.length;build()}}previous=now;animations.forEach(a=>a.currentTime=elapsed);svg.style.opacity=!signature&&!paused&&elapsed>drawEnd+900?Math.max(0,1-(elapsed-drawEnd-900)/250):1;requestAnimationFrame(tick)}
- requestAnimationFrame(tick);
- return {pause(value){paused=value;if(paused){elapsed=drawEnd}else{elapsed=0;previous=0}},replay(){elapsed=0;paused=false;previous=0},get paused(){return paused}};
+ function tick(now){if(destroyed)return;if(visible&&!document.hidden&&!paused){if(previous)elapsed+=Math.min(now-previous,80);if(!once&&elapsed>7100){elapsed=0;index=(index+1)%words.length;build()}}previous=now;animations.forEach(a=>a.currentTime=elapsed);svg.style.opacity=!once&&!paused&&elapsed>6500?Math.max(0,1-(elapsed-6500)/300):1;frameId=requestAnimationFrame(tick)}
+ frameId=requestAnimationFrame(tick);
+ return {destroy(){destroyed=true;cancelAnimationFrame(frameId);observer.disconnect();animations.forEach(a=>a.cancel())},pause(value){paused=value;if(paused){elapsed=drawEnd}else{elapsed=0;previous=0}},replay(){elapsed=0;paused=false;previous=0},get paused(){return paused}};
 }

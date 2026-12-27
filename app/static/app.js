@@ -1,4 +1,6 @@
-import {handwriting} from './handwriting.js?v=3';
+import {setupContact} from './contact.js?v=1';
+import {transitionTheme,setupAssemblyScroll} from './motion.js?v=1';
+import {handwriting} from './handwriting.js?v=4';
 const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const base=document.body.dataset.base||'', isStatic=document.body.dataset.static==='true',preview=location.pathname.endsWith('/preview');
 const asset=url=>url?.startsWith('/')?base+url:url;
@@ -9,7 +11,7 @@ function link(text,href,className='text-link'){const a=el('a',className,text);a.
 let site,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let theme;try{theme=localStorage.getItem('portfolio-theme')}catch{}if(!theme)theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 function setTheme(){document.documentElement.dataset.theme=theme;$('.theme-toggle').setAttribute('aria-label',`Switch to ${theme==='light'?'dark':'light'} mode`);$('meta[name=theme-color]').content=theme==='light'?'#f7f7f5':'#1e1e1e'}setTheme();
-$('.theme-toggle').onclick=()=>{theme=theme==='light'?'dark':'light';try{localStorage.setItem('portfolio-theme',theme)}catch{}if(document.startViewTransition&&!reduced)document.startViewTransition(setTheme);else setTheme()};
+$('.theme-toggle').onclick=()=>{theme=theme==='light'?'dark':'light';try{localStorage.setItem('portfolio-theme',theme)}catch{}transitionTheme($('.theme-toggle'),setTheme,reduced)};
 const sidebar=$('.sidebar'),pin=$('.sidebar-pin');function syncNavigation(){sidebar.inert=matchMedia('(max-width:760px)').matches&&!sidebar.classList.contains('pinned')}syncNavigation();window.addEventListener('resize',syncNavigation);pin.onclick=()=>{const open=sidebar.classList.toggle('pinned');syncNavigation();pin.setAttribute('aria-expanded',open);pin.setAttribute('aria-label',open?'Minimize navigation':'Keep navigation expanded')};
 const mobile=el('button','mobile-menu','☰');mobile.setAttribute('aria-label','Open navigation');mobile.setAttribute('aria-expanded','false');document.body.append(mobile);mobile.onclick=()=>{pin.click();mobile.setAttribute('aria-expanded',sidebar.classList.contains('pinned'));mobile.setAttribute('aria-label',sidebar.classList.contains('pinned')?'Close navigation':'Open navigation')};
 const mobileStyle=document.createElement('style');mobileStyle.textContent='@media(min-width:761px){.mobile-menu{display:none}}';document.head.append(mobileStyle);
@@ -49,8 +51,8 @@ function renderHome(){
  renderCourses();$$('[data-course]').forEach(b=>{b.onclick=()=>renderCourses(b.dataset.course);b.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const tabs=$$('[data-course]'),i=(tabs.indexOf(b)+(e.key==='ArrowRight'?1:2))%3;tabs[i].click();tabs[i].focus()}}});
  for(const name of ['skills','courses'])if(site.settings[`show_${name}`]===false){$('#'+name).hidden=true;$$(`[data-section=${name}]`).forEach(n=>n.hidden=true)}
  $('#contact-form').hidden=site.settings.contact_form===false;
- if(isStatic){$('#contact-form button').textContent='Open email draft';$('.form-note').textContent='Opens your email app with this message. Nothing is submitted until you send it.'}
- $('#contact-form').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,data=Object.fromEntries(new FormData(form)),status=$('.form-status',form),button=$('button',form);if(isStatic){location.href=`mailto:${site.profile.email}?subject=${encodeURIComponent('Portfolio enquiry from '+data.name)}&body=${encodeURIComponent(data.message+'\n\n'+data.name+'\n'+data.email)}`;status.textContent='Your email app will open. Send the draft there to contact me.';return}button.disabled=true;status.textContent='Sending…';try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await r.json();if(!r.ok)throw Error(typeof result.detail==='string'?result.detail:'Please check your message and email.');status.textContent='Thank you. Your message is in my portfolio inbox.';form.reset()}catch(e){status.textContent=e.message}finally{button.disabled=false}};
+ setupContact($('#contact-form'),site.profile,{isStatic});
+ setupAssemblyScroll($('.assembly-story'),reduced);
 }
 const chapters=[['problem','Why this project exists'],['research','Research & reasoning'],['design','Design & build'],['architecture','System architecture'],['simulation','Simulation & experiments'],['results','Results & validation'],['operation','Using the system'],['reflection','Lessons & next iteration']];
 async function renderProject(id){
@@ -74,6 +76,6 @@ try{
  renderHome();
  if(preview){const banner=el('div','preview-banner','Private draft preview — changes are not public until published.');document.body.prepend(banner)}
  const projectId=new URLSearchParams(location.search).get('project')||location.pathname.match(/\/projects\/([^/]+)/)?.[1];if(projectId)await renderProject(decodeURIComponent(projectId));
- $$('.handwriting').forEach(svg=>handwriting(svg,(svg.dataset.words||'').split('|'),svg.hasAttribute('data-signature')));
+ $$('.handwriting:not(.submission-writing)').forEach(svg=>handwriting(svg,(svg.dataset.words||'').split('|'),svg.hasAttribute('data-signature')));
  observe();if(location.hash){requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}))}
 }catch(e){$('#site-status').textContent=e.message;observe()}
