@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+.local/
+*.sqlite3*
+.env
+node_modules/
+app/static/vendor/
+.DS_Store
+
+dist/

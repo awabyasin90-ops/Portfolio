@@ -1,0 +1,80 @@
+import {handwriting} from './handwriting.js?v=1';
+const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
+const base=document.body.dataset.base||'', isStatic=document.body.dataset.static==='true',preview=location.pathname.endsWith('/preview');
+const asset=url=>url?.startsWith('/')?base+url:url;
+const localUrl=section=>`${base}/#${section}`;
+const projectUrl=id=>isStatic?`${base}/?project=${encodeURIComponent(id)}`:`/projects/${encodeURIComponent(id)}`;
+function el(tag,className,text){const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n}
+function link(text,href,className='text-link'){const a=el('a',className,text);a.href=href;return a}
+let site,animations=[],reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let theme;try{theme=localStorage.getItem('portfolio-theme')}catch{}if(!theme)theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+function setTheme(){document.documentElement.dataset.theme=theme;$('.theme-toggle').setAttribute('aria-label',`Switch to ${theme==='light'?'dark':'light'} mode`);$('meta[name=theme-color]').content=theme==='light'?'#f7f7f5':'#1e1e1e'}setTheme();
+$('.theme-toggle').onclick=()=>{theme=theme==='light'?'dark':'light';try{localStorage.setItem('portfolio-theme',theme)}catch{}if(document.startViewTransition&&!reduced)document.startViewTransition(setTheme);else setTheme()};
+const sidebar=$('.sidebar'),pin=$('.sidebar-pin');function syncNavigation(){sidebar.inert=matchMedia('(max-width:760px)').matches&&!sidebar.classList.contains('pinned')}syncNavigation();window.addEventListener('resize',syncNavigation);pin.onclick=()=>{const open=sidebar.classList.toggle('pinned');syncNavigation();pin.setAttribute('aria-expanded',open);pin.setAttribute('aria-label',open?'Minimize navigation':'Keep navigation expanded')};
+const mobile=el('button','mobile-menu','☰');mobile.setAttribute('aria-label','Open navigation');mobile.setAttribute('aria-expanded','false');document.body.append(mobile);mobile.onclick=()=>{pin.click();mobile.setAttribute('aria-expanded',sidebar.classList.contains('pinned'));mobile.setAttribute('aria-label',sidebar.classList.contains('pinned')?'Close navigation':'Open navigation')};
+const mobileStyle=document.createElement('style');mobileStyle.textContent='@media(min-width:761px){.mobile-menu{display:none}}';document.head.append(mobileStyle);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){sidebar.classList.remove('pinned');syncNavigation();pin.setAttribute('aria-expanded','false');mobile.setAttribute('aria-expanded','false')}});
+$$('a[href^="/#"]').forEach(a=>a.href=localUrl(a.hash.slice(1)));
+$$('.sidebar nav a').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=760){sidebar.classList.remove('pinned');syncNavigation();pin.setAttribute('aria-expanded','false');mobile.setAttribute('aria-expanded','false')}}));
+$$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
+function observe(){
+ const io=new IntersectionObserver(entries=>entries.forEach(e=>{e.target.classList.toggle('is-visible',e.isIntersecting)}),{threshold:.07});$$('.reveal').forEach(n=>io.observe(n));
+ const navObserver=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){$$('[data-section]').forEach(a=>{const active=a.dataset.section===e.target.id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}},{rootMargin:'-20% 0px -55% 0px'});$$('main section[id]').forEach(n=>navObserver.observe(n));
+ if(!reduced)document.body.classList.add('motion-ready');
+}
+if(matchMedia('(pointer:fine)').matches&&!reduced){document.addEventListener('pointermove',e=>{const halo=$('.cursor-halo');halo.style.left=e.clientX+'px';halo.style.top=e.clientY+'px';const card=e.target.closest('.spotlight');if(card){const r=card.getBoundingClientRect();card.style.setProperty('--x',e.clientX-r.left+'px');card.style.setProperty('--y',e.clientY-r.top+'px')}})}
+function tags(items){const list=el('div','small-tags');for(const t of items||[])list.append(el('span','',t));return list}
+function renderProjects(filter='All'){
+ const grid=$('#project-grid');grid.replaceChildren();const all=site.projects.filter(p=>p.visible!==false),projects=all.filter(p=>filter==='All'||p.tags?.includes(filter));$('.empty-project').hidden=all.length>0;
+ for(const p of projects){const card=el('article','project-card spotlight');if(p.image){const image=el('img');image.src=asset(p.image);image.alt=p.image_alt||p.title;image.loading='lazy';card.append(image)}card.append(el('span','eyebrow',p.status||'PROJECT'),el('h3','',p.title),el('p','',p.summary||''),tags(p.tags));if(p.hours)card.append(el('p','project-time',`${Number(p.hours).toLocaleString()} hours invested`));card.append(link('View full project',projectUrl(p.id),'button'));grid.append(card)}
+ if(all.length&&!projects.length)grid.append(el('p','empty-course','No projects match this filter.'));
+}
+function renderCourses(status='Current'){
+ $$('#course-tabs button').forEach(b=>{$('span',b).textContent=site.courses.filter(c=>c.status===b.dataset.course&&c.visible!==false).length;b.setAttribute('aria-selected',b.dataset.course===status);b.tabIndex=b.dataset.course===status?0:-1});
+ const list=$('#course-list');list.replaceChildren();const courses=site.courses.filter(c=>c.status===status&&c.visible!==false);
+ if(!courses.length){list.append(el('p','empty-course',`No ${status.toLowerCase()} courses listed yet. This space will grow with my learning.`));return}
+ for(const c of courses){const row=el('article','course-row'),body=el('div');body.append(el('h3','',c.title),el('p','',[c.provider,c.date].filter(Boolean).join(' · ')));row.append(body);if(c.url){const a=link(status==='Completed'?'View certificate':'View course',c.url);a.target='_blank';a.rel='noreferrer';row.append(a)}list.append(row)}
+}
+function renderHome(){
+ $$('[data-field]').forEach(n=>n.textContent=site.profile[n.dataset.field]||'');
+ const names=site.profile.name.split(' '), heading=$('.hero h1');heading.replaceChildren(document.createTextNode(names.shift()||'Awab'),el('br'),document.createTextNode(names.join(' ')||'Yasin'),el('span','red','.'));$('.footer-name').replaceChildren(document.createTextNode(site.profile.name),el('span','red','.'));$('.brand .side-label').replaceChildren(document.createTextNode(site.profile.name),el('small','','Engineering, connected.'));$('.side-portrait>span').replaceChildren(document.createTextNode(site.profile.name),el('small','',site.profile.role));$('[data-employment]').textContent=`${site.profile.role} · ${site.profile.organization}`;
+ $('.hero .eyebrow').lastChild.textContent=` ${site.profile.role} · ${site.profile.organization}`;
+ $$('[data-portrait],.side-portrait img').forEach(n=>n.src=asset(site.profile.portrait));
+ $$('[data-social]').forEach(n=>{n.href=site.profile[n.dataset.social]||'#';if(!site.profile[n.dataset.social])n.hidden=true});
+ const email=$('[data-email]');email.textContent=site.profile.email;email.href='mailto:'+site.profile.email;
+ if(site.profile.hero_video){const video=el('video','case-video');video.src=asset(site.profile.hero_video);video.controls=true;video.loop=true;video.muted=true;video.playsInline=true;video.preload='metadata';video.setAttribute('aria-label','Project film');$('.portrait-frame').replaceChildren(video)}
+ const filters=$('#project-filters'),all=site.projects.filter(p=>p.visible!==false);filters.hidden=!all.length;
+ for(const tag of ['All',...new Set(all.flatMap(p=>p.tags||[]))]){const b=el('button','',tag);b.setAttribute('aria-pressed',tag==='All');b.onclick=()=>{$$('button',filters).forEach(n=>n.setAttribute('aria-pressed',n===b));renderProjects(tag)};filters.append(b)}renderProjects();
+ const icons=['⌘','◎','⌁'];site.skills.filter(s=>s.visible!==false).forEach((s,i)=>{const card=el('article','skill-card spotlight');card.append(el('span','skill-icon',icons[i%icons.length]),el('h3','',s.title),el('p','',s.description));const items=el('div','skill-items');s.items.forEach(t=>items.append(el('span','',t)));card.append(items);$('#skills-grid').append(card)});
+ renderCourses();$$('[data-course]').forEach(b=>{b.onclick=()=>renderCourses(b.dataset.course);b.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const tabs=$$('[data-course]'),i=(tabs.indexOf(b)+(e.key==='ArrowRight'?1:2))%3;tabs[i].click();tabs[i].focus()}}});
+ for(const name of ['skills','courses'])if(site.settings[`show_${name}`]===false){$('#'+name).hidden=true;$$(`[data-section=${name}]`).forEach(n=>n.hidden=true)}
+ $('#contact-form').hidden=site.settings.contact_form===false;
+ if(isStatic){$('#contact-form button').textContent='Open email draft';$('.form-note').textContent='Opens your email app with this message. Nothing is submitted until you send it.'}
+ $('#contact-form').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,data=Object.fromEntries(new FormData(form)),status=$('.form-status',form),button=$('button',form);if(isStatic){location.href=`mailto:${site.profile.email}?subject=${encodeURIComponent('Portfolio enquiry from '+data.name)}&body=${encodeURIComponent(data.message+'\n\n'+data.name+'\n'+data.email)}`;status.textContent='Your email app will open. Send the draft there to contact me.';return}button.disabled=true;status.textContent='Sending…';try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await r.json();if(!r.ok)throw Error(typeof result.detail==='string'?result.detail:'Please check your message and email.');status.textContent='Thank you. Your message is in my portfolio inbox.';form.reset()}catch(e){status.textContent=e.message}finally{button.disabled=false}};
+}
+const chapters=[['problem','Why this project exists'],['research','Research & reasoning'],['design','Design & build'],['architecture','System architecture'],['simulation','Simulation & experiments'],['results','Results & validation'],['operation','Using the system'],['reflection','Lessons & next iteration']];
+async function renderProject(id){
+ $('#home-content').hidden=true;const article=$('#project-detail');article.hidden=false;const p=site.projects.find(p=>p.id===id&&p.visible!==false);
+ article.append(link('All projects',localUrl('projects')));
+ if(!p){article.append(el('h1','project-detail-title','Project not found.'),el('p','project-lead','This project may be unpublished.'));document.title='Project not found — Awab Yasin';return}
+ document.title=p.title+' — Awab Yasin';article.append(el('p','eyebrow',p.status||'PROJECT'),el('h1','project-detail-title',p.title),el('p','project-lead',p.summary||''),tags(p.tags));
+ const meta=[p.contribution&&'Contribution: '+p.contribution,p.duration&&'Duration: '+p.duration,p.hours&&`${p.hours} hours invested`].filter(Boolean);article.append(el('p','project-time',meta.join(' · ')));
+ if(p.image){const img=el('img','project-cover');img.src=asset(p.image);img.alt=p.image_alt||p.title;article.append(img)}
+ if(p.model){const section=el('section','case-section');section.append(el('h2','','Explore the assembly'));const mount=el('div','model-mount');section.append(mount);article.append(section);const {modelViewer}=await import('./experiments.js');modelViewer(mount,asset(p.model))}
+ if(p.enable_demo){const section=el('section','case-section');section.append(el('h2','','Try the motion'),el('p','','Illustrative differential-drive model. Ideal motion, no slip or collision physics; this is not measured project performance.'));const mount=el('div');section.append(mount);article.append(section);const {driveDemo}=await import('./experiments.js');driveDemo(mount)}
+ for(const [key,title] of chapters){if(!p[key])continue;const section=el('section','case-section reveal');section.append(el('h2','',title),el('p','',p[key]));article.append(section)}
+ if(p.video){const section=el('section','case-section');section.append(el('h2','','From idea to system'));const v=el('video','case-video');v.src=asset(p.video);v.controls=true;v.playsInline=true;v.preload='metadata';section.append(v);article.append(section)}
+ if(p.notes?.length){const section=el('section','case-section');section.append(el('h2','','Field notes'));for(const note of p.notes){const d=el('details','notes-disclosure');d.append(el('summary','',note.title),el('p','',note.body));section.append(d)}article.append(section)}
+ if(p.gallery?.length){const section=el('section','case-section');section.append(el('h2','','Media & working views'));const grid=el('div','case-gallery');for(const media of p.gallery){const fig=el('figure'),img=el('img');img.src=asset(media.image);img.alt=media.caption||p.title;img.loading='lazy';fig.append(img,el('figcaption','',media.caption));grid.append(fig)}section.append(grid);article.append(section)}
+ if(p.document){const section=el('section','case-section');section.append(el('h2','','Drawings & documentation'),el('p','','Open the document to inspect drawings, dimensions and technical notes.'));const a=link('Open document',asset(p.document),'button');a.target='_blank';a.rel='noreferrer';section.append(a);article.append(section)}
+ if(p.github){const a=link('View repository',p.github,'button');a.target='_blank';a.rel='noreferrer';article.append(a)}article.append(el('div','case-section'),link('Let’s talk about this project',localUrl('contact'),'button solid'));
+}
+try{
+ const response=await fetch(preview?'/api/admin/content':isStatic?base+'/content.json':'/api/site');if(!response.ok)throw Error('Unable to load portfolio content. Please refresh.');site=await response.json();
+ renderHome();
+ if(preview){const banner=el('div','preview-banner','Private draft preview — changes are not public until published.');document.body.prepend(banner)}
+ const projectId=new URLSearchParams(location.search).get('project')||location.pathname.match(/\/projects\/([^/]+)/)?.[1];if(projectId)await renderProject(decodeURIComponent(projectId));
+ animations=$$('.handwriting').map(svg=>handwriting(svg,(svg.dataset.words||'').split('|'),svg.hasAttribute('data-signature')));
+ $('.motion-toggle').onclick=()=>{const paused=!animations[0].paused;animations.forEach(a=>a.pause(paused));$('.motion-toggle').textContent=paused?'▶':'Ⅱ';$('.motion-toggle').setAttribute('aria-label',paused?'Play animations':'Pause animations')};if(reduced){$('.motion-toggle').textContent='▶';$('.motion-toggle').setAttribute('aria-label','Play animations')}
+ observe();if(location.hash){requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}))}
+}catch(e){$('#site-status').textContent=e.message;observe()}

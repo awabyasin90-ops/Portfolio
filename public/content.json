@@ -1,0 +1,59 @@
+{
+  "profile": {
+    "name": "Awab Yasin",
+    "role": "R&D Engineering Intern",
+    "organization": "Okan OPİNA",
+    "headline": "Bridging the gap between hardware and software.",
+    "intro": "Autonomous vehicles, ADAS and robotics. Connecting physical systems with intelligent software through ROS 2, computer vision, C++ and Python.",
+    "about": "I work at the intersection of hardware and software. As an R&D Engineering Intern at Okan OPİNA, my focus is autonomous vehicles, ADAS and robotics. I use ROS 2, computer vision, C++ and Python to connect sensing, software and physical systems.",
+    "email": "awab.yasin.eng@gmail.com",
+    "location": "Istanbul, Turkey",
+    "linkedin": "https://www.linkedin.com/in/awabyasin/",
+    "github": "https://github.com/awabyasin90-ops",
+    "portrait": "/static/awab-yasin.webp",
+    "hero_video": "",
+    "titles": [
+      "Design",
+      "Developer",
+      "Innovation"
+    ]
+  },
+  "skills": [
+    {
+      "id": "systems",
+      "title": "Systems & robotics",
+      "description": "Where the physical and digital meet.",
+      "items": [
+        "ROS 2",
+        "Robotics",
+        "Hardware–software integration"
+      ]
+    },
+    {
+      "id": "perception",
+      "title": "Autonomous systems",
+      "description": "Understanding the world around a machine.",
+      "items": [
+        "Autonomous vehicles",
+        "ADAS",
+        "Computer vision"
+      ]
+    },
+    {
+      "id": "software",
+      "title": "Software & computation",
+      "description": "Turning ideas into working systems.",
+      "items": [
+        "C++",
+        "Python"
+      ]
+    }
+  ],
+  "projects": [],
+  "courses": [],
+  "settings": {
+    "show_courses": true,
+    "show_skills": true,
+    "contact_form": true
+  }
+}

@@ -1,0 +1,43 @@
+const ns='http://www.w3.org/2000/svg';
+ const glyph={
+ A:{w:39,p:['M2 61 Q15 35 29 14 Q29 39 36 61','M10 44 Q22 39 36 40']},
+ D:{w:39,p:['M6 16 Q5 39 5 61','M7 16 C44 7 46 64 7 61']},
+ I:{w:23,p:['M3 17 Q13 15 22 16','M13 17 Q10 39 11 61','M2 62 Q12 60 22 61']},
+ Y:{w:37,p:['M3 17 C2 54 22 44 32 15','M32 15 Q24 51 15 73 C11 82 4 85 1 79']},
+ a:{w:29,p:['M22 38 C8 29 0 50 7 59 C17 69 27 45 22 37 Q20 58 27 60']},
+ w:{w:38,p:['M3 38 C-1 69 12 65 18 41 C13 65 27 68 35 37']},
+ b:{w:29,p:['M5 60 Q5 33 11 15','M6 49 C17 30 31 38 25 53 C20 65 10 65 6 57']},
+ e:{w:26,p:['M4 47 C17 49 27 35 17 36 C4 35 -1 60 13 62 Q20 63 25 57']},
+ s:{w:25,p:['M23 39 C11 28 0 41 11 48 C28 57 19 70 3 59']},
+ i:{w:13,p:['M7 39 Q4 52 7 61','M8 26 L8.7 25.3']},
+ g:{w:28,p:['M23 39 C9 28 0 48 6 58 C16 70 27 44 23 37 Q24 61 18 76 C13 85 4 84 2 78']},
+ n:{w:30,p:['M4 60 Q4 46 7 37 L4 54 C15 29 29 31 25 50 Q23 59 28 61']},
+ v:{w:29,p:['M3 37 Q6 53 12 62 Q23 49 27 37']},
+ l:{w:17,p:['M10 15 Q3 41 6 58 Q8 64 15 59']},
+ o:{w:28,p:['M18 36 C5 31 -2 54 8 61 C21 70 33 37 18 36']},
+ p:{w:28,p:['M6 38 Q5 60 2 80','M6 47 C18 29 30 39 24 53 C18 65 9 61 6 56']},
+ r:{w:25,p:['M5 60 Q5 47 7 37 L5 51 C13 34 22 33 24 39']},
+ t:{w:23,p:['M14 20 Q5 47 8 59 Q11 65 21 58','M3 35 Q12 33 22 34']}
+ };
+
+export function handwriting(svg,words,signature=false){
+ let index=0,elapsed=0,previous=0,visible=false,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,animations=[];
+ function path(d,delay,duration,transform=''){
+  const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('pathLength','1');p.style.strokeDasharray='1 1';if(transform)p.setAttribute('transform',transform);svg.append(p);
+  const a=p.animate([{strokeDashoffset:1,opacity:0,offset:0},{strokeDashoffset:.98,opacity:1,offset:.03},{strokeDashoffset:0,opacity:1,offset:1}],{duration,delay,fill:'both',easing:'cubic-bezier(.25,.08,.35,1)'});a.pause();animations.push(a);
+ }
+ function build(){
+  animations.forEach(a=>a.cancel());animations=[];svg.replaceChildren();
+  const text=signature?'Awab Yasin':words[index],width=[...text].reduce((n,c)=>n+(c===' '?25:(glyph[c]?.w||28)+6),0)-6;
+  let x=signature?(440-width-57)/2:10,t=160;const first=x;
+  for(const c of text){if(c===' '){x+=25;t+=100;continue}const g=glyph[c];if(!g)continue;const span=c===c.toUpperCase()?410:300;g.p.forEach((d,j)=>path(d,t+j*span/g.p.length,span/g.p.length,`translate(${x} 4)`));x+=g.w+6;t+=span+38}
+  x-=6;path(`M${first+8} 99 Q${first+width*.46} 87 ${x+2} 91`,t+130,650);
+  if(signature){const start=t+720;path(`M${x+24} 49 l.6 -.6`,start,110);path(`M${x+44} 46 l.6 -.6`,start+130,110);path(`M${x+16} 62 C${x+24} 77 ${x+46} 76 ${x+53} 57`,start+260,460)}
+  if(paused)elapsed=5500;
+ }
+ build();
+ const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting&&!visible){elapsed=paused?5500:0;previous=0}visible=entry.isIntersecting},{threshold:.35});observer.observe(svg);
+ function tick(now){if(visible&&!document.hidden&&!paused){if(previous)elapsed+=Math.min(now-previous,80);if(!signature&&elapsed>7100){elapsed=0;index=(index+1)%words.length;build()}}previous=now;animations.forEach(a=>a.currentTime=elapsed);svg.style.opacity=!signature&&elapsed>6500?Math.max(0,1-(elapsed-6500)/300):1;requestAnimationFrame(tick)}
+ requestAnimationFrame(tick);
+ return {pause(value){paused=value;if(paused){elapsed=5500}else{elapsed=0;previous=0}},replay(){elapsed=0;paused=false;previous=0},get paused(){return paused}};
+}
