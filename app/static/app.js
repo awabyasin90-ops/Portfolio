@@ -1,4 +1,4 @@
-import {handwriting} from './handwriting.js?v=1';
+import {handwriting} from './handwriting.js?v=2';
 const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const base=document.body.dataset.base||'', isStatic=document.body.dataset.static==='true',preview=location.pathname.endsWith('/preview');
 const asset=url=>url?.startsWith('/')?base+url:url;
