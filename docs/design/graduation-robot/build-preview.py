@@ -111,21 +111,26 @@ def front_x(z): return 138+(112-z)*.44
 def front_strip(label, y0, y1, z0, z1):
     nose_surface(label, [[front_x(z0),y0,z0],[front_x(z0),y1,z0],
                          [front_x(z1),y1,z1],[front_x(z1),y0,z1]], (55,58,62))
-nose_surface('face-lower',[[front_x(94),-60,94],[front_x(94),60,94],
+nose_surface('face-lower',[[front_x(89),-60,89],[front_x(89),60,89],
                            [front_x(62),50,62],[front_x(62),-50,62]],(55,58,62))
-front_strip('face-upper',-60,60,104,112)
-front_strip('face-slot-left',-60,-17,94,104)
-front_strip('face-slot-right',17,60,94,104)
+front_strip('face-upper',-60,60,101,112)
+front_strip('face-slot-left',-60,-20.5,89,101)
+front_strip('face-slot-right',20.5,60,89,101)
 for side in (-1,1):
     y=side*60
     nose_surface('side-'+('right' if side<0 else 'left'),
                  [[66,y,126],[138,y,112],[160,y,62],[102,y,62],[66,y,98]], (47,50,54))
 box('front-nose-lower-bumper',[14,100,12],[153,0,58],(43,46,50),
     'Photos 42 and 66','Dark lower bumper volume under the sloping front cover.')
-box('front-nose-aperture-shadow',[1.2,31,9],[146,0,99],(9,10,11),
+box('front-nose-aperture-shadow',[1.2,41,11],[147,0,95],(9,10,11),
     'Finished front photo 66','Dark backing of the rectangular front aperture; no camera identity inferred.')
-cylinder('front-nose-top-hole',7,1.5,[106,0,118],(13,15,17),
+cylinder('front-nose-top-hole',9,1.5,[106,0,118],(13,15,17),
          'Finished front photo 66','Dark circular opening in the nose top; visual recess, not an installed sensor.')
+for y in (-27,27):
+    for z in (90,105):
+        cylinder_x('front-nose-aperture-fixing-%s-%s'%(y,z),1.1,1.2,
+                   [front_x(z)+1.8,y,z],(14,16,18),
+                   'Finished front photo 66','Small dark fixing beside the rectangular nose aperture; diameter estimated from photo.')
 for x in (92,119):
     for y in (-18,18):
         screw('fastener-nose-%s-%s'%(x,y),[x,y,126-(x-66)*14/72+1],

@@ -617,9 +617,9 @@
         ]
       ],
       "robot_translation_mm": [
-        146,
+        147,
         0,
-        99
+        95
       ],
       "evidence": "Finished front photo 66",
       "confidence": "visual reconstruction",
@@ -660,6 +660,150 @@
       "evidence": "Finished front photo 66",
       "confidence": "visual reconstruction",
       "note": "Dark circular opening in the nose top; visual recess, not an installed sensor."
+    },
+    {
+      "id": "front-nose-aperture-fixing--27-90",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "robot_translation_mm": [
+        149.48000000000002,
+        -27,
+        90
+      ],
+      "evidence": "Finished front photo 66",
+      "confidence": "visual reconstruction",
+      "note": "Small dark fixing beside the rectangular nose aperture; diameter estimated from photo."
+    },
+    {
+      "id": "front-nose-aperture-fixing--27-105",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "robot_translation_mm": [
+        142.88000000000002,
+        -27,
+        105
+      ],
+      "evidence": "Finished front photo 66",
+      "confidence": "visual reconstruction",
+      "note": "Small dark fixing beside the rectangular nose aperture; diameter estimated from photo."
+    },
+    {
+      "id": "front-nose-aperture-fixing-27-90",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "robot_translation_mm": [
+        149.48000000000002,
+        27,
+        90
+      ],
+      "evidence": "Finished front photo 66",
+      "confidence": "visual reconstruction",
+      "note": "Small dark fixing beside the rectangular nose aperture; diameter estimated from photo."
+    },
+    {
+      "id": "front-nose-aperture-fixing-27-105",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "robot_translation_mm": [
+        142.88000000000002,
+        27,
+        105
+      ],
+      "evidence": "Finished front photo 66",
+      "confidence": "visual reconstruction",
+      "note": "Small dark fixing beside the rectangular nose aperture; diameter estimated from photo."
     },
     {
       "id": "fastener-nose-92--18",

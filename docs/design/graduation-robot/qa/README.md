@@ -20,6 +20,8 @@ The [left roof window revision](model-left-roof-window-revision.png) follows a [
 
 The [wheel hub revision](model-left-hub-revision.png) follows a [side-photo proportion check](wheel-hub-fit.md). Its brighter silver face now occupies about 55% of the wheel's visible width, close to the approximate 56% in finished photo 58. Roller count and mechanical details remain unmeasured.
 
+The [front bumper revision](model-front-bumper-revision.png) follows a [photo 66 proportion check](front-bumper-fit.md): the rectangular aperture now occupies about 34% of the visible face width and 21% of its height, close to about 34% and 20% in the photo. The top opening was enlarged and four small neighboring fixing marks added. Their depths and hidden fasteners are not measured.
+
 The BMS and blue voltage board were corrected to run front–rear in the lower bay after comparing their silhouettes with exposed underside photo 22. The [selected voltage-board view](model-voltage-selected.png) checks its location between the forward motors. The boost board gained the two visible capacitor caps and blue terminals. This is more faithful to the photographed component layout, though hidden board thickness and mating points are still unmeasured.
 
 These corrections do not establish 99% accuracy. Before assigning a percentage, annotate original-resolution landmarks, fit a camera for each view, calculate reprojection and silhouette error, and measure the hidden mechanical interfaces.
