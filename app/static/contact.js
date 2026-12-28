@@ -2,7 +2,7 @@ import {handwriting} from './handwriting.js?v=5';
 
 export function setupContact(form,profile,{isStatic=false,fetcher=fetch}={}){
  const status=form.querySelector('.form-status'),button=form.querySelector('button[type=submit]'),success=form.querySelector('.contact-success');
- const formId=profile.formspree_id||'',remote=/^[a-zA-Z0-9]{6,32}$/.test(formId);
+ const formId=profile.formspree_id||'',remote=isStatic&&/^[a-zA-Z0-9]{6,32}$/.test(formId);
  const endpoint=remote?`https://formspree.io/f/${formId}`:'/api/contact';
  const face=setupSubmissionFace(success.querySelector('.submission-face'));
  let animation;

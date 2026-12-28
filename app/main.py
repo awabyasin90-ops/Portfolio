@@ -1,12 +1,13 @@
 from pathlib import Path
 import base64, hashlib, hmac, io, json, os, secrets, sqlite3, time, re, threading, subprocess, sys
-from contextlib import contextmanager
+from contextlib import contextmanager, asynccontextmanager
 from urllib.parse import urlparse
 from fastapi import FastAPI, Request, HTTPException, UploadFile, File, Depends, BackgroundTasks
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from PIL import Image
+from app.email_delivery import MailSettings, EmailWorker, initialize_queue, enqueue, valid_email
 
 ROOT=Path(__file__).resolve().parent.parent
 LOCAL=Path(os.environ.get('PORTFOLIO_DATA',ROOT/'.local')).resolve()
@@ -18,7 +19,19 @@ PRODUCTION=os.environ.get('PORTFOLIO_ENV')=='production'
 PUBLIC_ORIGIN=os.environ.get('PUBLIC_ORIGIN','').rstrip('/')
 if PRODUCTION and not PUBLIC_ORIGIN.startswith('https://'):
     raise RuntimeError('Production requires an HTTPS PUBLIC_ORIGIN.')
-app=FastAPI(title='Awab Yasin Portfolio',docs_url=None,redoc_url=None,openapi_url=None)
+MAIL_SETTINGS=MailSettings.load(LOCAL,PRODUCTION)
+
+@asynccontextmanager
+async def lifespan(app):
+    worker=EmailWorker(db,LOCAL,MAIL_SETTINGS)
+    app.state.email_worker=worker
+    worker.start()
+    try:yield
+    finally:
+        worker.stop()
+        app.state.email_worker=None
+
+app=FastAPI(title='Awab Yasin Portfolio',docs_url=None,redoc_url=None,openapi_url=None,lifespan=lifespan)
 
 @contextmanager
 def db():
@@ -42,6 +55,7 @@ def initialize():
         CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY,created REAL,name TEXT,email TEXT,message TEXT,is_read INTEGER DEFAULT 0);
         CREATE TABLE IF NOT EXISTS attempts (scope TEXT,key TEXT,created REAL);
         ''')
+        initialize_queue(c)
         if not c.execute("SELECT 1 FROM settings WHERE key='password'").fetchone():
             password=os.environ.get('ADMIN_PASSWORD')
             if not password:
@@ -269,16 +283,30 @@ class Message(BaseModel):
 def contact(payload:Message,request:Request):
     if not json.loads(setting('published'))['settings'].get('contact_form',True):raise HTTPException(404)
     if payload.website:return {'ok':True}
-    if not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+',payload.email):raise HTTPException(422,'Enter a valid email address.')
+    email=payload.email.strip()
+    if not valid_email(email):raise HTTPException(422,'Enter a valid email address.')
     rate(request,'contact',4,3600)
-    with db() as c:c.execute('INSERT INTO messages(created,name,email,message) VALUES (?,?,?,?)',(time.time(),payload.name,payload.email,payload.message))
+    with db() as c:
+        message_id=c.execute('INSERT INTO messages(created,name,email,message) VALUES (?,?,?,?)',(time.time(),payload.name,email,payload.message)).lastrowid
+        enqueue(c,message_id,email,MAIL_SETTINGS)
+    worker=getattr(request.app.state,'email_worker',None)
+    if worker:worker.wake()
     return {'ok':True}
 @app.get('/api/admin/messages')
 def messages(row=Depends(admin)):
-    with db() as c:return [dict(r) for r in c.execute('SELECT * FROM messages ORDER BY created DESC')]
+    with db() as c:return [dict(r) for r in c.execute('''SELECT m.*,e.status AS confirmation_status,
+        e.error AS confirmation_error,e.attempts AS confirmation_attempts,e.sent_at AS confirmation_sent_at
+        FROM messages m LEFT JOIN email_outbox e ON e.message_id=m.id ORDER BY m.created DESC''')]
+@app.get('/api/admin/email-status')
+def email_status(row=Depends(admin)):
+    return {'mode':MAIL_SETTINGS.mode}
 @app.delete('/api/admin/messages/{message_id}')
 def delete_message(message_id:int,row=Depends(admin)):
-    with db() as c:c.execute('DELETE FROM messages WHERE id=?',(message_id,))
+    with db() as c:
+        preview=c.execute('SELECT id FROM email_outbox WHERE message_id=?',(message_id,)).fetchone()
+        c.execute('DELETE FROM email_outbox WHERE message_id=?',(message_id,))
+        c.execute('DELETE FROM messages WHERE id=?',(message_id,))
+    if preview:(LOCAL/'email-previews'/(preview['id']+'.eml')).unlink(missing_ok=True)
     return {'ok':True}
 
 app.mount('/static',StaticFiles(directory=ROOT/'app/static'),name='static')

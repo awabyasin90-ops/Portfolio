@@ -24,7 +24,7 @@ Projects and courses start empty. No reference-site project claims or screenshot
 
 ## What is ready
 
-Home → About → Projects → Skills → Courses → Contact; light/dark themes; approved separated handwriting; footer signature replay; keyboard/touch navigation; flat hover highlights; original project case-study template; optional GLB inspection and illustrative motion demo; media uploads; draft/preview/publish; revision recovery; existing Formspree contact connection, handwritten submission confirmation, private inbox fallback on Python; GitHub Pages workflow.
+Home → About → Projects → Skills → Courses → Contact; light/dark themes; approved separated handwriting; footer signature replay; keyboard/touch navigation; flat hover highlights; original project case-study template; optional GLB inspection and illustrative motion demo; media uploads; draft/preview/publish; revision recovery; Formspree contact on GitHub Pages, handwritten submission confirmation, private Python inbox and queued Gmail confirmations (local preview mode until configured); GitHub Pages workflow.
 
 ## Content-dependent work
 

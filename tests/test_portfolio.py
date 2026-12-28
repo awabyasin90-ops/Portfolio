@@ -1,7 +1,7 @@
 import os,tempfile,json,unittest,io
 from unittest.mock import patch
 from pathlib import Path
-_temp=tempfile.TemporaryDirectory();os.environ['PORTFOLIO_DATA']=_temp.name;os.environ['ADMIN_PASSWORD']='test-password-for-portfolio-123';os.environ.pop('PORTFOLIO_AUTO_PUSH',None)
+_temp=tempfile.TemporaryDirectory();os.environ['PORTFOLIO_DATA']=_temp.name;os.environ['ADMIN_PASSWORD']='test-password-for-portfolio-123';os.environ.pop('PORTFOLIO_AUTO_PUSH',None);os.environ['PORTFOLIO_EMAIL_MODE']='capture'
 from fastapi.testclient import TestClient
 from PIL import Image
 from app.main import app,db,ROOT
@@ -10,7 +10,7 @@ class PortfolioTests(unittest.TestCase):
     def setUp(self):
         self.client=TestClient(app)
         with db() as c:
-            for table in ('attempts','sessions','messages','revisions'):c.execute('DELETE FROM '+table)
+            for table in ('attempts','sessions','email_outbox','messages','revisions'):c.execute('DELETE FROM '+table)
             for key in ('draft','published'):c.execute('UPDATE settings SET value=? WHERE key=?',(json.dumps(BASE),key))
     def login(self):
         response=self.client.post('/api/login',json={'password':os.environ['ADMIN_PASSWORD']});self.assertEqual(response.status_code,200)
@@ -61,6 +61,23 @@ class PortfolioTests(unittest.TestCase):
         for _ in range(4):self.assertEqual(self.client.post('/api/contact',json=message).status_code,200)
         self.assertEqual(self.client.post('/api/contact',json=message).status_code,429)
         self.login();self.assertEqual(len(self.client.get('/api/admin/messages').json()),4)
+    def test_contact_queue_is_private_atomic_and_deletes_with_message(self):
+        message={'name':'Test visitor','email':'visitor@example.com','message':'Hi'}
+        self.assertEqual(self.client.get('/api/admin/email-status').status_code,401)
+        self.client.post('/api/contact',json={**message,'website':'bot'})
+        with db() as c:self.assertEqual(c.execute('SELECT COUNT(*) FROM email_outbox').fetchone()[0],0)
+        with patch('app.main.enqueue',side_effect=RuntimeError('database failure')):
+            with self.assertRaises(RuntimeError):self.client.post('/api/contact',json=message)
+        with db() as c:self.assertEqual(c.execute('SELECT COUNT(*) FROM messages').fetchone()[0],0)
+        self.assertEqual(self.client.post('/api/contact',json=message).status_code,200)
+        headers=self.login();inbox=self.client.get('/api/admin/messages').json()
+        self.assertEqual(inbox[0]['confirmation_status'],'queued')
+        self.assertEqual(self.client.get('/api/admin/email-status').json(),{'mode':'capture'})
+        self.client.delete('/api/admin/messages/'+str(inbox[0]['id']),headers=headers)
+        with db() as c:self.assertEqual(c.execute('SELECT COUNT(*) FROM email_outbox').fetchone()[0],0)
+    def test_contact_rejects_recipient_lists_and_header_injection(self):
+        for email in ('a@example.com,b@example.com','a@example.com\r\nBcc: b@example.com','Name<a@example.com>'):
+            self.assertEqual(self.client.post('/api/contact',json={'name':'A','email':email,'message':'Hi'}).status_code,422)
     def test_static_export_excludes_admin_and_handles_base_path(self):
         from scripts.export_site import export
         with tempfile.TemporaryDirectory() as d:
