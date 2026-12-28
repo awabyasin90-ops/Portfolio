@@ -7,7 +7,7 @@ export function setupContact(form,profile,{isStatic=false,fetcher=fetch}={}){
  const face=setupSubmissionFace(success.querySelector('.submission-face'));
  let animation;
  if(isStatic&&!remote){button.textContent='Open email draft';form.querySelector('.form-note').textContent='Opens your email app. Send the draft there to contact me.'}
- else if(remote)form.querySelector('.form-note').textContent='Your name, email and message are processed by Formspree so I can respond.';
+ else form.querySelector('.form-note').hidden=true;
  form.onsubmit=async event=>{
   event.preventDefault();if(button.disabled)return;
   const data=Object.fromEntries(new FormData(form));
@@ -21,9 +21,9 @@ export function setupContact(form,profile,{isStatic=false,fetcher=fetch}={}){
    const result=await response.json().catch(()=>({}));
    if(!response.ok){const detail=result.errors?.map(e=>e.message).join(' ')||result.detail;throw Error(typeof detail==='string'?detail:'Your message could not be sent. Please try again or email me directly.')}
    form.reset();status.textContent=remote?'Thank you. Your message was submitted successfully.':'Thank you. Your message is in my portfolio inbox.';
-   success.hidden=false;success.scrollIntoView?.({block:'nearest'});animation=handwriting(success.querySelector('svg'),['Submitted'],false,{once:true,speed:2.4,onComplete:()=>face.reveal(),onReplay:()=>face.reset()});
+   success.hidden=false;animation=handwriting(success.querySelector('svg'),['Submitted'],false,{once:true,onComplete:()=>face.reveal(),onReplay:()=>face.reset()});
   }catch(error){status.textContent=error.name==='AbortError'?'The service took too long to respond. Your text is still here; check before retrying.':error.message||'Unable to send. Please try again or email me directly.'}
-  finally{clearTimeout(timeout);button.disabled=false;button.textContent='Send message'}
+  finally{clearTimeout(timeout);button.disabled=false;button.textContent='Send message';if(!success.hidden)requestAnimationFrame(()=>success.scrollIntoView?.({block:'center',behavior:'instant'}))}
  };
 }
 

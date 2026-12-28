@@ -55,7 +55,8 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(self.client.put('/api/admin/content',headers=headers,json=draft).status_code,422)
         draft=json.loads(json.dumps(BASE));draft['skills'].append(draft['skills'][0]);self.assertEqual(self.client.put('/api/admin/content',headers=headers,json=draft).status_code,422)
     def test_contact_validation_and_rate_limit(self):
-        message={'name':'A visitor','email':'person@example.com','message':'An engineering question.'}
+        message={'name':'A visitor','email':'person@example.com','message':'Hi'}
+        self.assertEqual(self.client.post('/api/contact',json={**message,'message':''}).status_code,422)
         self.assertEqual(self.client.post('/api/contact',json={**message,'email':'bad'}).status_code,422)
         for _ in range(4):self.assertEqual(self.client.post('/api/contact',json=message).status_code,200)
         self.assertEqual(self.client.post('/api/contact',json=message).status_code,429)

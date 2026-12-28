@@ -26,3 +26,7 @@ Seven JavaScript checks cover Formspree request construction, success-only handw
 ## Owner recording refinement
 
 The 28 December screen recording was inspected at 8 frames per second around 0.60–1.35 s. The 620 ms sweep now carries its rounded front beyond the viewport rather than flattening at the right edge. Headless Chrome checked native snapshots plus forced fallback in both directions, including a scrolled contact section and overlay cleanup. Temporary captures were reviewed outside the repository. The fallback also has success/interruption cleanup checks.
+
+## Icon origin and contact refinements
+
+Twelve JavaScript tests and seven backend tests passed. The normal handwriting cadence is restored for Submitted; the smile follows completion. Browser checks verify that the animation origin matches the actual icon center, successful submission of a mocked two-character message, hidden provider note, confirmation visibility, and the existing fallback/mobile/reduced-motion behavior. Confirmation emails remain deferred at the owner’s request.

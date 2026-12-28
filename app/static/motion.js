@@ -1,8 +1,9 @@
-// Match the recorded wave: the curved front travels beyond the right edge.
-export function themeSweepFrames(width,height){
- const cap=Math.min(height/2,width*.45),finish=width+cap;
- return [[0,0,0],[.14,width*.13,3],[.38,width*.49,3],[.62,width*.92,2],[.84,finish,0],[1,finish,0]].map(([offset,x,blur])=>({
-  offset,clipPath:`inset(0 ${width-x}px 0 0 round 0 ${Math.min(cap,x*.75)}px ${Math.min(cap,x*.75)}px 0)`,filter:`blur(${blur}px)`
+// Grow the rounded theme wave from the appearance icon, wherever it is on screen.
+export function themeSweepFrames(width,height,origin){
+ const x=Math.min(width,Math.max(0,origin.x)),y=Math.min(height,Math.max(0,origin.y));
+ const radius=Math.hypot(Math.max(x,width-x),Math.max(y,height-y))+2;
+ return [[0,0,0],[.14,.08,2],[.38,.38,3],[.62,.75,2],[.84,.98,0],[1,1,0]].map(([offset,scale,blur])=>({
+  offset,clipPath:`circle(${radius*scale}px at ${x}px ${y}px)`,filter:`blur(${blur}px)`
  }))
 }
 
@@ -22,7 +23,9 @@ function snapshot(){
 export async function transitionTheme(button,update,reduced=false){
  if(button.disabled)return;
  if(reduced){update();return}
- const root=document.documentElement,frames=themeSweepFrames(innerWidth,innerHeight);
+ const icon=button.querySelector?.('.theme-icon')||button,rect=icon.getBoundingClientRect();
+ const origin={x:rect.left+rect.width/2,y:rect.top+rect.height/2};
+ const root=document.documentElement,frames=themeSweepFrames(innerWidth,innerHeight,origin);
  const timing={duration:620,easing:'linear',fill:'both'};
  button.disabled=true;
  let transition,oldFrame,newFrame;

@@ -263,7 +263,7 @@ def media(name:str,request:Request):
 class Message(BaseModel):
     name:str=Field(min_length=1,max_length=120)
     email:str=Field(min_length=3,max_length=254)
-    message:str=Field(min_length=10,max_length=5000)
+    message:str=Field(min_length=1,max_length=5000)
     website:str=''
 @app.post('/api/contact')
 def contact(payload:Message,request:Request):
