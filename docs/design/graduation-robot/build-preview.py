@@ -77,15 +77,15 @@ add('roof-shell', roof, (50,53,57), 'photo-corrected source CAD', str(roof_path)
     'photo-guided; physical fit still unmeasured',
     'Source top and right side retained. Left side slots replaced to match the long window in the finished build. Original source bounds: '+str(roof_native_bounds.round(2).tolist()))
 for label, size, location in [
-    ('upper', [177,8,32], [-23.5,63.5,169]),
-    ('lower', [177,8,35], [-23.5,63.5,117.5]),
-    ('rear', [37,8,18], [-94,63.5,144]),
-    ('front', [30,8,18], [50,63.5,144]),
+    ('upper', [177,8,48], [-23.5,63.5,161]),
+    ('lower', [177,8,25], [-23.5,63.5,112.5]),
+    ('rear', [65,8,12], [-79.5,63.5,131]),
+    ('front', [18,8,12], [56,63.5,131]),
 ]:
     box('roof-shell-left-'+label, size, location, (50,53,57),
         'Photos 42 and 58; user-confirmed roof screenshot',
         'Photo-reconstructed left wall: preserves a single long horizontal opening.')
-box('roof-window-interior', [109,2,17], [-20,55,144], (29,41,45),
+box('roof-window-interior', [94,2,11], [0,55,131], (29,41,45),
     'Photos 42 and 58',
     'Dark interior electronics volume visible through the open left window; not exterior glazing.')
 side_poly = [(65,0),(65,56),(112.5,0)]

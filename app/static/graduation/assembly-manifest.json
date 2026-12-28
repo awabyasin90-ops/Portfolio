@@ -115,7 +115,7 @@
       "robot_translation_mm": [
         -23.5,
         63.5,
-        169
+        161
       ],
       "evidence": "Photos 42 and 58; user-confirmed roof screenshot",
       "confidence": "visual reconstruction",
@@ -151,7 +151,7 @@
       "robot_translation_mm": [
         -23.5,
         63.5,
-        117.5
+        112.5
       ],
       "evidence": "Photos 42 and 58; user-confirmed roof screenshot",
       "confidence": "visual reconstruction",
@@ -185,9 +185,9 @@
         ]
       ],
       "robot_translation_mm": [
-        -94,
+        -79.5,
         63.5,
-        144
+        131
       ],
       "evidence": "Photos 42 and 58; user-confirmed roof screenshot",
       "confidence": "visual reconstruction",
@@ -221,9 +221,9 @@
         ]
       ],
       "robot_translation_mm": [
-        50,
+        56,
         63.5,
-        144
+        131
       ],
       "evidence": "Photos 42 and 58; user-confirmed roof screenshot",
       "confidence": "visual reconstruction",
@@ -257,9 +257,9 @@
         ]
       ],
       "robot_translation_mm": [
-        -20,
+        0,
         55,
-        144
+        131
       ],
       "evidence": "Photos 42 and 58",
       "confidence": "visual reconstruction",
