@@ -13,4 +13,12 @@ Actual CAD, videos and publications were not supplied; their real project conten
 
 ## Contact and motion update
 
-Seven JavaScript checks cover Formspree request construction, success-only handwriting, error preservation, honeypot filtering, theme origin/reduced motion, scroll assembly reversal, and restored handwriting cadence. External sends are mocked: the Formspree account recipient and actual inbox delivery are not independently verified. The public form ID matches the old portfolio.
+Seven JavaScript checks cover Formspree request construction, success-only handwriting, error preservation, honeypot filtering, theme sweep/reduced motion, scroll assembly reversal, and restored handwriting cadence. External sends are mocked: the Formspree account recipient and actual inbox delivery are not independently verified. The public form ID matches the old portfolio.
+
+## Reference-matched theme and submission update
+
+- Inspected the silent Theme Motion clip, including both light-to-dark and dark-to-light sweeps. New appearance enters from the left with a rounded leading edge and brief blur.
+- Nine JavaScript tests and seven backend/export tests passed; syntax checks, vendor build and static export passed.
+- Headless Chrome verified the real View Transition animation, both theme directions, reduced motion on load, and no horizontal overflow at 390 px width. Temporary captures were visually inspected outside the repository.
+- A mocked successful Formspree response verified fast Submitted-before-smile ordering, pointer tracking, click and Enter wink behavior. No real contact message was sent.
+- Home roles and footer signature retain their approved slower timing. The smile uses a native keyboard/touch-capable button with an accessible name.

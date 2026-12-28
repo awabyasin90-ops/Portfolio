@@ -25,8 +25,8 @@ const ns='http://www.w3.org/2000/svg';
  };
 
 export function handwriting(svg,words,signature=false,options={}){
- let index=0,elapsed=0,previous=0,visible=false,paused=false,animations=[],drawEnd=0,frameId=0,destroyed=false;
- const once=signature||options.once;
+ let index=0,elapsed=0,previous=0,visible=false,paused=false,animations=[],drawEnd=0,frameId=0,destroyed=false,completed=false;
+ const once=signature||options.once,speed=Math.max(.1,options.speed||1);
  function path(d,delay,duration,transform=''){
   const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('pathLength','1');p.style.strokeDasharray='1 1';if(transform)p.setAttribute('transform',transform);svg.append(p);
   const a=p.animate([{strokeDashoffset:1,opacity:0,offset:0},{strokeDashoffset:.98,opacity:1,offset:.03},{strokeDashoffset:0,opacity:1,offset:1}],{duration,delay,fill:'both',easing:'cubic-bezier(.25,.08,.35,1)'});a.pause();animations.push(a);
@@ -42,8 +42,8 @@ export function handwriting(svg,words,signature=false,options={}){
   if(paused)elapsed=drawEnd;
  }
  build();
- const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting&&!visible){elapsed=paused?drawEnd:0;previous=0}visible=entry.isIntersecting},{threshold:.35});observer.observe(svg);
- function tick(now){if(destroyed)return;if(visible&&!document.hidden&&!paused){if(previous)elapsed+=Math.min(now-previous,80);if(!once&&elapsed>7100){elapsed=0;index=(index+1)%words.length;build()}}previous=now;animations.forEach(a=>a.currentTime=elapsed);svg.style.opacity=!once&&!paused&&elapsed>6500?Math.max(0,1-(elapsed-6500)/300):1;frameId=requestAnimationFrame(tick)}
+ const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting&&!visible){elapsed=paused?drawEnd:0;previous=0;completed=false;options.onReplay?.()}visible=entry.isIntersecting},{threshold:.35});observer.observe(svg);
+ function tick(now){if(destroyed)return;if(visible&&!document.hidden&&!paused){if(previous)elapsed+=Math.min(now-previous,80)*speed;if(!once&&elapsed>7100){elapsed=0;index=(index+1)%words.length;build()}}previous=now;animations.forEach(a=>a.currentTime=elapsed);svg.style.opacity=!once&&!paused&&elapsed>6500?Math.max(0,1-(elapsed-6500)/300):1;if(!completed&&elapsed>=drawEnd){completed=true;options.onComplete?.()}frameId=requestAnimationFrame(tick)}
  frameId=requestAnimationFrame(tick);
- return {destroy(){destroyed=true;cancelAnimationFrame(frameId);observer.disconnect();animations.forEach(a=>a.cancel())},pause(value){paused=value;if(paused){elapsed=drawEnd}else{elapsed=0;previous=0}},replay(){elapsed=0;paused=false;previous=0},get paused(){return paused}};
+ return {destroy(){destroyed=true;cancelAnimationFrame(frameId);observer.disconnect();animations.forEach(a=>a.cancel())},pause(value){paused=value;if(paused){elapsed=drawEnd}else{elapsed=0;previous=0}},replay(){elapsed=0;paused=false;previous=0;completed=false;options.onReplay?.()},get paused(){return paused}};
 }

@@ -11,3 +11,5 @@ If the ID is removed, Python falls back to its private inbox and GitHub Pages cl
 References: user-approved old portfolio Contact page; [Formspree AJAX guide](https://help.formspree.io/articles/building-your-form/submit-forms-with-javascript-ajax/); [History of Software Design](https://historyofsoftware.org/) for the handwritten confirmation idea.
 
 Implementation: app/static/contact.js, app/static/handwriting.js, app/static/app.js, app/templates/index.html. Reference screenshots are not stored as assets.
+
+Success motion: fast letter-by-letter “Submitted” plus underline, then a drawn smile with pointer-following eyes and a tap/keyboard wink. The sequence appears only after a successful service response and resets on another submission or viewport re-entry.

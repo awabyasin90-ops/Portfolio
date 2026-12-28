@@ -2,7 +2,7 @@
 
 ## Approved behavior
 
-Neutral grayscale base. Light paper #f7f7f5, surface #ffffff, ink #242424, red #d72d43. Dark paper #1e1e1e, surface #272727, ink #f1f1ed, red #ff626f. An 850 ms circular reveal expands from the actual theme-toggle position using a captured old/new appearance. The icon turns with the change. A color-transition fallback supports browsers without View Transitions; reduced motion switches immediately. Persist choice locally. No purple/lavender palette.
+Neutral grayscale base. Light paper #f7f7f5, surface #ffffff, ink #242424, red #d72d43. Dark paper #1e1e1e, surface #272727, ink #f1f1ed, red #ff626f. A 700 ms left-to-right sweep reveals the new appearance over the captured old page. Its leading edge rounds outward and straightens as it reaches the far side; the incoming content briefly softens, then sharpens. Both light-to-dark and dark-to-light enter from the left, as observed in the reference clip. The icon turns with the change. A color-transition fallback supports browsers without View Transitions; reduced motion switches immediately. Persist choice locally. No purple/lavender palette.
 
 ## Source files
 
@@ -13,3 +13,5 @@ app/static/style.css; app/static/app.js
 Open the private /lab after signing in. No screenshots retained. Use the shared component when adding project content; do not duplicate motion code.
 
 Reference: [Rauno — Theme Motion](https://rauno.me/craft). Original implementation adapted to this portfolio’s grayscale palette.
+
+Reference inspection: the silent [Theme Motion clip](https://cdn.rauno.me/theme-motion.mp4), especially 1.25–1.75 s and 2.55–3.15 s. Inspected as video frames; no reference media is shipped with the site.

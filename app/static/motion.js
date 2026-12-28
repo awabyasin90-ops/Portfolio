@@ -1,15 +1,32 @@
+// The new appearance enters from the left with a soft, rounded leading edge.
 export async function transitionTheme(button,update,reduced=false){
+ if(button.disabled)return;
  if(reduced){update();return}
- const rect=button.getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2;
- const radius=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
- if(!document.startViewTransition){document.documentElement.classList.add('theme-fade');update();setTimeout(()=>document.documentElement.classList.remove('theme-fade'),850);return}
+ const root=document.documentElement;
+ if(!document.startViewTransition){
+  root.classList.add('theme-fade');update();
+  setTimeout(()=>root.classList.remove('theme-fade'),700);return
+ }
  button.disabled=true;
- const transition=document.startViewTransition(update);
+ let transition;
  try{
+  transition=document.startViewTransition(update);
   await transition.ready;
-  await document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${radius}px at ${x}px ${y}px)`]}, {duration:850,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)',fill:'both'}).finished;
- }catch{ /* Unsupported snapshot animation still applies the selected theme. */ }
- finally{await transition.finished.catch(()=>{});button.disabled=false}
+  const sweep=root.animate([
+   {clipPath:'inset(0 100% 0 0 round 0 0 0 0)',filter:'blur(0px)',offset:0},
+   {clipPath:'inset(0 84% 0 0 round 0 12vh 12vh 0)',filter:'blur(3px)',offset:.2},
+   {clipPath:'inset(0 38% 0 0 round 0 50vh 50vh 0)',filter:'blur(3px)',offset:.5},
+   {clipPath:'inset(0 0% 0 0 round 0 14vh 14vh 0)',filter:'blur(1px)',offset:.82},
+   {clipPath:'inset(0 0% 0 0 round 0 0 0 0)',filter:'blur(0px)',offset:1}
+  ],{duration:700,easing:'cubic-bezier(.45,0,.2,1)',pseudoElement:'::view-transition-new(root)',fill:'both'});
+  await sweep.finished;
+ }catch{
+  // The selected appearance still applies if snapshot animation is unsupported.
+  if(!transition)update();
+ }finally{
+  if(transition)await transition.finished.catch(()=>{});
+  button.disabled=false
+ }
 }
 
 export function setupAssemblyScroll(root,reduced=false){

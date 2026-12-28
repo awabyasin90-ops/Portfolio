@@ -12,4 +12,4 @@ app/static/handwriting.js
 
 Open the private /lab after signing in. No screenshots retained. Use the shared component when adding project content; do not duplicate motion code.
 
-Contact success draws “Submitted” once, only after a successful service response. It never appears on an error or when merely opening an email draft.
+Contact success draws “Submitted” once at 2.4× speed (about 1.7 seconds including its underline), only after a successful service response. A red smile then draws in 560 ms. Its eyes follow the pointer; clicking, tapping, Enter or Space makes it wink. Re-entry restarts the word before the smile. This per-instance speed leaves the approved home and footer timing unchanged. It never appears on an error or when merely opening an email draft.
