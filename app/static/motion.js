@@ -20,34 +20,46 @@ function snapshot(){
  frame.append(copy);return frame
 }
 
-export async function transitionTheme(button,update,reduced=false){
+// Draw each frame directly: CSS reduced-motion rules and native transition
+// availability cannot skip this explicitly requested appearance animation.
+export function animateThemeWave(frame,frames,duration=620){
+ return new Promise(resolve=>{
+  let started;
+  function draw(now){
+   if(started===undefined)started=now;
+   const progress=Math.min(1,(now-started)/duration);
+   const next=frames.findIndex(key=>key.offset>=progress);
+   const to=frames[Math.max(1,next)],from=frames[Math.max(0,next-1)];
+   const t=(progress-from.offset)/(to.offset-from.offset);
+   const number=key=>Number(key.clipPath.match(/circle\(([^p]+)/)[1]);
+   const radius=number(from)+(number(to)-number(from))*t;
+   const origin=to.clipPath.slice(to.clipPath.indexOf(' at '));
+   const blur=key=>Number(key.filter.match(/blur\(([^p]+)/)[1]);
+   frame.style.clipPath=`circle(${radius}px${origin}`;
+   frame.style.filter=`blur(${blur(from)+(blur(to)-blur(from))*t}px)`;
+   if(progress<1)requestAnimationFrame(draw);else resolve();
+  }
+  requestAnimationFrame(draw)
+ })
+}
+
+// Owner-requested theme motion always runs, including with OS Reduce Motion enabled.
+export async function transitionTheme(button,update){
  if(button.disabled)return;
- if(reduced){update();return}
  const icon=button.querySelector?.('.theme-icon')||button,rect=icon.getBoundingClientRect();
  const origin={x:rect.left+rect.width/2,y:rect.top+rect.height/2};
- const root=document.documentElement,frames=themeSweepFrames(innerWidth,innerHeight,origin);
- const timing={duration:620,easing:'linear',fill:'both'};
+ const frames=themeSweepFrames(innerWidth,innerHeight,origin);
  button.disabled=true;
- let transition,oldFrame,newFrame;
+ let oldFrame,newFrame;
  try{
-  if(document.startViewTransition){
-   transition=document.startViewTransition(update);
-   await transition.ready;
-   await root.animate(frames,{...timing,pseudoElement:'::view-transition-new(root)'}).finished;
-  }else{
-   // The same wave for embedded browsers without native View Transitions.
-   oldFrame=snapshot();update();newFrame=snapshot();
-   newFrame.style.clipPath=frames[0].clipPath;
-   document.body.append(oldFrame,newFrame);
-   await newFrame.animate(frames,timing).finished;
-  }
+  oldFrame=snapshot();update();newFrame=snapshot();
+  newFrame.style.clipPath=frames[0].clipPath;
+  document.body.append(oldFrame,newFrame);
+  await animateThemeWave(newFrame,frames);
  }catch{
-  // Keep the chosen appearance even when an animation is interrupted.
-  if(!transition&&!oldFrame)update();
+  if(!oldFrame)update();
  }finally{
-  oldFrame?.remove();newFrame?.remove();
-  if(transition)await transition.finished.catch(()=>{});
-  button.disabled=false
+  oldFrame?.remove();newFrame?.remove();button.disabled=false
  }
 }
 

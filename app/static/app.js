@@ -1,5 +1,5 @@
 import {setupContact} from './contact.js?v=3';
-import {transitionTheme,setupAssemblyScroll} from './motion.js?v=4';
+import {transitionTheme,setupAssemblyScroll} from './motion.js?v=5';
 import {handwriting} from './handwriting.js?v=5';
 const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const base=document.body.dataset.base||'', isStatic=document.body.dataset.static==='true',preview=location.pathname.endsWith('/preview');
@@ -11,7 +11,7 @@ function link(text,href,className='text-link'){const a=el('a',className,text);a.
 let site,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let theme;try{theme=localStorage.getItem('portfolio-theme')}catch{}if(!theme)theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 function setTheme(){document.documentElement.dataset.theme=theme;$('.theme-toggle').setAttribute('aria-label',`Switch to ${theme==='light'?'dark':'light'} mode`);$('meta[name=theme-color]').content=theme==='light'?'#f7f7f5':'#1e1e1e'}setTheme();
-$('.theme-toggle').onclick=()=>{theme=theme==='light'?'dark':'light';try{localStorage.setItem('portfolio-theme',theme)}catch{}transitionTheme($('.theme-toggle'),setTheme,reduced)};
+$('.theme-toggle').onclick=()=>{theme=theme==='light'?'dark':'light';try{localStorage.setItem('portfolio-theme',theme)}catch{}transitionTheme($('.theme-toggle'),setTheme)};
 const sidebar=$('.sidebar'),pin=$('.sidebar-pin');function syncNavigation(){sidebar.inert=matchMedia('(max-width:760px)').matches&&!sidebar.classList.contains('pinned')}syncNavigation();window.addEventListener('resize',syncNavigation);pin.onclick=()=>{const open=sidebar.classList.toggle('pinned');syncNavigation();pin.setAttribute('aria-expanded',open);pin.setAttribute('aria-label',open?'Minimize navigation':'Keep navigation expanded')};
 const mobile=el('button','mobile-menu','☰');mobile.setAttribute('aria-label','Open navigation');mobile.setAttribute('aria-expanded','false');document.body.append(mobile);mobile.onclick=()=>{pin.click();mobile.setAttribute('aria-expanded',sidebar.classList.contains('pinned'));mobile.setAttribute('aria-label',sidebar.classList.contains('pinned')?'Close navigation':'Open navigation')};
 const mobileStyle=document.createElement('style');mobileStyle.textContent='@media(min-width:761px){.mobile-menu{display:none}}';document.head.append(mobileStyle);

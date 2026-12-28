@@ -11,15 +11,6 @@ test('assembly separates with scroll, recombines, and has a reduced-motion still
  const root={getBoundingClientRect:()=>({top,height:1600}),querySelectorAll:s=>s==='[data-layer]'?layers:labels,querySelector:s=>s==='.assembly-progress'?meter:caption};
  setupAssemblyScroll(root);observer([{isIntersecting:true}]);top=-800;scroll();assert.equal(layers[0].style.transform,'translateY(-90px)');assert.equal(layers[2].style.transform,'translateY(90px)');top=0;scroll();assert.equal(layers[0].style.transform,'translateY(0px)');top=-800;setupAssemblyScroll(root,true);assert.equal(layers[0].style.transform,'translateY(0px)');
 });
-test('theme wave starts at the icon rather than the label and honors reduced motion',async()=>{
- globalThis.innerWidth=1000;globalThis.innerHeight=800;let options,keyframes,updates=0;
- globalThis.document={documentElement:{animate:(keys,opts)=>{keyframes=keys;options=opts;return {finished:Promise.resolve()}}},startViewTransition:update=>{update();return {ready:Promise.resolve(),finished:Promise.resolve()}}};
- const button={disabled:false,getBoundingClientRect:()=>({left:10,top:20,width:230,height:40}),querySelector:()=>({getBoundingClientRect:()=>({left:10,top:20,width:40,height:40})})};
- await transitionTheme(button,()=>updates++);assert.equal(keyframes[0].clipPath,'circle(0px at 30px 40px)');
- const radius=Number(keyframes.at(-1).clipPath.match(/circle\(([^p]+)/)[1]);assert.ok(radius>=Math.hypot(970,760));
- assert.equal(keyframes.at(-1).filter,'blur(0px)');assert.equal(options.duration,620);assert.equal(button.disabled,false);
- document.startViewTransition=()=>{throw Error('Must not animate')};await transitionTheme(button,()=>updates++,true);assert.equal(updates,2);
-});
 test('slower handwriting loops automatically, while Submitted plays only once',()=>{
  let frame,observer,time=0;
  globalThis.requestAnimationFrame=cb=>{frame=cb;return 1};globalThis.cancelAnimationFrame=()=>{};
@@ -44,15 +35,25 @@ test('Submitted uses the normal cadence and draws the smile afterward on each en
  advance(4300);assert.equal(complete,2);control.destroy();
 });
 
-for(const interrupted of [false,true])test(`fallback preserves both appearances and cleans up (interrupted: ${interrupted})`,async()=>{
- let theme='light',mounted=[],created=[];
+for(const interrupted of [false,true])test(`direct theme animation ignores Reduce Motion and cleans up (interrupted: ${interrupted})`,async()=>{
+ let theme='light',mounted=[],created=[],draw;
  globalThis.innerWidth=1000;globalThis.innerHeight=800;globalThis.scrollY=350;globalThis.scrollX=0;
+ globalThis.matchMedia=()=>({matches:true});
+ globalThis.requestAnimationFrame=cb=>{if(interrupted)throw Error('Animation interrupted');draw=cb};
  globalThis.getComputedStyle=()=>({*[Symbol.iterator](){yield '--paper'},getPropertyValue:()=>theme,backgroundColor:theme,color:theme});
  const body={cloneNode:()=>({style:{cssText:''},querySelectorAll:()=>[]}),append(...frames){mounted.push(...frames)}};
- globalThis.document={body,documentElement:{},createElement:()=>{
-  const frame={style:{setProperty(){}},setAttribute(){},append(){},remove(){mounted=mounted.filter(x=>x!==frame)},animate(){return {finished:interrupted?Promise.reject(Error('Cancelled')):Promise.resolve()}}};created.push(frame);return frame
+ globalThis.document={body,documentElement:{},startViewTransition(){throw Error('Must not use native transitions')},createElement:()=>{
+  const frame={style:{setProperty(){}},setAttribute(){},append(){},remove(){mounted=mounted.filter(x=>x!==frame)}};created.push(frame);return frame
  }};
- const button={disabled:false,getBoundingClientRect:()=>({left:30,top:700,width:40,height:40})};await transitionTheme(button,()=>theme='dark');
+ const button={disabled:false,getBoundingClientRect:()=>({left:30,top:700,width:230,height:40}),querySelector:()=>({getBoundingClientRect:()=>({left:30,top:700,width:40,height:40})})};
+ const running=transitionTheme(button,()=>theme='dark',true);
+ if(!interrupted){
+  assert.equal(mounted.length,2);assert.equal(button.disabled,true);
+  draw(1000);assert.equal(created[1].style.clipPath,'circle(0px at 50px 720px)');
+  draw(1310);assert.notEqual(created[1].style.clipPath,'circle(0px at 50px 720px)');assert.equal(button.disabled,true);
+  draw(1620);
+ }
+ await running;
  assert.equal(created[0].style.backgroundColor,'light');assert.equal(created[1].style.backgroundColor,'dark');
  assert.equal(created[0].inert,true);assert.equal(created[1].inert,true);
  assert.equal(theme,'dark');assert.equal(mounted.length,0);assert.equal(button.disabled,false);

@@ -30,3 +30,7 @@ The 28 December screen recording was inspected at 8 frames per second around 0.6
 ## Icon origin and contact refinements
 
 Twelve JavaScript tests and seven backend tests passed. The normal handwriting cadence is restored for Submitted; the smile follows completion. Browser checks verify that the animation origin matches the actual icon center, successful submission of a mocked two-character message, hidden provider note, confirmation visibility, and the existing fallback/mobile/reduced-motion behavior. Confirmation emails remain deferred at the owner’s request.
+
+## Always-on theme animation
+
+The owner explicitly requested theme motion regardless of OS Reduce Motion. The theme effect now updates snapshot masks directly in JavaScript, with no reduced-motion early return and no dependency on native transition/animation APIs. Eleven JavaScript tests passed. Headless Chrome with Reduce Motion enabled verified moving intermediate masks and cleanup in both directions. The actual in-app browser also reported Reduce Motion enabled while displaying intermediate circle masks on both switches, followed by successful cleanup. No desktop screenshots were used.
