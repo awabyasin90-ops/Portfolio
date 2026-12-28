@@ -1487,7 +1487,7 @@
       "note": "Central support below deck."
     },
     {
-      "id": "rear-acrylic-118",
+      "id": "rear-acrylic-103.5",
       "kind": "photo reconstructed",
       "source": null,
       "source_bounds_native": null,
@@ -1514,13 +1514,157 @@
         ]
       ],
       "robot_translation_mm": [
-        -69,
+        -59,
         0,
-        118
+        103.5
       ],
       "evidence": "Photos 31, 53, 63",
       "confidence": "visual reconstruction",
-      "note": "Open rear electronics shelf."
+      "note": "Clear electronics support; broad face is translucent in the viewer."
+    },
+    {
+      "id": "rear-acrylic-edge-103.5-rear",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -114.0,
+        0,
+        103.5
+      ],
+      "evidence": "Open rear photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Visible bright acrylic edge; thickness estimated."
+    },
+    {
+      "id": "rear-acrylic-edge-103.5-front",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -4.0,
+        0,
+        103.5
+      ],
+      "evidence": "Open rear photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Visible bright acrylic edge; thickness estimated."
+    },
+    {
+      "id": "rear-acrylic-edge-103.5-right",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -59,
+        -31.0,
+        103.5
+      ],
+      "evidence": "Open rear photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Visible side edge of the clear shelf; thickness estimated."
+    },
+    {
+      "id": "rear-acrylic-edge-103.5-left",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -59,
+        31.0,
+        103.5
+      ],
+      "evidence": "Open rear photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Visible side edge of the clear shelf; thickness estimated."
     },
     {
       "id": "rear-acrylic-148",
@@ -1556,7 +1700,151 @@
       ],
       "evidence": "Photos 31, 53, 63",
       "confidence": "visual reconstruction",
-      "note": "Open rear electronics shelf."
+      "note": "Clear electronics support; broad face is translucent in the viewer."
+    },
+    {
+      "id": "rear-acrylic-edge-148-rear",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -114.0,
+        0,
+        148
+      ],
+      "evidence": "Open rear photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Visible bright acrylic edge; thickness estimated."
+    },
+    {
+      "id": "rear-acrylic-edge-148-front",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -24.0,
+        0,
+        148
+      ],
+      "evidence": "Open rear photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Visible bright acrylic edge; thickness estimated."
+    },
+    {
+      "id": "rear-acrylic-edge-148-right",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -69,
+        -47.0,
+        148
+      ],
+      "evidence": "Open rear photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Visible side edge of the clear shelf; thickness estimated."
+    },
+    {
+      "id": "rear-acrylic-edge-148-left",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -69,
+        47.0,
+        148
+      ],
+      "evidence": "Open rear photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Visible side edge of the clear shelf; thickness estimated."
     },
     {
       "id": "rear-post--108--43",
@@ -1588,7 +1876,7 @@
       "robot_translation_mm": [
         -108,
         -43,
-        133
+        125
       ],
       "evidence": "Photos 31, 53, 63",
       "confidence": "visual reconstruction",
@@ -1624,7 +1912,7 @@
       "robot_translation_mm": [
         -108,
         43,
-        133
+        125
       ],
       "evidence": "Photos 31, 53, 63",
       "confidence": "visual reconstruction",
@@ -1660,7 +1948,7 @@
       "robot_translation_mm": [
         -30,
         -43,
-        133
+        125
       ],
       "evidence": "Photos 31, 53, 63",
       "confidence": "visual reconstruction",
@@ -1696,7 +1984,7 @@
       "robot_translation_mm": [
         -30,
         43,
-        133
+        125
       ],
       "evidence": "Photos 31, 53, 63",
       "confidence": "visual reconstruction",
@@ -3136,7 +3424,7 @@
       "robot_translation_mm": [
         -59,
         0,
-        109
+        106
       ],
       "evidence": "Photo 5; thesis Fig. 3.7",
       "confidence": "visual reconstruction",
@@ -3172,7 +3460,7 @@
       "robot_translation_mm": [
         -60,
         0,
-        111
+        108
       ],
       "evidence": "Arduino Mega 2560 Rev3 datasheet; photo 5",
       "confidence": "visual reconstruction",
@@ -3208,7 +3496,7 @@
       "robot_translation_mm": [
         -109,
         14,
-        116
+        113
       ],
       "evidence": "Arduino Mega 2560 Rev3 board drawing; rear photo 63",
       "confidence": "visual reconstruction",
@@ -3244,7 +3532,7 @@
       "robot_translation_mm": [
         -109,
         -16,
-        116
+        113
       ],
       "evidence": "Arduino Mega 2560 Rev3 board drawing",
       "confidence": "visual reconstruction",
@@ -3280,7 +3568,7 @@
       "robot_translation_mm": [
         -58,
         -23,
-        113
+        110
       ],
       "evidence": "Arduino Mega 2560 Rev3 board drawing",
       "confidence": "visual reconstruction",
@@ -3316,7 +3604,7 @@
       "robot_translation_mm": [
         -58,
         23,
-        113
+        110
       ],
       "evidence": "Arduino Mega 2560 Rev3 board drawing",
       "confidence": "visual reconstruction",
@@ -3352,7 +3640,7 @@
       "robot_translation_mm": [
         -98,
         0,
-        113
+        110
       ],
       "evidence": "Arduino Mega 2560 Rev3 board drawing",
       "confidence": "visual reconstruction",
@@ -3388,7 +3676,7 @@
       "robot_translation_mm": [
         -20,
         0,
-        113
+        110
       ],
       "evidence": "Arduino Mega 2560 Rev3 board drawing",
       "confidence": "visual reconstruction",
@@ -3424,7 +3712,7 @@
       "robot_translation_mm": [
         -100,
         -23,
-        112
+        109
       ],
       "evidence": "Photo 5; Arduino Mega board drawing",
       "confidence": "visual reconstruction",
@@ -3460,7 +3748,7 @@
       "robot_translation_mm": [
         -100,
         -23,
-        109
+        106
       ],
       "evidence": "Photo 5; Arduino Mega board drawing",
       "confidence": "visual reconstruction",
@@ -3496,7 +3784,7 @@
       "robot_translation_mm": [
         -100,
         23,
-        112
+        109
       ],
       "evidence": "Photo 5; Arduino Mega board drawing",
       "confidence": "visual reconstruction",
@@ -3532,7 +3820,7 @@
       "robot_translation_mm": [
         -100,
         23,
-        109
+        106
       ],
       "evidence": "Photo 5; Arduino Mega board drawing",
       "confidence": "visual reconstruction",
@@ -3568,7 +3856,7 @@
       "robot_translation_mm": [
         -9,
         -23,
-        112
+        109
       ],
       "evidence": "Photo 5; Arduino Mega board drawing",
       "confidence": "visual reconstruction",
@@ -3604,7 +3892,7 @@
       "robot_translation_mm": [
         -9,
         -23,
-        109
+        106
       ],
       "evidence": "Photo 5; Arduino Mega board drawing",
       "confidence": "visual reconstruction",
@@ -3640,7 +3928,7 @@
       "robot_translation_mm": [
         -9,
         23,
-        112
+        109
       ],
       "evidence": "Photo 5; Arduino Mega board drawing",
       "confidence": "visual reconstruction",
@@ -3676,7 +3964,7 @@
       "robot_translation_mm": [
         -9,
         23,
-        109
+        106
       ],
       "evidence": "Photo 5; Arduino Mega board drawing",
       "confidence": "visual reconstruction",
@@ -3712,7 +4000,7 @@
       "robot_translation_mm": [
         -59,
         0,
-        115
+        112
       ],
       "evidence": "Photo 5; thesis Fig. 3.8",
       "confidence": "visual reconstruction",
@@ -3748,7 +4036,7 @@
       "robot_translation_mm": [
         -79,
         0,
-        122
+        119
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -3784,7 +4072,7 @@
       "robot_translation_mm": [
         -89,
         0,
-        127
+        124
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -3820,7 +4108,7 @@
       "robot_translation_mm": [
         -84,
         0,
-        127
+        124
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -3856,7 +4144,7 @@
       "robot_translation_mm": [
         -79,
         0,
-        127
+        124
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -3892,7 +4180,7 @@
       "robot_translation_mm": [
         -74,
         0,
-        127
+        124
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -3928,7 +4216,7 @@
       "robot_translation_mm": [
         -69,
         0,
-        127
+        124
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -3964,7 +4252,7 @@
       "robot_translation_mm": [
         -27,
         0,
-        122
+        119
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -4000,7 +4288,7 @@
       "robot_translation_mm": [
         -37,
         0,
-        127
+        124
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -4036,7 +4324,7 @@
       "robot_translation_mm": [
         -32,
         0,
-        127
+        124
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -4072,7 +4360,7 @@
       "robot_translation_mm": [
         -27,
         0,
-        127
+        124
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -4108,7 +4396,7 @@
       "robot_translation_mm": [
         -22,
         0,
-        127
+        124
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -4144,7 +4432,7 @@
       "robot_translation_mm": [
         -17,
         0,
-        127
+        124
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -4180,7 +4468,7 @@
       "robot_translation_mm": [
         -56,
         -20,
-        122
+        119
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -4216,7 +4504,7 @@
       "robot_translation_mm": [
         -71,
         -20,
-        126.5
+        123.5
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -4252,7 +4540,7 @@
       "robot_translation_mm": [
         -61,
         -20,
-        126.5
+        123.5
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -4288,7 +4576,7 @@
       "robot_translation_mm": [
         -51,
         -20,
-        126.5
+        123.5
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -4324,7 +4612,7 @@
       "robot_translation_mm": [
         -41,
         -20,
-        126.5
+        123.5
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -4360,7 +4648,7 @@
       "robot_translation_mm": [
         -56,
         20,
-        122
+        119
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -4396,7 +4684,7 @@
       "robot_translation_mm": [
         -71,
         20,
-        126.5
+        123.5
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -4432,7 +4720,7 @@
       "robot_translation_mm": [
         -61,
         20,
-        126.5
+        123.5
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -4468,7 +4756,7 @@
       "robot_translation_mm": [
         -51,
         20,
-        126.5
+        123.5
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -4504,7 +4792,7 @@
       "robot_translation_mm": [
         -41,
         20,
-        126.5
+        123.5
       ],
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
@@ -4540,7 +4828,7 @@
       "robot_translation_mm": [
         -99,
         -20,
-        112
+        109
       ],
       "evidence": "Thesis Figs. 3.7\u20133.8",
       "confidence": "visual reconstruction",
@@ -4576,7 +4864,7 @@
       "robot_translation_mm": [
         -99,
         20,
-        112
+        109
       ],
       "evidence": "Thesis Figs. 3.7\u20133.8",
       "confidence": "visual reconstruction",
@@ -4612,7 +4900,7 @@
       "robot_translation_mm": [
         -19,
         -20,
-        112
+        109
       ],
       "evidence": "Thesis Figs. 3.7\u20133.8",
       "confidence": "visual reconstruction",
@@ -4648,7 +4936,7 @@
       "robot_translation_mm": [
         -19,
         20,
-        112
+        109
       ],
       "evidence": "Thesis Figs. 3.7\u20133.8",
       "confidence": "visual reconstruction",
@@ -5728,7 +6016,7 @@
       "robot_translation_mm": [
         -119,
         14,
-        116
+        113
       ],
       "evidence": "Finished rear photo 63; user-marked rear photo",
       "confidence": "visual reconstruction",

@@ -163,12 +163,22 @@ source('battery-support', CREALITY/'Body1620.3mf',
        'Photos 1, 2, 74', 'photo inferred', 'Central support below deck.')
 
 # No source CAD was found for these visible pieces. Their dimensions are inferred.
-for z in (118,148):
-    box('rear-acrylic-'+str(z), [90,94,2.5], [-69,0,z], (110,124,134),
-        'Photos 31, 53, 63', 'Open rear electronics shelf.')
+# The lower support follows the Mega's footprint and sits just above the deck;
+# the wider upper shelf carries the Pi. The old full-width lower shelf cut
+# through the Mega and its motor-driver shield in the rear view.
+for z,center,size in ((103.5,-59,(110,62)),(148,-69,(90,94))):
+    width,depth=size
+    box('rear-acrylic-'+str(z), [width,depth,2.5], [center,0,z], (148,160,168),
+        'Photos 31, 53, 63', 'Clear electronics support; broad face is translucent in the viewer.')
+    for x,label in ((center-width/2,'rear'),(center+width/2,'front')):
+        box('rear-acrylic-edge-%s-%s'%(z,label),[2,depth,2.5],[x,0,z],(174,186,191),
+            'Open rear photos 35 and 63','Visible bright acrylic edge; thickness estimated.')
+    for y,label in ((-depth/2,'right'),(depth/2,'left')):
+        box('rear-acrylic-edge-%s-%s'%(z,label),[width,2,2.5],[center,y,z],(174,186,191),
+            'Open rear photos 35 and 63','Visible side edge of the clear shelf; thickness estimated.')
 for x in (-108,-30):
     for y in (-43,43):
-        cylinder('rear-post-%s-%s'%(x,y), 2.2, 32, [x,y,133], (164,136,87),
+        cylinder('rear-post-%s-%s'%(x,y), 2.2, 46, [x,y,125], (164,136,87),
                  'Photos 31, 53, 63', 'Brass standoff.')
 # Lower power bay. The four installed cells are confirmed by photo 74; the
 # candidate CAD tray alone did not describe the actual two-by-two pack.
@@ -235,7 +245,7 @@ box('power-switch',[5,13,17],[49,-75,78],(184,44,39),
 # In the rear photos this stack sits under the clear Pi shelf, with its USB-B
 # connector facing the open rear. The former center (-9 mm) placed most of
 # the 101 mm board beyond that shelf and left the blue cable unattached.
-def controller_at(x,y,z): return [x-50,y,z]
+def controller_at(x,y,z): return [x-50,y,z-3]
 box('control-arduino-board',[101,53,2],controller_at(-9,0,109),(30,85,142),
     'Photo 5; thesis Fig. 3.7','Arduino Mega 2560 on the upper deck.')
 # The Mega outline follows Arduino's 99 x 53 mm mechanical drawing; the
@@ -346,10 +356,10 @@ def cable(part, points, radius, rgb, evidence, note):
         'visual reconstruction',note)
 box('wiring-usb-blue-pi-plug',[8,10,6],[-122,20,164],(34,45,57),
     'Finished rear photo 63; user-marked rear photo','Plug seated in the upper Pi USB-A port; housing size estimated.')
-box('wiring-usb-blue-arduino-plug',[9,11,9],[-119,14,116],(31,107,182),
+box('wiring-usb-blue-arduino-plug',[9,11,9],[-119,14,113],(31,107,182),
     'Finished rear photo 63; user-marked rear photo','Blue plug seated in the lower Arduino USB-B connector; housing size estimated.')
-cable('wiring-usb-blue',[[-126,20,164],[-135,19,145],[-145,10,105],[-147,-18,65],
-                         [-148,-23,56],[-148,-10,65],[-146,4,84],[-140,14,102],[-124,14,116]],
+cable('wiring-usb-blue',[[-126,20,164],[-132,19,149],[-136,7,128],[-138,-9,110],
+                         [-139,-16,103],[-138,-9,100],[-135,2,102],[-131,12,108],[-124,14,113]],
       2.5,(64,140,208),'Photos 35 and 63; user-marked rear photo',
       'Visible blue USB lead loops down from the Pi to the Arduino Mega. Route inferred from the finished rear view; plug ends are connected.')
 cable('wiring-battery-red',[[-26,-20,65],[-30,-29,77],[2,-36,86],[22,-18,107]],

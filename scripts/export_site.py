@@ -13,6 +13,8 @@ def export(output,base='/Portfolio'):
         shutil.copy2(ROOT/'app/static'/name,static/name)
     if (ROOT/'app/static/graduation').exists():
         shutil.copytree(ROOT/'app/static/graduation',static/'graduation',dirs_exist_ok=True)
+    if (ROOT/'app/static/tekno').exists():
+        shutil.copytree(ROOT/'app/static/tekno',static/'tekno',dirs_exist_ok=True)
     if any(p.get('model') for p in content['projects']):
         shutil.copytree(ROOT/'app/static/vendor',static/'vendor',dirs_exist_ok=True)
     elif (ROOT/'app/static/graduation').exists():

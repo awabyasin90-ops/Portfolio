@@ -1,0 +1,45 @@
+const stages=[
+ {title:'Sensing',detail:'Camera, LiDAR, IMU and encoder data are the proposed inputs. The design separates sensor drivers from mission decisions.',topics:'/scan · /imu/data · camera image'},
+ {title:'Perception',detail:'Dedicated ROS 2 packages describe signs, obstacles, lane center and target detection. Message schemas exist; the detector node entry points remain stubs.',topics:'/stage_sign · /obstacles · /lane_center'},
+ {title:'Mission + safety',detail:'The proposed mission state machine chooses the next task. A safety supervisor has higher priority and can request an emergency stop.',topics:'/mission_state · /safety_status'},
+ {title:'Navigation',detail:'Local goals and Nav2 are designed to turn mission decisions into route commands. The workspace does not establish a completed autonomous run.',topics:'/cmd_vel · navigation goals'},
+ {title:'Command arbitration',detail:'The command mux design prioritizes emergency stop, manual override, mission hold and autonomous commands in that order.',topics:'/teleop_cmd_vel · /safe_cmd_vel'},
+ {title:'STM32 bridge',detail:'The planned bridge packages safe movement requests for the embedded controller and reads back status. Its current node body is a stub.',topics:'/safe_cmd_vel · /stm32/status'}
+];
+const scenarios=[
+ {name:'Clear route',input:'Lane center visible; LiDAR route clear',state:'Continue navigation',command:'Bounded movement request',active:[0,1,2,3,4,5]},
+ {name:'Obstacle',input:'Obstacle blocks the intended route',state:'Wait and request a new route',command:'Hold movement while replanning',active:[0,1,2,3,4]},
+ {name:'Manual override',input:'Operator selects manual control',state:'Manual command takes priority',command:'Bounded teleoperation request',active:[2,4,5]},
+ {name:'Emergency stop',input:'Emergency flag or lost heartbeat',state:'Safety override',command:'Zero movement request',active:[0,2,4,5]}
+];
+export function mountTeknoShowcase(root){
+ root.innerHTML=`<div class="tekno-head"><div><span class="tekno-kicker">Design-stage system study</span><h3>From sensor evidence to a safe command</h3><p>Explore the software architecture specified in the team report and ROS 2 workspace.</p></div><span class="tekno-state">DESIGNED · NOT FIELD-VALIDATED</span></div>
+ <div class="tekno-flow" role="group" aria-label="Software architecture stages"></div>
+ <div class="tekno-detail" aria-live="polite"><strong></strong><p></p><code></code></div>
+ <div class="tekno-lab"><div><span class="tekno-kicker">Decision lab</span><h3>Change the input. Follow the priority.</h3><p>These are illustrative decisions from the documented design, not recorded vehicle telemetry.</p><div class="tekno-scenarios" role="group" aria-label="Example software scenarios"></div></div>
+ <div class="tekno-trace" aria-live="polite"><div><small>EXAMPLE INPUT</small><strong data-trace="input"></strong></div><div><small>DESIGNED DECISION</small><strong data-trace="state"></strong></div><div><small>COMMAND REQUEST</small><strong data-trace="command"></strong></div></div></div>
+ <p class="tekno-source">Source: TeknoSudan critical-design report and the local seven-package ROS 2 workspace. Message definitions and architecture are present; several node entry points and the full-system launch are still stubs.</p>`;
+ const flow=root.querySelector('.tekno-flow'),details=root.querySelector('.tekno-detail');
+ const scenarioChoices=root.querySelector('.tekno-scenarios');
+ let selectedStage=0,selectedScenario=0;
+ stages.forEach((stage,i)=>{const button=document.createElement('button');button.type='button';button.className='tekno-node';
+  button.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span><strong>${stage.title}</strong>`;
+  button.onclick=()=>selectStage(i);flow.append(button)});
+ scenarios.forEach((scenario,i)=>{const button=document.createElement('button');button.type='button';button.textContent=scenario.name;
+  button.onclick=()=>selectScenario(i);scenarioChoices.append(button)});
+ function selectStage(i){selectedStage=i;const stage=stages[i];
+  [...flow.children].forEach((button,j)=>button.setAttribute('aria-pressed',String(j===i)));
+  details.querySelector('strong').textContent=stage.title;
+  details.querySelector('p').textContent=stage.detail;
+  details.querySelector('code').textContent=stage.topics;
+ }
+ function selectScenario(i){selectedScenario=i;const scenario=scenarios[i];
+  [...scenarioChoices.children].forEach((button,j)=>button.setAttribute('aria-pressed',String(j===i)));
+  root.querySelector('[data-trace="input"]').textContent=scenario.input;
+  root.querySelector('[data-trace="state"]').textContent=scenario.state;
+  root.querySelector('[data-trace="command"]').textContent=scenario.command;
+  [...flow.children].forEach((button,j)=>button.classList.toggle('in-route',scenario.active.includes(j)));
+  selectStage([3,1,4,2][i]);
+ }
+ selectStage(selectedStage);selectScenario(selectedScenario);
+}

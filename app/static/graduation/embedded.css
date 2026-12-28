@@ -1,0 +1,44 @@
+.graduation-case{max-width:none}
+.graduation-explorer{--line:#383838;--muted:#bcb8b3;--accent:#ff9b65;background:#111;color:#f4f2ee;border:1px solid #353535;border-radius:22px;padding:24px;margin-top:28px;overflow:clip}
+.graduation-explorer *{box-sizing:border-box}
+.graduation-explorer .eyebrow{color:var(--accent);font-size:11px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+.graduation-explorer h2{font-size:clamp(22px,2.5vw,30px);letter-spacing:-.025em;margin:4px 0 10px}
+.graduation-explorer h3{font-size:20px;margin:0 0 10px}
+.graduation-explorer p{white-space:normal;color:var(--muted);font-size:15px;line-height:1.5;margin:10px 0}
+.graduation-explorer .tabs{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.graduation-explorer button,.graduation-explorer select{font:inherit;cursor:pointer}
+.graduation-explorer .tabs button,.graduation-explorer .choices button,.graduation-explorer .view-buttons button,.graduation-explorer .part-groups button{background:#242424;border:1px solid #494949;color:#f4f2ee;border-radius:8px;padding:9px 13px;font-size:13px}
+.graduation-explorer .tabs button[aria-selected=true],.graduation-explorer .choices button[aria-pressed=true],.graduation-explorer .part-groups button[aria-pressed=true]{background:#f4f2ee;color:#111;border-color:#f4f2ee}
+.graduation-explorer button:focus-visible,.graduation-explorer select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.graduation-explorer .panel{display:none}.graduation-explorer .panel.active{display:block}
+.graduation-explorer .grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px;align-items:start}
+.graduation-explorer .card{min-width:0;background:#1a1a1a;border:1px solid #393939;border-radius:16px;padding:18px}
+.graduation-explorer .row{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
+.graduation-explorer .tag{color:#ffba91;background:#39251e;border-radius:5px;font-size:10px;padding:5px 7px;text-transform:uppercase;letter-spacing:.08em}
+.graduation-explorer .photo{position:relative;background:#242424;border-radius:8px;overflow:hidden;width:fit-content;max-width:100%;margin:auto}
+.graduation-explorer .photo img{display:block;max-width:100%;max-height:540px;width:auto;height:auto}
+.graduation-explorer .photo svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.graduation-explorer .photo .focus{fill:#ff9b6540;stroke:#ffad79;stroke-width:.8}.graduation-explorer .photo .dashed{fill:none;stroke:#fff;stroke-width:.55;stroke-dasharray:1.6 1}
+.graduation-explorer .photo-note,.graduation-explorer .source,.graduation-explorer .label-line{font-size:12px;color:#bcb8b3}
+.graduation-explorer .warning{border-left:3px solid var(--accent);padding-left:12px}
+.graduation-explorer .robot-viewport{width:100%;height:clamp(350px,43vw,510px);min-height:350px;border-radius:10px;background:#151515;overflow:hidden}
+.graduation-explorer .robot-viewport canvas{display:block;width:100%;height:100%;max-width:100%}
+.graduation-explorer .part-groups{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 8px}
+.graduation-explorer .part-groups button{padding:7px 11px;font-size:12px}
+.graduation-explorer .choices{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.graduation-explorer .choices button{padding:7px 10px;font-size:12px}
+.graduation-explorer .part-name{font-size:24px;margin:6px 0}
+.graduation-explorer .assembly-telemetry{border:1px solid #3b3b3b;border-radius:10px;padding:12px 14px;background:#202020;margin-top:14px}
+.graduation-explorer .assembly-telemetry strong{font-size:14px}.graduation-explorer .assembly-telemetry small{display:block;color:var(--muted);margin-top:4px}
+.graduation-explorer .assembly-meter{height:3px;background:#474747;border-radius:3px;overflow:hidden;margin-top:12px}.graduation-explorer .assembly-meter i{display:block;width:0;height:100%;background:var(--accent)}
+.graduation-explorer .assembly-map{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.graduation-explorer .assembly-map span{border:1px solid #4a4a4a;border-radius:4px;color:#c9c5c0;padding:4px 6px;font-size:10px;text-transform:uppercase}.graduation-explorer .assembly-map span.active{color:#ffb181;border-color:var(--accent)}
+.graduation-explorer .view-buttons{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.graduation-explorer .motion-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:16px;align-items:start}
+.graduation-explorer .motion-stage{position:sticky;top:16px;z-index:2}.graduation-explorer .motion-stage .robot-viewport{height:clamp(320px,42vh,430px);min-height:320px}
+.graduation-explorer .motion-inset{display:grid;grid-template-columns:145px minmax(0,1fr);gap:15px;background:#0d0d0d;border:1px solid #393939;border-radius:10px;padding:14px;margin-top:12px;align-items:center}
+.graduation-explorer .motion-inset svg{width:145px;height:160px}.graduation-explorer .motion-inset strong{font-size:16px}.graduation-explorer .motion-inset small{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+.graduation-explorer .speed-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin-top:10px}.graduation-explorer .speed-grid span{color:var(--muted);font-size:12px}.graduation-explorer .speed-grid b{display:block;color:#fff;font-size:13px}.graduation-explorer .speed-grid i{display:block;height:4px;background:var(--accent);border-radius:4px;margin-top:4px}
+.graduation-explorer .motion-step{min-height:440px;display:flex;flex-direction:column;justify-content:center;border-top:1px solid #353535;padding:20px 0}.graduation-explorer .motion-step h3{font-size:clamp(22px,2.6vw,34px)}.graduation-explorer .motion-step.active h3{color:var(--accent)}
+.graduation-explorer .velocity{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media(max-width:900px){.graduation-explorer{padding:14px}.graduation-explorer .grid,.graduation-explorer .motion-layout{grid-template-columns:1fr}.graduation-explorer .motion-stage{top:0}.graduation-explorer .photo img{max-height:420px}.graduation-explorer .robot-viewport{height:440px}.graduation-explorer .motion-stage .robot-viewport{height:340px}.graduation-explorer .motion-step{min-height:360px}}
+@media(max-width:480px){.graduation-explorer .motion-inset{grid-template-columns:95px 1fr;gap:8px;padding:10px}.graduation-explorer .motion-inset svg{width:95px;height:120px}.graduation-explorer .card{padding:12px}.graduation-explorer .robot-viewport{height:350px}}

@@ -37,6 +37,7 @@ body{background:#111;color:#f4f2ee}
 .label-line{font-size:12px;color:#bdb9b3;margin-top:7px}
 .assembly-telemetry{margin-top:15px;border:1px solid #3b3b3b;border-radius:10px;padding:12px 14px;background:#202020}.assembly-telemetry strong{font-size:14px}.assembly-telemetry small{display:block;margin-top:5px;color:#bdb9b3;line-height:1.4}.assembly-meter{height:3px;background:#474747;border-radius:3px;overflow:hidden;margin-top:12px}.assembly-meter i{display:block;width:0;height:100%;background:#ff9b65;transition:width .1s linear}.assembly-map{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}.assembly-map span{border:1px solid #4a4a4a;border-radius:4px;color:#c9c5c0;padding:4px 7px;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.assembly-map span.active{border-color:#ff9b65;color:#ffb181}
 @media(max-width:800px){.motion-stage{top:0}.motion-inset{grid-template-columns:110px minmax(0,1fr);padding:10px}.motion-inset svg{width:110px;height:140px}.speed-grid{gap:4px 8px}.motion-inset strong{font-size:16px}.placement-viewport{height:280px;min-height:280px}}
+.part-groups{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}.part-groups button{background:#292929;color:#f4f2ee;border:1px solid #505050;border-radius:100px;padding:9px 14px;font:inherit;font-weight:650;cursor:pointer}.part-groups button[aria-pressed=true]{background:#f4f2ee;color:#171717}.part-groups button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 </style>
 <main>
 <header><div class="eyebrow">Graduation robot · photo-guided study</div><h1>Every part<br>has a place.</h1><p class="intro">The sloping bumper is front. Follow the layered assembly, compare components with real build photographs, then scroll through six mecanum-wheel movements.</p></header>
@@ -46,6 +47,6 @@ body{background:#111;color:#f4f2ee}
 <footer class="footer">Sources: original build photos 5, 22, 35, 43, 55, 58, 63, 66, 74 · final graduation thesis, Chapter 3 and Table 4.1 · selected local CAD. Photo-guided explanatory model; not a manufacturing drawing.</footer>
 </main>
 <script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/addons/"}}</script>
-<script type="module" src="./robot-3d.js"></script>
-<script src="./explorer-ui.js"></script>
+<script type="module" src="./robot-3d.js?v=2"></script>
+<script type="module" src="./explorer-ui.js?v=2"></script>
 </html>

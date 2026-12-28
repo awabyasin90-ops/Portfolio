@@ -23,7 +23,7 @@ controls.enablePan=false;
 let following=true,cameraGoal=new THREE.Vector3(-390,275,-390);
 let focusHeight=110,focusGoal=new THREE.Vector3(0,112,0);
 camera.position.copy(cameraGoal);controls.target.copy(focusGoal);
-controls.addEventListener('start',()=>following=false);
+controls.addEventListener('start',()=>{if(mount.id==='placement-viewport')following=false});
 scene.add(new THREE.HemisphereLight(0xffffff,0x202532,2.2));
 const key=new THREE.DirectionalLight(0xfff6ec,3.8);
 key.position.set(-220,430,-250);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
@@ -34,10 +34,13 @@ const underFill=new THREE.DirectionalLight(0xe6edf4,3.2);
 underFill.position.set(-110,-240,-110);underFill.visible=false;scene.add(underFill);
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),new THREE.MeshStandardMaterial({color:0x111111,roughness:1}));
 floor.rotation.x=-Math.PI/2;floor.position.y=-1;floor.receiveShadow=true;scene.add(floor);
+const motionGrid=new THREE.GridHelper(3000,75,0x7a8791,0x47525a);
+motionGrid.position.y=.1;motionGrid.material.transparent=true;motionGrid.material.opacity=.56;
+motionGrid.visible=document.getElementById('motion').classList.contains('active');scene.add(motionGrid);
 
 const modelParts=[];
 try{
- const gltf=await new GLTFLoader().loadAsync('./placement-assets/graduation-preview.glb');
+ const gltf=await new GLTFLoader().loadAsync(new URL('./placement-assets/graduation-preview.glb',import.meta.url).href);
  robot.add(gltf.scene);
  gltf.scene.traverse(o=>{
   if(o.isMesh){o.castShadow=true;o.receiveShadow=true;
@@ -170,14 +173,22 @@ function highlight(){
  const interior=power||control||compute||selected==='motors';
  modelParts.forEach(o=>{
   const id=partName(o),active=selected===id;
+  const acrylicPlate=/^rear-acrylic-\d+$/.test(o.name);
+  const blueLead=o.name.startsWith('wiring-usb-blue');
+  const upperControlOccluder=control&&['shelf','pi','cooler','cables'].includes(id);
+  const accentSelected=active&&!['roof-shell','front-nose','lower-frame','main-deck'].includes(id);
   const occludes=!active&&((interior&&['roof-shell','front-nose'].includes(id))||
    (power&&['lower-frame','main-deck'].includes(id))||
    (power&&powerGroups.includes(id))||
    (selected==='arduino'&&id==='shield')||
-   (control&&id==='shelf')||(selected==='motors'&&id==='lower-frame'));
+   upperControlOccluder||
+   (selected==='motors'&&id==='lower-frame'));
   const mats=Array.isArray(o.material)?o.material:[o.material];
-  mats.forEach(m=>{m.transparent=occludes;m.opacity=occludes?(power ? .08 : .16):1;m.depthWrite=!occludes;
-   if('emissive' in m){m.emissive.setHex(active?0x999999:0x000000);m.emissiveIntensity=active?.25:0}});
+  mats.forEach(m=>{m.transparent=occludes||acrylicPlate;
+   m.opacity=occludes?(upperControlOccluder ? .035 : (power ? .08 : .16)):(acrylicPlate?(active?.54:.34):1);
+   m.depthWrite=!occludes&&!acrylicPlate;
+   if('emissive' in m){m.emissive.setHex(accentSelected?0x8b5a2c:(blueLead?0x0b3159:0x000000));
+    m.emissiveIntensity=accentSelected?.16:(blueLead?.32:0)}});
  });
  wheels.forEach(w=>w.traverse(o=>{if(o.isMesh&&'emissive' in o.material){o.material.emissive.setHex(selected==='wheels'?0x6f3017:0x000000);o.material.emissiveIntensity=selected==='wheels'?.32:0}}));
  motorParts.forEach(o=>o.material.emissive.setHex(selected==='motors'?0x543122:0x000000));
@@ -194,20 +205,23 @@ new ResizeObserver(resize).observe(document.getElementById('placement-viewport')
 new ResizeObserver(resize).observe(document.getElementById('robot-viewport'));
 window.addEventListener('robot-view',e=>{
  mount=document.getElementById(e.detail.target);mount.append(renderer.domElement);resize();
+ controls.enabled=e.detail.target==='placement-viewport';
  selected=e.detail.target==='robot-viewport'?'':window.selectedRobotPart||'roof-shell';highlight();
+ motionGrid.visible=e.detail.target==='robot-viewport';
  robot.position.set(0,0,0);robot.rotation.y=0;wheels.forEach(w=>w.rotation.x=0);
  runTime=0;setPath();
  assemblyStart=e.detail.target==='placement-viewport'?performance.now():-Infinity;
  const inspectBelow=e.detail.target==='placement-viewport'&&
   ['battery-support','batteries','bms','boost','buck','charger','voltage','switch','motors'].includes(selected);
  focusHeight=inspectBelow?65:110;underFill.visible=inspectBelow;
- if(e.detail.target==='robot-viewport')cameraGoal.set(-390,275,-390);
+ if(e.detail.target==='robot-viewport')cameraGoal.copy(robot.position).add(new THREE.Vector3(0,290,400));
  if(inspectBelow)cameraGoal.set(-80,-390,-80);
  following=true;
 });
 const presets={
  hero:[-390,275,-390],front:[0,190,-480],left:[-480,190,0],
- right:[480,190,0],rear:[0,190,480],top:[-70,610,-80],underside:[-80,-390,-80]
+ right:[480,190,0],rear:[0,190,480],'rear-top':[0,340,420],
+ 'control-top':[0,500,240],top:[-70,610,-80],underside:[-80,-390,-80]
 };
 const initialView=new URLSearchParams(location.search).get('view');
 if(initialView&&presets[initialView]){
@@ -237,12 +251,12 @@ const stages={
  charger:[3800,720,[0,85,0]],voltage:[4100,720,[0,85,0]],
  switch:[4400,650,[45,0,0]],'main-deck':[4900,900,[0,140,0]],
  arduino:[5700,850,[0,120,0]],shield:[6350,760,[0,125,0]],
- shelf:[7050,900,[0,130,0]],pi:[7800,850,[0,145,0]],
- cooler:[8400,700,[0,130,0]],cables:[8950,850,[0,95,0]],
+ shelf:[7050,900,[165,130,0]],pi:[7800,850,[165,145,0]],
+ cooler:[8400,700,[165,130,0]],cables:[8950,850,[165,95,0]],
  'front-nose':[9600,900,[0,15,-130]],'roof-shell':[10300,1100,[0,170,0]],
  lidar:[11300,900,[0,145,0]],complete:[12400,1,[0,0,0]]
 };
-const stageOrder=[['lower-frame','Printed chassis'],['motors','Four geared motors and encoders'],['wheels','Four handed mecanum wheels'],['battery-support','Battery tray'],['batteries','Two holders and four cells'],['bms','Battery management board'],['boost','Boost converter'],['buck','Buck converter'],['charger','Type-C charging module'],['voltage','Voltage sensor'],['switch','Power switch'],['main-deck','Structural deck'],['arduino','Arduino Mega'],['shield','Plug-in motor shield'],['shelf','Clear plates and brass standoffs'],['pi','Raspberry Pi 4'],['cooler','Pi cooler'],['cables','Observed cable runs'],['front-nose','Forward bumper'],['roof-shell','Roof and side cover'],['lidar','Roof LiDAR'],['complete','Assembly complete · inspect any part']];
+const stageOrder=[['lower-frame','Printed chassis'],['motors','Four geared motors and encoders'],['wheels','Four handed mecanum wheels'],['battery-support','Battery tray'],['batteries','Two holders and four cells'],['bms','Battery management board'],['boost','Boost converter'],['buck','Buck converter'],['charger','Type-C charging module'],['voltage','Voltage sensor'],['switch','Power switch'],['main-deck','Structural deck'],['arduino','Arduino Mega on its lower clear support'],['shield','Motor driver shield seats on the Arduino Mega'],['shelf','Upper clear Pi plate and brass standoffs'],['pi','Raspberry Pi 4'],['cooler','Pi cooler'],['cables','Observed cable runs'],['front-nose','Forward bumper'],['roof-shell','Roof and side cover'],['lidar','Roof LiDAR'],['complete','Assembly complete · inspect any part']];
 const totalAssemblyMs=12600;
 let reportedStage='';
 function stageForMesh(o){const n=o.name||'';
@@ -283,19 +297,46 @@ function animateAssembly(now){
  });
  const current=stageOrder.filter(([id])=>elapsed>=stages[id][0]);
  const stage=current.at(-1)?.[0]||'lower-frame';
+ const inspectController=stage==='arduino'||stage==='shield';
+ modelParts.forEach(part=>{part.visible=!(inspectController&&['shelf','pi','cooler','cables'].includes(stageForMesh(part)))});
  if(stage!==reportedStage){reportedStage=stage;
+  if(mount.id==='placement-viewport'&&stage==='arduino'){
+   cameraGoal.copy(robot.position).add(new THREE.Vector3(...presets['control-top']));following=true;
+  }
+  if(mount.id==='placement-viewport'&&stage==='roof-shell'){
+   cameraGoal.copy(robot.position).add(new THREE.Vector3(...presets.hero));following=true;
+  }
   window.dispatchEvent(new CustomEvent('robot-assembly-stage',{detail:{id:stage,label:stageOrder.find(([id])=>id===stage)[1]}}));
  }
  const progress=document.getElementById('assembly-progress');
  if(progress)progress.style.width=Math.max(0,Math.min(100,elapsed/totalAssemblyMs*100))+'%';
 }
-let pathPoints=[],pathLine;
-const pathMat=new THREE.LineDashedMaterial({color:0xf4f2ee,dashSize:7,gapSize:6,transparent:true,opacity:.7});
+let pathPoints=[],pathLine,lastPathRobot=new THREE.Vector3();
+const pathMat=new THREE.LineDashedMaterial({color:0xffaa70,dashSize:9,gapSize:5,transparent:true,opacity:.95});
+const previewMat=new THREE.LineDashedMaterial({color:0xf4f2ee,dashSize:6,gapSize:6,transparent:true,opacity:.78});
+const previewLine=new THREE.Line(new THREE.BufferGeometry(),previewMat);scene.add(previewLine);
+const pathMarker=new THREE.Mesh(new THREE.SphereGeometry(3.5,12,8),new THREE.MeshBasicMaterial({color:0xffb47e}));
+scene.add(pathMarker);
+function guidePoint(){const yaw=robot.rotation.y;
+ return new THREE.Vector3(robot.position.x+150*Math.cos(yaw),2,robot.position.z-150*Math.sin(yaw));
+}
 function setPath(){
  if(pathLine){scene.remove(pathLine);pathLine.geometry.dispose()}
- pathPoints=[new THREE.Vector3(robot.position.x,1.5,robot.position.z)];
+ lastPathRobot.copy(robot.position);pathPoints=[guidePoint()];pathMarker.position.copy(pathPoints[0]);
  const geometry=new THREE.BufferGeometry().setFromPoints(pathPoints);
  pathLine=new THREE.Line(geometry,pathMat);scene.add(pathLine);
+}
+function updatePathPreview(speeds){
+ const v=bodyMix(speeds),speed=MAX_SURFACE_MM_PER_SEC,points=[];
+ let x=robot.position.x,z=robot.position.z,yaw=robot.rotation.y;
+ for(let i=0;i<22;i++){
+  points.push(new THREE.Vector3(x+150*Math.cos(yaw),2.5,z-150*Math.sin(yaw)));
+  yaw+=v.yaw*speed/TURN_ARM_MM*.12;
+  x-=(v.forward*Math.sin(yaw)+v.left*Math.cos(yaw))*speed*.12;
+  z+=(-v.forward*Math.cos(yaw)+v.left*Math.sin(yaw))*speed*.12;
+ }
+ previewLine.geometry.dispose();previewLine.geometry=new THREE.BufferGeometry().setFromPoints(points);
+ previewLine.computeLineDistances();
 }
 setPath();
 function bodyMix(s){
@@ -318,16 +359,20 @@ function tick(now){
   const dz=(-v.forward*Math.cos(yaw)+v.left*Math.sin(yaw))*speed*dt;
   robot.position.x+=dx;robot.position.z+=dz;
   wheels.forEach((w,i)=>w.rotation.x+=state.speeds[i]*speed/WHEEL_RADIUS_MM*dt);
-  if(pathPoints.length===0||pathPoints[pathPoints.length-1].distanceToSquared(robot.position)>30){
-   pathPoints.push(new THREE.Vector3(robot.position.x,1.5,robot.position.z));
+  if(lastPathRobot.distanceToSquared(robot.position)>30){
+   lastPathRobot.copy(robot.position);pathPoints.push(guidePoint());pathMarker.position.copy(pathPoints.at(-1));
    pathLine.geometry.dispose();pathLine.geometry=new THREE.BufferGeometry().setFromPoints(pathPoints);
    pathLine.computeLineDistances();
   }
  }
- // Keep the model centred as the robot moves, while preserving the chosen view.
+ // The motion camera remains above the rear of the robot as its heading changes.
  const desiredFocus=new THREE.Vector3(robot.position.x,focusHeight,robot.position.z);
  const followDelta=desiredFocus.clone().sub(focusGoal);
  focusGoal.copy(desiredFocus);cameraGoal.add(followDelta);
+ if(motionActive)cameraGoal.copy(robot.position).add(new THREE.Vector3(0,290,400).applyAxisAngle(new THREE.Vector3(0,1,0),robot.rotation.y));
+ pathLine.visible=motionActive;pathMarker.visible=motionActive;
+ previewLine.visible=motionActive;
+ if(motionActive)updatePathPreview(state.speeds);
  if(following){
   camera.position.lerp(cameraGoal,Math.min(1,dt*5));
   controls.target.lerp(focusGoal,Math.min(1,dt*5));

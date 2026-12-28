@@ -43,11 +43,31 @@ const photoFocus={
 for(const p of parts)if(photoFocus[p.id])p.shape=photoFocus[p.id];
 parts.splice(parts.findIndex(p=>p.id==='rear-electronics'),1);
 const partChoices=document.getElementById('part-choices');
-parts.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.label;b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>selectPart(i);partChoices.append(b)});
+const groups=[
+ ['Body',['roof-shell','front-nose','lower-frame','main-deck']],
+ ['Drive',['motors','wheels']],
+ ['Power',['battery-support','batteries','bms','boost','buck','charger','voltage','switch']],
+ ['Electronics',['arduino','shield','shelf','pi','cooler','cables']],
+ ['Details',['lidar','fasteners']]
+];
+const groupChoices=document.createElement('div');groupChoices.className='part-groups';
+groupChoices.setAttribute('role','group');groupChoices.setAttribute('aria-label','Robot component groups');
+partChoices.before(groupChoices);
+let activeGroup=0,selectedPart=0;
+function showGroup(index,selectFirst=true){
+ activeGroup=index;groupChoices.replaceChildren();partChoices.replaceChildren();
+ groups.forEach(([label],i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;
+  b.setAttribute('aria-pressed',String(i===index));b.onclick=()=>showGroup(i);groupChoices.append(b)});
+ groups[index][1].forEach(id=>{const i=parts.findIndex(p=>p.id===id),b=document.createElement('button');
+  b.type='button';b.textContent=parts[i].label;b.dataset.partIndex=String(i);
+  b.onclick=()=>selectPart(i);partChoices.append(b)});
+ if(selectFirst)selectPart(parts.findIndex(p=>p.id===groups[index][1][0]));
+ else [...partChoices.children].forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.partIndex)===selectedPart)));
+}
 function selectPart(i){
- const p=parts[i];[...partChoices.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+ selectedPart=i;const p=parts[i];[...partChoices.children].forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.partIndex)===i)));
  document.getElementById('photo-title').textContent=p.label;
- const img=document.getElementById('evidence-photo');img.src=`placement-assets/photo-${p.photo}.jpg`;img.alt=`Original graduation robot photo ${p.photo}, highlighting ${p.label.toLowerCase()}`;
+ const img=document.getElementById('evidence-photo');img.src=new URL(`./placement-assets/photo-${p.photo}.jpg`,import.meta.url).href;img.alt=`Original graduation robot photo ${p.photo}, highlighting ${p.label.toLowerCase()}`;
  document.getElementById('highlight').innerHTML=p.shape||'';
  document.getElementById('photo-note').textContent=p.note;
  document.getElementById('part-name').textContent=p.label;
@@ -56,12 +76,12 @@ function selectPart(i){
  window.selectedRobotPart=p.id;
  window.dispatchEvent(new CustomEvent('robot-part',{detail:{id:p.id}}));
  const view=['battery-support','batteries','bms','boost','buck','charger','voltage','switch','motors'].includes(p.id)?'underside':
-  ['shelf','pi','cooler','cables'].includes(p.id)?'rear':
-  ['arduino','shield','main-deck'].includes(p.id)?'top':
+  ['shelf','pi','cooler','cables'].includes(p.id)?'rear-top':
+  ['arduino','shield','main-deck'].includes(p.id)?'control-top':
   p.id==='front-nose'?'front':'hero';
  window.dispatchEvent(new CustomEvent('robot-camera',{detail:{view}}));
 }
-selectPart(0);
+showGroup(0);
 const layerOrder=['drive','power','control','compute','cover'];
 const layerFor=id=>['lower-frame','motors','wheels'].includes(id)?'drive':
  ['battery-support','batteries','bms','boost','buck','charger','voltage','switch'].includes(id)?'power':
@@ -146,6 +166,8 @@ function tab(which){
 }
 document.getElementById('tab-placement').onclick=()=>tab('placement');
 document.getElementById('tab-motion').onclick=()=>tab('motion');
+document.querySelector('#motion .view-buttons')?.remove();
+document.getElementById('robot-status').textContent='Rear-top camera follows the robot. Orange is its side trace; white dashes preview the commanded direction on the floor grid.';
 document.querySelectorAll('[data-camera]').forEach(b=>b.onclick=()=>window.dispatchEvent(new CustomEvent('robot-camera',{detail:{view:b.dataset.camera}})));
 document.getElementById('replay-assembly').onclick=()=>window.dispatchEvent(new Event('robot-assembly-replay'));
 if(location.hash==='#motion'){tab('motion');setTimeout(()=>document.getElementById('motion').scrollIntoView({block:'start'}),150)}

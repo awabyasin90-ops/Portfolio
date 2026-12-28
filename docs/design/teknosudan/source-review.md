@@ -1,0 +1,5 @@
+# TeknoSudan software showcase source review
+
+The public project study uses the TeknoSudan critical-design report, the team's architecture diagrams, and the local `teknosudan_ws` ROS 2 package tree as design evidence. The workspace describes seven packages and message interfaces. Direct review of `mission_manager.py`, `safety_supervisor.py`, `cmd_mux.py`, and `stm32_bridge.py` found planned inputs, outputs, priority rules and `pass` entry points. The interactive scenarios therefore explain intended command decisions; they do not show a completed autonomous UGV test.
+
+The local `YOLO/Untitled.mov` was reviewed as a candidate reference clip. It shows a person and on-screen safety-equipment detections under the title “Industrial Safety Robot,” which belongs to the graduation robot material, so it was excluded from this TeknoSudan page. No footage was labelled as a TeknoSudan vehicle run without matching evidence. Two short original concept GIFs from the project-evidence folder provide design-stage visual context. The [QA screenshot](software-showcase-qa.png) records the interactive page after selecting the emergency-stop scenario.

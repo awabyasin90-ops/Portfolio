@@ -149,9 +149,10 @@ def public_site():return published_content()
 @app.get('/api/admin/content')
 def get_content(row=Depends(admin)):return json.loads(setting('draft'))
 
+BUNDLED_IMAGE_ASSETS={'/static/awab-yasin.webp','/static/tekno/software-study.gif','/static/tekno/decision-lab.gif'}
 def valid_link(value):
     if not value:return True
-    return isinstance(value,str) and (value.startswith('/media/') or value=='/static/awab-yasin.webp' or (urlparse(value).scheme=='https' and bool(urlparse(value).netloc)))
+    return isinstance(value,str) and (value.startswith('/media/') or value in BUNDLED_IMAGE_ASSETS or (urlparse(value).scheme=='https' and bool(urlparse(value).netloc)))
 
 def validate_content(content):
     if not isinstance(content,dict) or not all(k in content for k in ('profile','projects','skills','courses','settings')):raise HTTPException(422,'Missing content sections.')
@@ -191,7 +192,7 @@ def validate_content(content):
         if isinstance(obj,dict):
             for key,value in obj.items():
                 if key in ('linkedin','github','url','image','portrait','video','hero_video','model','document') and not valid_link(value):raise HTTPException(422,'Use HTTPS links or uploaded media.')
-                if key in ('image','portrait','video','hero_video','model','document') and value and not (value.startswith('/media/') or value=='/static/awab-yasin.webp'):raise HTTPException(422,'Upload media before attaching it.')
+                if key in ('image','portrait','video','hero_video','model','document') and value and not (value.startswith('/media/') or value in BUNDLED_IMAGE_ASSETS):raise HTTPException(422,'Upload media before attaching it.')
                 walk(value)
         elif isinstance(obj,list):
             for value in obj:walk(value)

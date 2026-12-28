@@ -75,6 +75,35 @@
       "simulation": "The interactive model demonstrates six wheel-command modes: forward, strafe, diagonal travel, an arc, in-place turn and offset pivot. Paths are ideal kinematic illustrations, not measured performance.",
       "results": "Explore the photo-guided 3D reconstruction and compare each visible assembly layer with the actual robot. Dimensions and hidden fixings that cannot be established from the available photos are marked as estimates.",
       "reflection": "The digital reconstruction reveals where source CAD revisions and final assembly photographs disagree. Physical measurements and camera calibration are the next step toward a true as-built digital twin."
+    },
+    {
+      "id": "teknosudan-ugv-software-systems",
+      "title": "TeknoSudan UGV — Software & Systems Design",
+      "status": "Design-stage engineering · 2026",
+      "summary": "A ROS 2 software architecture for a competition UGV, connecting perception, mission logic, navigation, safety arbitration and an embedded-controller bridge.",
+      "tags": [
+        "ROS 2",
+        "Systems Design",
+        "Autonomy",
+        "Software"
+      ],
+      "image": "/static/tekno/software-study.gif",
+      "image_alt": "Animated diagram of the proposed TeknoSudan sensing, perception, mission, navigation and motor-bridge layers.",
+      "system_showcase": true,
+      "contribution": "Software and systems design",
+      "problem": "An unmanned ground vehicle needs to turn mixed sensor evidence and course requirements into movement requests without allowing mission logic to override safety.",
+      "research": "The team critical-design report and seven-package ROS 2 workspace define proposed interfaces for sign and obstacle perception, localization, mission states, Nav2 goals, telemetry and embedded control. The earlier qualification report records a design iteration.",
+      "design": "I structured the software responsibilities around dedicated perception, navigation, mission, bridge, telemetry and message packages. The project page explores the intended data flow rather than a 3D vehicle model.",
+      "architecture": "Camera and LiDAR observations feed perception and localization. A mission state machine chooses stage behavior; safety supervision and command arbitration take priority before any movement request reaches the STM32 bridge.",
+      "simulation": "The decision lab lets visitors switch between a clear route, blocked route, manual control and an emergency stop. Its outputs are explanatory design scenarios, not recorded robot telemetry.",
+      "results": "The repository contains package structure, message definitions and design notes. Several node entry points and full-system launch files remain stubs, so completed autonomous driving and field validation are not claimed.",
+      "reflection": "The next engineering step is to implement the mission and safety nodes, exercise them with fake publishers, then validate the integrated behavior in Gazebo and on hardware with logged tests.",
+      "gallery": [
+        {
+          "image": "/static/tekno/decision-lab.gif",
+          "caption": "Concept study for software decisions; an illustrative simulation, not a recorded UGV run."
+        }
+      ]
     }
   ],
   "courses": [],
