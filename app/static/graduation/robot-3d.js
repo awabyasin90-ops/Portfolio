@@ -79,7 +79,7 @@ stations.forEach((s,i)=>{
  wheel.userData.assembledPosition=wheel.position.clone();
  const core=new THREE.Mesh(new THREE.CylinderGeometry(29,29,35,40),bodyMat.clone());
  core.rotation.z=Math.PI/2;wheel.add(core);core.castShadow=true;
- const hub=new THREE.Mesh(new THREE.CylinderGeometry(21.5,21.5,38,48),hubFace.clone());
+ const hub=new THREE.Mesh(new THREE.CylinderGeometry(23.5,23.5,38,48),hubFace.clone());
  hub.rotation.z=Math.PI/2;wheel.add(hub);hub.castShadow=true;
  for(const face of [-1,1]){
   // The finished side photographs show a silver fan-cast face, rather than
@@ -87,20 +87,20 @@ stations.forEach((s,i)=>{
   for(let k=0;k<8;k++){
    const a=k*Math.PI/4;
    const point=(r,angle)=>[r*Math.cos(angle),r*Math.sin(angle)];
-   const p0=point(5,a),p1=point(12,a+.10),p2=point(18,a+.34);
-   const p3=point(18,a+.48),p4=point(12,a+.27),p5=point(5,a+.18);
+   const p0=point(5.5,a),p1=point(13,a+.10),p2=point(20,a+.34);
+   const p3=point(20,a+.48),p4=point(13,a+.27),p5=point(5.5,a+.18);
    const groove=new THREE.Shape();groove.moveTo(...p0);
    groove.quadraticCurveTo(...p1,...p2);groove.lineTo(...p3);
    groove.quadraticCurveTo(...p4,...p5);groove.closePath();
    const recess=new THREE.Mesh(new THREE.ShapeGeometry(groove),hubRecess.clone());
    recess.rotation.y=face*Math.PI/2;recess.position.x=face*19.08;wheel.add(recess);
   }
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(21.5,1.2,8,48),edgeMetal.clone());
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(23.5,1.2,8,48),edgeMetal.clone());
   ring.rotation.y=Math.PI/2;ring.position.x=face*19.1;wheel.add(ring);
   for(let k=0;k<10;k++){
    const a=k*2*Math.PI/10;
    const bolt=new THREE.Mesh(new THREE.SphereGeometry(.8,8,6),edgeMetal.clone());
-   bolt.position.set(face*19.75,20.6*Math.sin(a),20.6*Math.cos(a));wheel.add(bolt);
+   bolt.position.set(face*19.75,22.6*Math.sin(a),22.6*Math.cos(a));wheel.add(bolt);
   }
   const bore=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.2,.8,24),dark.clone());
   bore.rotation.z=Math.PI/2;bore.position.x=face*19.6;wheel.add(bore);

@@ -18,6 +18,8 @@ The [selected BMS underside view](model-bms-selected.png) checks that choosing a
 
 The [left roof window revision](model-left-roof-window-revision.png) follows a [normalized side-face measurement](side-window-fit.md) of finished photo 58. The prior opening was too high, long and rearward. This revision puts its front and rear edges at roughly 0.108 and 0.628 of the model cover's visible length, compared with 0.105 and 0.639 in the photo. The cameras are not calibrated, so this is a local proportion check rather than a whole-model accuracy figure.
 
+The [wheel hub revision](model-left-hub-revision.png) follows a [side-photo proportion check](wheel-hub-fit.md). Its brighter silver face now occupies about 55% of the wheel's visible width, close to the approximate 56% in finished photo 58. Roller count and mechanical details remain unmeasured.
+
 The BMS and blue voltage board were corrected to run front–rear in the lower bay after comparing their silhouettes with exposed underside photo 22. The [selected voltage-board view](model-voltage-selected.png) checks its location between the forward motors. The boost board gained the two visible capacitor caps and blue terminals. This is more faithful to the photographed component layout, though hidden board thickness and mating points are still unmeasured.
 
 These corrections do not establish 99% accuracy. Before assigning a percentage, annotate original-resolution landmarks, fit a camera for each view, calculate reprojection and silhouette error, and measure the hidden mechanical interfaces.
