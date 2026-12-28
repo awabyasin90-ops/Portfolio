@@ -1,4 +1,4 @@
-import {setupContact} from './contact.js?v=4';
+import {setupContact} from './contact.js?v=5';
 import {transitionTheme,setupAssemblyScroll} from './motion.js?v=5';
 import {handwriting} from './handwriting.js?v=5';
 const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];

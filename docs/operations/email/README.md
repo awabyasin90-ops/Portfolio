@@ -1,6 +1,6 @@
 # Contact confirmations — Python + Gmail
 
-Approved on 28 December 2026: **English only**, sent after a visitor's message is saved. Gmail is the sender; the private Python `/admin` inbox remains the receiver. Replies to the confirmation go to **awab.yasin.eng@gmail.com**. The dedicated Gmail address has not been supplied yet.
+Approved on 28 December 2026: **English only**, sent after a visitor's message is saved. Gmail is the sender; the private Python `/admin` inbox remains the receiver. Replies to the confirmation go to **awab.yasin.eng@gmail.com**. The owner configured the sender as `awab.yasin.eng@gmail.com`; credentials stay only in the private settings file.
 
 ## What the visitor receives
 
@@ -18,7 +18,7 @@ The visitor's name and message are never inserted into the outgoing subject, bod
 
 ## Local testing now
 
-Local Python defaults to `capture` mode. Submit the form at `http://127.0.0.1:8770/`, then open the private Inbox at `/admin`. Choose **Refresh inbox** to see processing complete. The status says **Confirmation preview saved — no email sent**. The `.eml` file is stored under `.local/email-previews/` with owner-only permissions; open it locally to inspect the email. This folder is not publicly served, exported or committed.
+For isolated Python-backend testing, clear the Formspree ID in the draft, publish locally and configure `capture` mode first. Without explicit email settings, local Python defaults to capture mode. Submit the form at `http://127.0.0.1:8770/`, then open the private Inbox at `/admin`. Choose **Refresh inbox** to see processing complete. The status says **Confirmation preview saved — no email sent**. The `.eml` file is stored under `.local/email-previews/` with owner-only permissions; open it locally to inspect the email. This folder is not publicly served, exported or committed.
 
 Each contact is saved together with its queue entry in one database transaction. A separate worker processes the queue without delaying the visitor's response. Capture mode makes no network connection. Production defaults to `off` unless explicitly configured.
 
@@ -65,7 +65,9 @@ For a server deployment, inject `PORTFOLIO_EMAIL_MODE=smtp`, `GMAIL_USERNAME`, `
 
 ## Hosting boundary
 
-The Python version always posts to its own `/api/contact`, even if a Formspree ID remains in the public profile. The existing GitHub Pages export continues using Formspree until the Python host is deployed. Pages cannot run this queue, inbox or SMTP sender. The public contact email and animations are unchanged.
+The configured Formspree ID takes priority on both the Python preview and GitHub Pages. Both currently post to `https://formspree.io/f/xpprbarq`, at the owner’s request. To select the Python inbox/Gmail path later, clear the Formspree ID on the Python deployment. Pages cannot run this queue, inbox or SMTP sender. The public contact email and animations are unchanged.
+
+For the active Formspree flow, incoming notifications go to the recipient configured in Formspree. Sender thank-you emails require its Auto Response action, documented on Professional and Business plans. The local Gmail credentials do not add autoresponses to GitHub Pages or Formspree. The Python backend currently stores incoming enquiries in the private inbox; an owner-email notification would require a separate feature before moving away from Formspree.
 
 Google Cloud VM creation, domain/HTTPS setup, production Gmail delivery and scheduled backups remain deployment steps; this change does not create cloud resources or activate external email sending.
 

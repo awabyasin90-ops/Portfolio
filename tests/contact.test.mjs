@@ -26,9 +26,16 @@ test('service rejection preserves text and never displays submission animation',
  const {form,nodes}=fixture();setupContact(form,{formspree_id:'xpprbarq'},{fetcher:async()=>({ok:false,json:async()=>({errors:[{message:'Please check your email.'}]})})});
  await form.onsubmit({preventDefault(){}});assert.equal(form.resets,0);assert.equal(nodes['.contact-success'].hidden,true);assert.equal(nodes['.form-status'].textContent,'Please check your email.');assert.equal(nodes['button[type=submit]'].disabled,false);
 });
-test('Python hosting always saves through the local API even with a Formspree ID',async()=>{
+test('Python preview uses the same replacement Formspree form as the public site',async()=>{
  const {form,nodes}=fixture();let endpoint;
  setupContact(form,{formspree_id:'xpprbarq'},{fetcher:async url=>{endpoint=url;return {ok:true,json:async()=>({ok:true})}}});
+ await form.onsubmit({preventDefault(){}});
+ assert.equal(endpoint,'https://formspree.io/f/xpprbarq');assert.equal(form.resets,1);
+ assert.equal(nodes['.form-status'].textContent,'Thank you. Your message was submitted successfully.');
+});
+test('Python inbox is used only when no Formspree form is configured',async()=>{
+ const {form,nodes}=fixture();let endpoint;
+ setupContact(form,{formspree_id:''},{fetcher:async url=>{endpoint=url;return {ok:true,json:async()=>({ok:true})}}});
  await form.onsubmit({preventDefault(){}});
  assert.equal(endpoint,'/api/contact');assert.equal(form.resets,1);
  assert.equal(nodes['.form-status'].textContent,'Thank you. Your message is in my portfolio inbox.');
