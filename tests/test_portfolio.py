@@ -107,5 +107,9 @@ class PortfolioTests(unittest.TestCase):
             export(d,'/Portfolio');p=Path(d);html=(p/'index.html').read_text()
             self.assertIn('data-static="true"',html);self.assertIn('/Portfolio/static/app.js',html)
             self.assertFalse((p/'admin.html').exists());self.assertFalse((p/'static/admin.js').exists());self.assertFalse((p/'portfolio.sqlite3').exists())
-            self.assertEqual(json.loads((p/'content.json').read_text())['projects'],[])
+            projects=json.loads((p/'content.json').read_text())['projects']
+            robot=next(item for item in projects if item['id']=='autonomous-industrial-safety-robot')
+            self.assertTrue((p/robot['image'].lstrip('/')).exists())
+            self.assertTrue((p/robot['explorer'].lstrip('/')).exists())
+            self.assertTrue((p/'static/graduation/placement-assets/graduation-preview.glb').exists())
 if __name__=='__main__':unittest.main()

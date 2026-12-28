@@ -12,6 +12,7 @@ The latest approved design is documented by section below. Each folder contains 
 - [Footer — a real ending](design/footer/README.md)
 - [Private admin — ownership of content](design/admin/README.md)
 - [Assembly & simulation — explore, then operate](design/assembly/README.md)
+- [Graduation robot — photo references, 3D replay and visual review](design/graduation-robot/README.md)
 
 - [Animation collection](../Animations/README.md)
 - [Operations and publishing](operations/README.md)
@@ -24,7 +25,7 @@ The latest approved design is documented by section below. Each folder contains 
 - Supplied portrait and professional headline are approved input.
 - LinkedIn research postponed by the user.
 - Grayscale light/dark, red separated handwriting, approved timing and sweeping underlines.
-- Projects remain empty until original project content is arranged.
+- The graduation robot now has a photo-registered interactive study and project record. Other projects remain unpublished until their original evidence is arranged.
 - No screenshot assets; no Experience, Engineering Log or CV links.
 - Python backend, browser HTML/CSS/JavaScript for the approved interactive quality. C++ is reserved for future actual engineering computation, not added without a purpose.
 - English first. Content is separated from presentation for later Arabic/Turkish work; translations are not yet supplied or implemented.

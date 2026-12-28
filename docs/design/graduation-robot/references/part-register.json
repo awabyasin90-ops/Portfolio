@@ -1,0 +1,178 @@
+[
+  {
+    "group": "lower-frame",
+    "title": "Motor frame",
+    "primary_photo": 22,
+    "reference": "lower-frame/reference.jpg",
+    "status": "CAD candidate plus photo correction",
+    "visible_check": "Printed lower structure; check the side rail against finished photo 58."
+  },
+  {
+    "group": "motors",
+    "title": "Four geared motors and encoders",
+    "primary_photo": 22,
+    "reference": "motors/reference.jpg",
+    "status": "photo reconstructed",
+    "visible_check": "Four metal motor barrels, encoder ends and shafts; check axle centers against each wheel."
+  },
+  {
+    "group": "wheels",
+    "title": "Four handed mecanum wheels",
+    "primary_photo": 55,
+    "reference": "wheels/reference.jpg",
+    "status": "photo reconstructed",
+    "visible_check": "Four wheels with angled roller handedness and silver hubs; verify front/rear pairing."
+  },
+  {
+    "group": "battery-support",
+    "title": "Battery support",
+    "primary_photo": 74,
+    "reference": "battery-support/reference.jpg",
+    "status": "CAD candidate",
+    "visible_check": "Central tray beneath the deck; compare edges with the exposed base."
+  },
+  {
+    "group": "batteries",
+    "title": "Two holders and four cells",
+    "primary_photo": 74,
+    "reference": "batteries/reference.jpg",
+    "status": "photo reconstructed",
+    "visible_check": "Two two-cell holders with four blue cells, not extra loose workbench cells."
+  },
+  {
+    "group": "bms",
+    "title": "Battery management board",
+    "primary_photo": 22,
+    "reference": "bms/reference.jpg",
+    "status": "photo reconstructed",
+    "visible_check": "Slender green board beside the battery holders."
+  },
+  {
+    "group": "boost",
+    "title": "Boost converter",
+    "primary_photo": 22,
+    "reference": "boost/reference.jpg",
+    "status": "photo reconstructed",
+    "visible_check": "Green board with copper coil by the forward battery wiring."
+  },
+  {
+    "group": "buck",
+    "title": "Buck converter",
+    "primary_photo": 22,
+    "reference": "buck/reference.jpg",
+    "status": "thesis confirmed, placement unverified",
+    "visible_check": "Red dual-USB board is documented in the thesis; exact final mount is hidden."
+  },
+  {
+    "group": "charger",
+    "title": "Type-C charger",
+    "primary_photo": 22,
+    "reference": "charger/reference.jpg",
+    "status": "photo reconstructed",
+    "visible_check": "Small green module toward the rear connector end."
+  },
+  {
+    "group": "voltage",
+    "title": "Voltage sensor",
+    "primary_photo": 22,
+    "reference": "voltage/reference.jpg",
+    "status": "photo reconstructed",
+    "visible_check": "Small blue two-terminal board between the forward motors."
+  },
+  {
+    "group": "switch",
+    "title": "Side power switch",
+    "primary_photo": 22,
+    "reference": "switch/reference.jpg",
+    "status": "photo inferred",
+    "visible_check": "Red manual switch at the chassis edge."
+  },
+  {
+    "group": "main-deck",
+    "title": "Main deck",
+    "primary_photo": 21,
+    "reference": "main-deck/reference.jpg",
+    "status": "CAD candidate plus photo registration",
+    "visible_check": "Long upper structural deck with rear connector flange."
+  },
+  {
+    "group": "arduino",
+    "title": "Arduino Mega 2560",
+    "primary_photo": 5,
+    "reference": "arduino/reference.jpg",
+    "status": "photo reconstructed, official board footprint",
+    "visible_check": "Blue Mega PCB below the driver shield."
+  },
+  {
+    "group": "shield",
+    "title": "Motor driver shield",
+    "primary_photo": 5,
+    "reference": "shield/reference.jpg",
+    "status": "photo reconstructed",
+    "visible_check": "Board stacked on Mega headers, with two gold heat sinks and blue terminal blocks."
+  },
+  {
+    "group": "shelf",
+    "title": "Clear plates and brass standoffs",
+    "primary_photo": 35,
+    "reference": "shelf/reference.jpg",
+    "status": "photo reconstructed",
+    "visible_check": "Transparent upper platform and four primary brass supports."
+  },
+  {
+    "group": "pi",
+    "title": "Raspberry Pi 4",
+    "primary_photo": 35,
+    "reference": "pi/reference.jpg",
+    "status": "photo reconstructed, official board footprint",
+    "visible_check": "Upper board with USB/Ethernet edge facing the open rear."
+  },
+  {
+    "group": "cooler",
+    "title": "Pi cooling fan and heat sink",
+    "primary_photo": 35,
+    "reference": "cooler/reference.jpg",
+    "status": "thesis confirmed, appearance estimated",
+    "visible_check": "Thesis identifies fan and heat sink; a separate electronic HAT is not verified."
+  },
+  {
+    "group": "cables",
+    "title": "Major cable runs",
+    "primary_photo": 35,
+    "reference": "cables/reference.jpg",
+    "status": "photo reconstructed, routes approximate",
+    "visible_check": "Blue Pi-to-controller USB loop and representative pack wiring."
+  },
+  {
+    "group": "front-nose",
+    "title": "Sloped front bumper",
+    "primary_photo": 66,
+    "reference": "front-nose/reference.jpg",
+    "status": "photo reconstructed; source 3MF differs",
+    "visible_check": "Forward top plate with circular opening; chamfered sloped face and rectangular aperture."
+  },
+  {
+    "group": "roof-shell",
+    "title": "Roof and side cover",
+    "primary_photo": 58,
+    "reference": "roof-shell/reference.jpg",
+    "status": "CAD candidate with photo-corrected side",
+    "visible_check": "One final cover with long left window, asymmetric other side and roof vents."
+  },
+  {
+    "group": "lidar",
+    "title": "Roof LiDAR",
+    "primary_photo": 66,
+    "reference": "lidar/reference.jpg",
+    "status": "photo reconstructed",
+    "visible_check": "Rectangular base, cylindrical rotating head and short lead on top of the roof."
+  },
+  {
+    "group": "fasteners",
+    "title": "Screws and fixings",
+    "primary_photo": 35,
+    "reference": "fasteners/reference.jpg",
+    "status": "photo inferred and estimated",
+    "visible_check": "Visible heads, board mounts, shelf ends and cover fixings; hidden counts are estimates."
+  }
+]

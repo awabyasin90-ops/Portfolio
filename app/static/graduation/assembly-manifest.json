@@ -1,0 +1,7034 @@
+{
+  "coordinate_system": {
+    "x": "forward through sloping front bumper",
+    "y": "robot left",
+    "z": "up",
+    "units": "mm"
+  },
+  "status": "Photo-guided explanatory assembly; transforms need physical measurement.",
+  "front": "sloping bumper",
+  "rear": "open electronics compartment",
+  "wheel_centres_robot_mm": {
+    "FL": [
+      95,
+      91,
+      40
+    ],
+    "FR": [
+      95,
+      -91,
+      40
+    ],
+    "RR": [
+      -95,
+      -91,
+      40
+    ],
+    "RL": [
+      -95,
+      91,
+      40
+    ]
+  },
+  "wheel_nominal_mm": {
+    "diameter": 80,
+    "width": 37
+  },
+  "wheel_geometry": "Browser reconstruction from photos and thesis; not part-level source CAD.",
+  "excluded_revision": "UpChass.3mf pending proof it belongs in the finished assembly.",
+  "front_source_comparison": "/Users/mazeny/Desktop/untitled folder/creality/front.3mf is retained as evidence but not rendered because its exported configuration clashes with the photographed final nose.",
+  "parts": [
+    {
+      "id": "roof-shell",
+      "kind": "photo-corrected source CAD",
+      "source": "/Users/mazeny/Downloads/Drawing3_new.stl",
+      "source_bounds_native": [
+        [
+          -112.5,
+          -67.5,
+          0.0
+        ],
+        [
+          112.5,
+          67.5,
+          85.0
+        ]
+      ],
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        0,
+        100
+      ],
+      "evidence": "Photos 42, 47, 58, 68; user-confirmed roof screenshot",
+      "confidence": "photo-guided; physical fit still unmeasured",
+      "note": "Source top and right side retained. Left side slots replaced to match the long window in the finished build. Original source bounds: [[2341.3, 1745.77, 0.0], [2566.3, 1880.77, 85.0]]"
+    },
+    {
+      "id": "roof-shell-left-upper",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -23.5,
+        63.5,
+        169
+      ],
+      "evidence": "Photos 42 and 58; user-confirmed roof screenshot",
+      "confidence": "visual reconstruction",
+      "note": "Photo-reconstructed left wall: preserves a single long horizontal opening."
+    },
+    {
+      "id": "roof-shell-left-lower",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -23.5,
+        63.5,
+        117.5
+      ],
+      "evidence": "Photos 42 and 58; user-confirmed roof screenshot",
+      "confidence": "visual reconstruction",
+      "note": "Photo-reconstructed left wall: preserves a single long horizontal opening."
+    },
+    {
+      "id": "roof-shell-left-rear",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -94,
+        63.5,
+        144
+      ],
+      "evidence": "Photos 42 and 58; user-confirmed roof screenshot",
+      "confidence": "visual reconstruction",
+      "note": "Photo-reconstructed left wall: preserves a single long horizontal opening."
+    },
+    {
+      "id": "roof-shell-left-front",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        50,
+        63.5,
+        144
+      ],
+      "evidence": "Photos 42 and 58; user-confirmed roof screenshot",
+      "confidence": "visual reconstruction",
+      "note": "Photo-reconstructed left wall: preserves a single long horizontal opening."
+    },
+    {
+      "id": "roof-window-interior",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -20,
+        55,
+        144
+      ],
+      "evidence": "Photos 42 and 58",
+      "confidence": "visual reconstruction",
+      "note": "Dark interior electronics volume visible through the open left window; not exterior glazing."
+    },
+    {
+      "id": "roof-shell-left-slope",
+      "kind": "photo reconstruction",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        0,
+        100
+      ],
+      "evidence": "Photos 42 and 58; user-confirmed roof screenshot",
+      "confidence": "visual reconstruction",
+      "note": "Front extension reconnects the repaired left wall to the bumper area."
+    },
+    {
+      "id": "front-nose-top",
+      "kind": "photo reconstruction",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        0,
+        0
+      ],
+      "evidence": "Finished robot photos 42, 66, 68",
+      "confidence": "visual reconstruction",
+      "note": "Visible nose surface rebuilt from final photos; front.3mf kept as comparison evidence."
+    },
+    {
+      "id": "front-nose-face-lower",
+      "kind": "photo reconstruction",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        0,
+        0
+      ],
+      "evidence": "Finished robot photos 42, 66, 68",
+      "confidence": "visual reconstruction",
+      "note": "Visible nose surface rebuilt from final photos; front.3mf kept as comparison evidence."
+    },
+    {
+      "id": "front-nose-face-upper",
+      "kind": "photo reconstruction",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        0,
+        0
+      ],
+      "evidence": "Finished robot photos 42, 66, 68",
+      "confidence": "visual reconstruction",
+      "note": "Visible nose surface rebuilt from final photos; front.3mf kept as comparison evidence."
+    },
+    {
+      "id": "front-nose-face-slot-left",
+      "kind": "photo reconstruction",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        0,
+        0
+      ],
+      "evidence": "Finished robot photos 42, 66, 68",
+      "confidence": "visual reconstruction",
+      "note": "Visible nose surface rebuilt from final photos; front.3mf kept as comparison evidence."
+    },
+    {
+      "id": "front-nose-face-slot-right",
+      "kind": "photo reconstruction",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        0,
+        0
+      ],
+      "evidence": "Finished robot photos 42, 66, 68",
+      "confidence": "visual reconstruction",
+      "note": "Visible nose surface rebuilt from final photos; front.3mf kept as comparison evidence."
+    },
+    {
+      "id": "front-nose-side-right",
+      "kind": "photo reconstruction",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        0,
+        0
+      ],
+      "evidence": "Finished robot photos 42, 66, 68",
+      "confidence": "visual reconstruction",
+      "note": "Visible nose surface rebuilt from final photos; front.3mf kept as comparison evidence."
+    },
+    {
+      "id": "front-nose-side-left",
+      "kind": "photo reconstruction",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        0,
+        0
+      ],
+      "evidence": "Finished robot photos 42, 66, 68",
+      "confidence": "visual reconstruction",
+      "note": "Visible nose surface rebuilt from final photos; front.3mf kept as comparison evidence."
+    },
+    {
+      "id": "front-nose-lower-bumper",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        153,
+        0,
+        58
+      ],
+      "evidence": "Photos 42 and 66",
+      "confidence": "visual reconstruction",
+      "note": "Dark lower bumper volume under the sloping front cover."
+    },
+    {
+      "id": "front-nose-aperture-shadow",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        146,
+        0,
+        99
+      ],
+      "evidence": "Finished front photo 66",
+      "confidence": "visual reconstruction",
+      "note": "Dark backing of the rectangular front aperture; no camera identity inferred."
+    },
+    {
+      "id": "front-nose-top-hole",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        106,
+        0,
+        118
+      ],
+      "evidence": "Finished front photo 66",
+      "confidence": "visual reconstruction",
+      "note": "Dark circular opening in the nose top; visual recess, not an installed sensor."
+    },
+    {
+      "id": "fastener-nose-92--18",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        92,
+        -18,
+        121.94444444444444
+      ],
+      "evidence": "Finished front photo 66",
+      "confidence": "visual reconstruction",
+      "note": "Visible nose top fixing; size estimated."
+    },
+    {
+      "id": "fastener-nose-92--18-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        92,
+        -18,
+        118.94444444444444
+      ],
+      "evidence": "Finished front photo 66",
+      "confidence": "visual reconstruction",
+      "note": "Visible nose top fixing; size estimated."
+    },
+    {
+      "id": "fastener-nose-92-18",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        92,
+        18,
+        121.94444444444444
+      ],
+      "evidence": "Finished front photo 66",
+      "confidence": "visual reconstruction",
+      "note": "Visible nose top fixing; size estimated."
+    },
+    {
+      "id": "fastener-nose-92-18-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        92,
+        18,
+        118.94444444444444
+      ],
+      "evidence": "Finished front photo 66",
+      "confidence": "visual reconstruction",
+      "note": "Visible nose top fixing; size estimated."
+    },
+    {
+      "id": "fastener-nose-119--18",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        119,
+        -18,
+        116.69444444444444
+      ],
+      "evidence": "Finished front photo 66",
+      "confidence": "visual reconstruction",
+      "note": "Visible nose top fixing; size estimated."
+    },
+    {
+      "id": "fastener-nose-119--18-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        119,
+        -18,
+        113.69444444444444
+      ],
+      "evidence": "Finished front photo 66",
+      "confidence": "visual reconstruction",
+      "note": "Visible nose top fixing; size estimated."
+    },
+    {
+      "id": "fastener-nose-119-18",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        119,
+        18,
+        116.69444444444444
+      ],
+      "evidence": "Finished front photo 66",
+      "confidence": "visual reconstruction",
+      "note": "Visible nose top fixing; size estimated."
+    },
+    {
+      "id": "fastener-nose-119-18-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        119,
+        18,
+        113.69444444444444
+      ],
+      "evidence": "Finished front photo 66",
+      "confidence": "visual reconstruction",
+      "note": "Visible nose top fixing; size estimated."
+    },
+    {
+      "id": "lower-frame",
+      "kind": "source CAD",
+      "source": "/Users/mazeny/Desktop/untitled folder/creality/ROSMASTER+M1-V1.01 2.STL",
+      "source_bounds_native": [
+        [
+          0.0,
+          316.87,
+          201.58
+        ],
+        [
+          126.0,
+          576.87,
+          248.58
+        ]
+      ],
+      "source_origin_subtracted": [
+        63.0,
+        446.87,
+        201.58
+      ],
+      "robot_axes_from_source": [
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        0,
+        25
+      ],
+      "evidence": "Photos 21, 46, 74; thesis Figs 3.1-3.2",
+      "confidence": "frame candidate",
+      "note": "One frame revision. The ROSMASTER filename indicates unresolved provenance."
+    },
+    {
+      "id": "lower-frame-side-panel--1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -2,
+        -69,
+        72
+      ],
+      "evidence": "Finished side photos 42 and 58; open lower chassis photo 22",
+      "confidence": "visual reconstruction",
+      "note": "Photo-reconstructed outer side rail conceals the battery bay in the finished build. Source frame omitted its closed side face."
+    },
+    {
+      "id": "lower-frame-side-seam--1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -2,
+        -72,
+        91
+      ],
+      "evidence": "Finished side photo 58",
+      "confidence": "visual reconstruction",
+      "note": "Long top edge of the lower printed side rail."
+    },
+    {
+      "id": "lower-frame-rear-clamp--1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -64,
+        -75,
+        85
+      ],
+      "evidence": "Finished side photo 58",
+      "confidence": "visual reconstruction",
+      "note": "Silver rear wheel/frame bracket outside the lower rail."
+    },
+    {
+      "id": "lower-frame-side-panel-1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -2,
+        69,
+        72
+      ],
+      "evidence": "Finished side photos 42 and 58; open lower chassis photo 22",
+      "confidence": "visual reconstruction",
+      "note": "Photo-reconstructed outer side rail conceals the battery bay in the finished build. Source frame omitted its closed side face."
+    },
+    {
+      "id": "lower-frame-side-seam-1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -2,
+        72,
+        91
+      ],
+      "evidence": "Finished side photo 58",
+      "confidence": "visual reconstruction",
+      "note": "Long top edge of the lower printed side rail."
+    },
+    {
+      "id": "lower-frame-rear-clamp-1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -64,
+        75,
+        85
+      ],
+      "evidence": "Finished side photo 58",
+      "confidence": "visual reconstruction",
+      "note": "Silver rear wheel/frame bracket outside the lower rail."
+    },
+    {
+      "id": "main-deck",
+      "kind": "source CAD",
+      "source": "/Users/mazeny/Desktop/untitled folder/creality/Body1619.3mf",
+      "source_bounds_native": [
+        [
+          88.0,
+          28.57,
+          -0.0
+        ],
+        [
+          212.0,
+          289.78,
+          61.93
+        ]
+      ],
+      "source_origin_subtracted": [
+        150.0,
+        159.17,
+        -0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        0,
+        102
+      ],
+      "evidence": "Photos 21, 31, 53, 63",
+      "confidence": "photo inferred",
+      "note": "Deck above frame; rear flange extends below open rear bay."
+    },
+    {
+      "id": "battery-support",
+      "kind": "source CAD",
+      "source": "/Users/mazeny/Desktop/untitled folder/creality/Body1620.3mf",
+      "source_bounds_native": [
+        [
+          -802.5,
+          84.59,
+          62.09
+        ],
+        [
+          -697.5,
+          189.59,
+          81.09
+        ]
+      ],
+      "source_origin_subtracted": [
+        -750.0,
+        137.09,
+        62.09
+      ],
+      "robot_axes_from_source": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        0,
+        53
+      ],
+      "evidence": "Photos 1, 2, 74",
+      "confidence": "photo inferred",
+      "note": "Central support below deck."
+    },
+    {
+      "id": "rear-acrylic-118",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -69,
+        0,
+        118
+      ],
+      "evidence": "Photos 31, 53, 63",
+      "confidence": "visual reconstruction",
+      "note": "Open rear electronics shelf."
+    },
+    {
+      "id": "rear-acrylic-148",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -69,
+        0,
+        148
+      ],
+      "evidence": "Photos 31, 53, 63",
+      "confidence": "visual reconstruction",
+      "note": "Open rear electronics shelf."
+    },
+    {
+      "id": "rear-post--108--43",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -108,
+        -43,
+        133
+      ],
+      "evidence": "Photos 31, 53, 63",
+      "confidence": "visual reconstruction",
+      "note": "Brass standoff."
+    },
+    {
+      "id": "rear-post--108-43",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -108,
+        43,
+        133
+      ],
+      "evidence": "Photos 31, 53, 63",
+      "confidence": "visual reconstruction",
+      "note": "Brass standoff."
+    },
+    {
+      "id": "rear-post--30--43",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -30,
+        -43,
+        133
+      ],
+      "evidence": "Photos 31, 53, 63",
+      "confidence": "visual reconstruction",
+      "note": "Brass standoff."
+    },
+    {
+      "id": "rear-post--30-43",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -30,
+        43,
+        133
+      ],
+      "evidence": "Photos 31, 53, 63",
+      "confidence": "visual reconstruction",
+      "note": "Brass standoff."
+    },
+    {
+      "id": "power-holder--1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        -22,
+        55
+      ],
+      "evidence": "Photos 22 and 74; thesis Fig. 3.16",
+      "confidence": "visual reconstruction",
+      "note": "One of two black two-cell holders in the lower chassis."
+    },
+    {
+      "id": "power-cell--1--1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        -31,
+        65
+      ],
+      "evidence": "Photo 74; thesis Fig. 3.16 and Table 4.1",
+      "confidence": "visual reconstruction",
+      "note": "One of four installed blue 18650 cells; 2S2P is the electrical configuration."
+    },
+    {
+      "id": "power-cell-contact--1--1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "robot_translation_mm": [
+        34,
+        -31,
+        65
+      ],
+      "evidence": "Photo 74",
+      "confidence": "visual reconstruction",
+      "note": "Visible metal contact."
+    },
+    {
+      "id": "power-cell--1-1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        -13,
+        65
+      ],
+      "evidence": "Photo 74; thesis Fig. 3.16 and Table 4.1",
+      "confidence": "visual reconstruction",
+      "note": "One of four installed blue 18650 cells; 2S2P is the electrical configuration."
+    },
+    {
+      "id": "power-cell-contact--1-1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "robot_translation_mm": [
+        34,
+        -13,
+        65
+      ],
+      "evidence": "Photo 74",
+      "confidence": "visual reconstruction",
+      "note": "Visible metal contact."
+    },
+    {
+      "id": "power-holder-1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        22,
+        55
+      ],
+      "evidence": "Photos 22 and 74; thesis Fig. 3.16",
+      "confidence": "visual reconstruction",
+      "note": "One of two black two-cell holders in the lower chassis."
+    },
+    {
+      "id": "power-cell-1--1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        13,
+        65
+      ],
+      "evidence": "Photo 74; thesis Fig. 3.16 and Table 4.1",
+      "confidence": "visual reconstruction",
+      "note": "One of four installed blue 18650 cells; 2S2P is the electrical configuration."
+    },
+    {
+      "id": "power-cell-contact-1--1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "robot_translation_mm": [
+        34,
+        13,
+        65
+      ],
+      "evidence": "Photo 74",
+      "confidence": "visual reconstruction",
+      "note": "Visible metal contact."
+    },
+    {
+      "id": "power-cell-1-1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        31,
+        65
+      ],
+      "evidence": "Photo 74; thesis Fig. 3.16 and Table 4.1",
+      "confidence": "visual reconstruction",
+      "note": "One of four installed blue 18650 cells; 2S2P is the electrical configuration."
+    },
+    {
+      "id": "power-cell-contact-1-1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "robot_translation_mm": [
+        34,
+        31,
+        65
+      ],
+      "evidence": "Photo 74",
+      "confidence": "visual reconstruction",
+      "note": "Visible metal contact."
+    },
+    {
+      "id": "power-bms-board",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -20,
+        -46,
+        66
+      ],
+      "evidence": "Photos 22 and 74; thesis Fig. 3.15",
+      "confidence": "visual reconstruction",
+      "note": "BMS beside the cell holders; placement is photo inferred."
+    },
+    {
+      "id": "power-bms-chip-0",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -24,
+        -46,
+        68
+      ],
+      "evidence": "Photo 22; thesis Fig. 3.15",
+      "confidence": "visual reconstruction",
+      "note": "BMS device detail."
+    },
+    {
+      "id": "power-bms-chip-1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -19,
+        -46,
+        68
+      ],
+      "evidence": "Photo 22; thesis Fig. 3.15",
+      "confidence": "visual reconstruction",
+      "note": "BMS device detail."
+    },
+    {
+      "id": "power-bms-chip-2",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -14,
+        -46,
+        68
+      ],
+      "evidence": "Photo 22; thesis Fig. 3.15",
+      "confidence": "visual reconstruction",
+      "note": "BMS device detail."
+    },
+    {
+      "id": "power-bms-chip-3",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -9,
+        -46,
+        68
+      ],
+      "evidence": "Photo 22; thesis Fig. 3.15",
+      "confidence": "visual reconstruction",
+      "note": "BMS device detail."
+    },
+    {
+      "id": "power-boost-board",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        39,
+        -40,
+        68
+      ],
+      "evidence": "Photo 22; thesis Fig. 3.12",
+      "confidence": "visual reconstruction",
+      "note": "Green boost converter; mount inferred from exposed underside."
+    },
+    {
+      "id": "power-boost-coil",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        40,
+        -40,
+        72
+      ],
+      "evidence": "Photo 22; thesis Fig. 3.12",
+      "confidence": "visual reconstruction",
+      "note": "Copper-coloured inductor on boost converter."
+    },
+    {
+      "id": "power-buck-board",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -45,
+        34,
+        70
+      ],
+      "evidence": "Thesis Fig. 3.13 and Table 4.1",
+      "confidence": "visual reconstruction",
+      "note": "Dual-USB buck converter. Exact finished mount remains unverified."
+    },
+    {
+      "id": "power-buck-usb--1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -59,
+        29,
+        74
+      ],
+      "evidence": "Thesis Fig. 3.13",
+      "confidence": "visual reconstruction",
+      "note": "USB port detail on buck board."
+    },
+    {
+      "id": "power-buck-usb-1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -59,
+        39,
+        74
+      ],
+      "evidence": "Thesis Fig. 3.13",
+      "confidence": "visual reconstruction",
+      "note": "USB port detail on buck board."
+    },
+    {
+      "id": "power-charge-board",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -73,
+        8,
+        65
+      ],
+      "evidence": "Photo 22; thesis Fig. 3.14",
+      "confidence": "visual reconstruction",
+      "note": "Type-C charging module near rear connector end."
+    },
+    {
+      "id": "power-charge-usbc",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -88,
+        8,
+        67
+      ],
+      "evidence": "Photos 22 and 35; thesis Fig. 3.14",
+      "confidence": "visual reconstruction",
+      "note": "Type-C connector."
+    },
+    {
+      "id": "power-charge-rear-usbc",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -132,
+        0,
+        52
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Visible rear panel USB-C connector surround; exact depth is estimated."
+    },
+    {
+      "id": "power-charge-rear-usbc-slot",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -134,
+        0,
+        52
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Dark inset of the rear USB-C opening."
+    },
+    {
+      "id": "lower-frame-rear-panel-hole--42",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "robot_translation_mm": [
+        -132,
+        -42,
+        52
+      ],
+      "evidence": "Finished rear photo 63",
+      "confidence": "visual reconstruction",
+      "note": "Small rear panel opening on either side of the USB-C port."
+    },
+    {
+      "id": "lower-frame-rear-panel-hole-42",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "robot_translation_mm": [
+        -132,
+        42,
+        52
+      ],
+      "evidence": "Finished rear photo 63",
+      "confidence": "visual reconstruction",
+      "note": "Small rear panel opening on either side of the USB-C port."
+    },
+    {
+      "id": "power-voltage-board",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        65,
+        0,
+        69
+      ],
+      "evidence": "Photo 22; thesis Fig. 3.19",
+      "confidence": "visual reconstruction",
+      "note": "Blue voltage sensor near the forward motor pair."
+    },
+    {
+      "id": "power-voltage-terminal",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        65,
+        0,
+        73
+      ],
+      "evidence": "Photo 22",
+      "confidence": "visual reconstruction",
+      "note": "Two-terminal voltage sensor connector."
+    },
+    {
+      "id": "power-switch",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        49,
+        -75,
+        78
+      ],
+      "evidence": "Photos 22 and 58",
+      "confidence": "visual reconstruction",
+      "note": "Side power switch; position approximate."
+    },
+    {
+      "id": "control-arduino-board",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -9,
+        0,
+        109
+      ],
+      "evidence": "Photo 5; thesis Fig. 3.7",
+      "confidence": "visual reconstruction",
+      "note": "Arduino Mega 2560 on the upper deck."
+    },
+    {
+      "id": "fastener-arduino--50--23",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -50,
+        -23,
+        112
+      ],
+      "evidence": "Photo 5; Arduino Mega board drawing",
+      "confidence": "visual reconstruction",
+      "note": "Estimated mounting screw; final hole location needs measurement."
+    },
+    {
+      "id": "fastener-arduino--50--23-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -50,
+        -23,
+        109
+      ],
+      "evidence": "Photo 5; Arduino Mega board drawing",
+      "confidence": "visual reconstruction",
+      "note": "Estimated mounting screw; final hole location needs measurement."
+    },
+    {
+      "id": "fastener-arduino--50-23",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -50,
+        23,
+        112
+      ],
+      "evidence": "Photo 5; Arduino Mega board drawing",
+      "confidence": "visual reconstruction",
+      "note": "Estimated mounting screw; final hole location needs measurement."
+    },
+    {
+      "id": "fastener-arduino--50-23-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -50,
+        23,
+        109
+      ],
+      "evidence": "Photo 5; Arduino Mega board drawing",
+      "confidence": "visual reconstruction",
+      "note": "Estimated mounting screw; final hole location needs measurement."
+    },
+    {
+      "id": "fastener-arduino-41--23",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        41,
+        -23,
+        112
+      ],
+      "evidence": "Photo 5; Arduino Mega board drawing",
+      "confidence": "visual reconstruction",
+      "note": "Estimated mounting screw; final hole location needs measurement."
+    },
+    {
+      "id": "fastener-arduino-41--23-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        41,
+        -23,
+        109
+      ],
+      "evidence": "Photo 5; Arduino Mega board drawing",
+      "confidence": "visual reconstruction",
+      "note": "Estimated mounting screw; final hole location needs measurement."
+    },
+    {
+      "id": "fastener-arduino-41-23",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        41,
+        23,
+        112
+      ],
+      "evidence": "Photo 5; Arduino Mega board drawing",
+      "confidence": "visual reconstruction",
+      "note": "Estimated mounting screw; final hole location needs measurement."
+    },
+    {
+      "id": "fastener-arduino-41-23-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        41,
+        23,
+        109
+      ],
+      "evidence": "Photo 5; Arduino Mega board drawing",
+      "confidence": "visual reconstruction",
+      "note": "Estimated mounting screw; final hole location needs measurement."
+    },
+    {
+      "id": "control-shield-board",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -9,
+        0,
+        115
+      ],
+      "evidence": "Photo 5; thesis Fig. 3.8",
+      "confidence": "visual reconstruction",
+      "note": "Motor driver shield stacked on Mega headers."
+    },
+    {
+      "id": "control-shield-heatsink--29",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -29,
+        0,
+        122
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Gold heat sink on motor driver shield."
+    },
+    {
+      "id": "control-shield-heatsink-23",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        23,
+        0,
+        122
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Gold heat sink on motor driver shield."
+    },
+    {
+      "id": "control-shield-terminal--20",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -6,
+        -20,
+        122
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Blue motor terminal block."
+    },
+    {
+      "id": "control-shield-terminal-20",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -6,
+        20,
+        122
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Blue motor terminal block."
+    },
+    {
+      "id": "control-shield-header--49--20",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -49,
+        -20,
+        112
+      ],
+      "evidence": "Thesis Figs. 3.7\u20133.8",
+      "confidence": "visual reconstruction",
+      "note": "Inter-board header linking shield to Mega."
+    },
+    {
+      "id": "control-shield-header--49-20",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -49,
+        20,
+        112
+      ],
+      "evidence": "Thesis Figs. 3.7\u20133.8",
+      "confidence": "visual reconstruction",
+      "note": "Inter-board header linking shield to Mega."
+    },
+    {
+      "id": "control-shield-header-31--20",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        31,
+        -20,
+        112
+      ],
+      "evidence": "Thesis Figs. 3.7\u20133.8",
+      "confidence": "visual reconstruction",
+      "note": "Inter-board header linking shield to Mega."
+    },
+    {
+      "id": "control-shield-header-31-20",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        31,
+        20,
+        112
+      ],
+      "evidence": "Thesis Figs. 3.7\u20133.8",
+      "confidence": "visual reconstruction",
+      "note": "Inter-board header linking shield to Mega."
+    },
+    {
+      "id": "compute-pi-board",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -69,
+        0,
+        153
+      ],
+      "evidence": "Photos 35 and 63; thesis Fig. 3.9",
+      "confidence": "visual reconstruction",
+      "note": "Raspberry Pi 4 on transparent upper shelf."
+    },
+    {
+      "id": "fastener-pi--105--24",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -105,
+        -24,
+        157
+      ],
+      "evidence": "Official Raspberry Pi 4 mechanical drawing; photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "M2.5-size visual estimate at a Pi mounting point."
+    },
+    {
+      "id": "fastener-pi--105--24-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -105,
+        -24,
+        154
+      ],
+      "evidence": "Official Raspberry Pi 4 mechanical drawing; photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "M2.5-size visual estimate at a Pi mounting point."
+    },
+    {
+      "id": "fastener-pi--33--24",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -33,
+        -24,
+        157
+      ],
+      "evidence": "Official Raspberry Pi 4 mechanical drawing; photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "M2.5-size visual estimate at a Pi mounting point."
+    },
+    {
+      "id": "fastener-pi--33--24-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -33,
+        -24,
+        154
+      ],
+      "evidence": "Official Raspberry Pi 4 mechanical drawing; photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "M2.5-size visual estimate at a Pi mounting point."
+    },
+    {
+      "id": "fastener-pi--105-24",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -105,
+        24,
+        157
+      ],
+      "evidence": "Official Raspberry Pi 4 mechanical drawing; photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "M2.5-size visual estimate at a Pi mounting point."
+    },
+    {
+      "id": "fastener-pi--105-24-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -105,
+        24,
+        154
+      ],
+      "evidence": "Official Raspberry Pi 4 mechanical drawing; photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "M2.5-size visual estimate at a Pi mounting point."
+    },
+    {
+      "id": "fastener-pi--33-24",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -33,
+        24,
+        157
+      ],
+      "evidence": "Official Raspberry Pi 4 mechanical drawing; photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "M2.5-size visual estimate at a Pi mounting point."
+    },
+    {
+      "id": "fastener-pi--33-24-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -33,
+        24,
+        154
+      ],
+      "evidence": "Official Raspberry Pi 4 mechanical drawing; photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "M2.5-size visual estimate at a Pi mounting point."
+    },
+    {
+      "id": "compute-pi-usb-0",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -108,
+        -17,
+        161
+      ],
+      "evidence": "Photo 35",
+      "confidence": "visual reconstruction",
+      "note": "Rear-facing Pi port block."
+    },
+    {
+      "id": "compute-pi-usb-1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -88,
+        -17,
+        161
+      ],
+      "evidence": "Photo 35",
+      "confidence": "visual reconstruction",
+      "note": "Rear-facing Pi port block."
+    },
+    {
+      "id": "compute-pi-usb-2",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -65,
+        -17,
+        161
+      ],
+      "evidence": "Photo 35",
+      "confidence": "visual reconstruction",
+      "note": "Rear-facing Pi port block."
+    },
+    {
+      "id": "compute-pi-ethernet",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -105,
+        18,
+        163
+      ],
+      "evidence": "Photo 35",
+      "confidence": "visual reconstruction",
+      "note": "Rear-facing Ethernet port."
+    },
+    {
+      "id": "compute-cooler-heatsink",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -69,
+        0,
+        161
+      ],
+      "evidence": "Thesis Fig. 3.10; photo 35",
+      "confidence": "visual reconstruction",
+      "note": "Pi heat sink; no separate electronic HAT identified."
+    },
+    {
+      "id": "compute-cooler-fan",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -69,
+        0,
+        168
+      ],
+      "evidence": "Thesis Fig. 3.10",
+      "confidence": "visual reconstruction",
+      "note": "Pi cooling fan above the heat sink."
+    },
+    {
+      "id": "fastener-shelf--108--43",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -108,
+        -43,
+        151
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Visible standoff-top fastener, estimated size."
+    },
+    {
+      "id": "fastener-shelf--108--43-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -108,
+        -43,
+        148
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Visible standoff-top fastener, estimated size."
+    },
+    {
+      "id": "fastener-shelf--108-43",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -108,
+        43,
+        151
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Visible standoff-top fastener, estimated size."
+    },
+    {
+      "id": "fastener-shelf--108-43-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -108,
+        43,
+        148
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Visible standoff-top fastener, estimated size."
+    },
+    {
+      "id": "fastener-shelf--30--43",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -30,
+        -43,
+        151
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Visible standoff-top fastener, estimated size."
+    },
+    {
+      "id": "fastener-shelf--30--43-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -30,
+        -43,
+        148
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Visible standoff-top fastener, estimated size."
+    },
+    {
+      "id": "fastener-shelf--30-43",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -30,
+        43,
+        151
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Visible standoff-top fastener, estimated size."
+    },
+    {
+      "id": "fastener-shelf--30-43-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -30,
+        43,
+        148
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Visible standoff-top fastener, estimated size."
+    },
+    {
+      "id": "wiring-usb-blue-segment-00",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -113.28,
+        20.564,
+        159.62
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-01",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -116.4,
+        21.976,
+        158.76
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-02",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -120.34,
+        23.740000000000002,
+        157.64
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-03",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -124.5,
+        25.424,
+        156.14
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-04",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -128.28,
+        26.596,
+        154.14
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-05",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -131.404,
+        27.04,
+        151.58800000000002
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-06",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -134.096,
+        26.900000000000002,
+        148.532
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-07",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -136.51999999999998,
+        26.32,
+        145.0
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-08",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -138.60399999999998,
+        25.299999999999997,
+        140.968
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-09",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -140.276,
+        23.84,
+        136.41199999999998
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-10",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -141.428,
+        21.852,
+        130.976
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-11",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -142.012,
+        19.247999999999998,
+        124.324
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-12",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -142.16000000000003,
+        16.159999999999997,
+        116.98
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-13",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -142.08800000000002,
+        12.851999999999997,
+        109.976
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-14",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -142.012,
+        9.588,
+        104.344
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-15",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -142.072,
+        6.428,
+        100.67999999999999
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-16",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -142.228,
+        3.2119999999999997,
+        98.72
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-17",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -142.36,
+        -0.04000000000000081,
+        98.0
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-18",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -142.372,
+        -3.112000000000001,
+        98.28
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-19",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -142.168,
+        -5.788,
+        99.32
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-20",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -141.7,
+        -7.984,
+        101.144
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-21",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -141.0,
+        -9.796,
+        103.976
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-22",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -140.1,
+        -11.26,
+        107.68
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-23",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -139.0,
+        -12.304,
+        111.824
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-24",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -137.7,
+        -12.856,
+        115.976
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-25",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -136.2,
+        -12.792,
+        120.19999999999999
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-26",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -134.5,
+        -12.048,
+        124.91999999999999
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-27",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -132.6,
+        -10.780000000000001,
+        129.86
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-28",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -130.5,
+        -9.251999999999999,
+        134.18
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-29",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -128.2,
+        -7.728,
+        137.04
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-30",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -125.53999999999999,
+        -6.276,
+        137.652
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-31",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -122.36,
+        -4.744000000000001,
+        135.928
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-32",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -118.9,
+        -3.1399999999999997,
+        132.7
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-33",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -115.64,
+        -1.6559999999999997,
+        129.072
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-usb-blue-segment-34",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -113.06,
+        -0.484,
+        126.14800000000001
+      ],
+      "evidence": "Photos 35 and 63",
+      "confidence": "visual reconstruction",
+      "note": "Blue Pi-to-controller USB loop in open rear bay."
+    },
+    {
+      "id": "wiring-battery-red-segment-00",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -26.56,
+        -20.628,
+        65.84
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative pack-to-control cable route."
+    },
+    {
+      "id": "wiring-battery-red-segment-01",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -28.08,
+        -22.152,
+        67.88
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative pack-to-control cable route."
+    },
+    {
+      "id": "wiring-battery-red-segment-02",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -29.92,
+        -24.080000000000002,
+        70.46
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative pack-to-control cable route."
+    },
+    {
+      "id": "wiring-battery-red-segment-03",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -31.120000000000005,
+        -26.148,
+        73.22
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative pack-to-control cable route."
+    },
+    {
+      "id": "wiring-battery-red-segment-04",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -30.720000000000002,
+        -28.092,
+        75.8
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative pack-to-control cable route."
+    },
+    {
+      "id": "wiring-battery-red-segment-05",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -27.856,
+        -29.964000000000002,
+        77.9
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative pack-to-control cable route."
+    },
+    {
+      "id": "wiring-battery-red-segment-06",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -22.464,
+        -32.036,
+        79.52000000000001
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative pack-to-control cable route."
+    },
+    {
+      "id": "wiring-battery-red-segment-07",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -15.439999999999998,
+        -34.120000000000005,
+        80.96000000000001
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative pack-to-control cable route."
+    },
+    {
+      "id": "wiring-battery-red-segment-08",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -7.935999999999996,
+        -35.664,
+        82.58000000000001
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative pack-to-control cable route."
+    },
+    {
+      "id": "wiring-battery-red-segment-09",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -1.1039999999999992,
+        -36.116,
+        84.74000000000001
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative pack-to-control cable route."
+    },
+    {
+      "id": "wiring-battery-red-segment-10",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        4.5440000000000005,
+        -34.855999999999995,
+        87.884
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative pack-to-control cable route."
+    },
+    {
+      "id": "wiring-battery-red-segment-11",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        9.456,
+        -31.723999999999997,
+        92.156
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative pack-to-control cable route."
+    },
+    {
+      "id": "wiring-battery-red-segment-12",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        13.920000000000002,
+        -27.42,
+        97.03999999999999
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative pack-to-control cable route."
+    },
+    {
+      "id": "wiring-battery-red-segment-13",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        17.744,
+        -22.976,
+        101.744
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative pack-to-control cable route."
+    },
+    {
+      "id": "wiring-battery-red-segment-14",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        20.735999999999997,
+        -19.424,
+        105.476
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative pack-to-control cable route."
+    },
+    {
+      "id": "wiring-battery-black-segment-00",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -27.98,
+        20.628,
+        65.924
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative return cable route."
+    },
+    {
+      "id": "wiring-battery-black-segment-01",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -30.48,
+        22.152,
+        68.176
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative return cable route."
+    },
+    {
+      "id": "wiring-battery-black-segment-02",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -33.58,
+        24.080000000000002,
+        71.02000000000001
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative return cable route."
+    },
+    {
+      "id": "wiring-battery-black-segment-03",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -36.32,
+        26.148,
+        74.024
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative return cable route."
+    },
+    {
+      "id": "wiring-battery-black-segment-04",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -37.739999999999995,
+        28.092,
+        76.756
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative return cable route."
+    },
+    {
+      "id": "wiring-battery-black-segment-05",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -37.328,
+        29.956,
+        78.856
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative return cable route."
+    },
+    {
+      "id": "wiring-battery-black-segment-06",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -35.372,
+        32.004000000000005,
+        80.324
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative return cable route."
+    },
+    {
+      "id": "wiring-battery-black-segment-07",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -32.239999999999995,
+        34.06,
+        81.52
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative return cable route."
+    },
+    {
+      "id": "wiring-battery-black-segment-08",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -28.028,
+        35.596,
+        82.876
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative return cable route."
+    },
+    {
+      "id": "wiring-battery-black-segment-09",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -22.832,
+        36.083999999999996,
+        84.82400000000001
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative return cable route."
+    },
+    {
+      "id": "wiring-battery-black-segment-10",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -16.156,
+        34.932,
+        87.852
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative return cable route."
+    },
+    {
+      "id": "wiring-battery-black-segment-11",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -7.423999999999999,
+        31.988000000000003,
+        92.08800000000001
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative return cable route."
+    },
+    {
+      "id": "wiring-battery-black-segment-12",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        2.5800000000000045,
+        27.92,
+        96.98000000000002
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative return cable route."
+    },
+    {
+      "id": "wiring-battery-black-segment-13",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        12.224000000000007,
+        23.712000000000003,
+        101.712
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative return cable route."
+    },
+    {
+      "id": "wiring-battery-black-segment-14",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        19.876000000000005,
+        20.348,
+        105.46799999999999
+      ],
+      "evidence": "Photos 22, 74, 35",
+      "confidence": "visual reconstruction",
+      "note": "Representative return cable route."
+    },
+    {
+      "id": "fastener-frame--95--60",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -95,
+        -60,
+        103
+      ],
+      "evidence": "Photos 22 and 35; candidate deck CAD",
+      "confidence": "visual reconstruction",
+      "note": "Estimated deck-to-frame fixing at visible corner region."
+    },
+    {
+      "id": "fastener-frame--95--60-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -95,
+        -60,
+        100
+      ],
+      "evidence": "Photos 22 and 35; candidate deck CAD",
+      "confidence": "visual reconstruction",
+      "note": "Estimated deck-to-frame fixing at visible corner region."
+    },
+    {
+      "id": "fastener-frame--95-60",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -95,
+        60,
+        103
+      ],
+      "evidence": "Photos 22 and 35; candidate deck CAD",
+      "confidence": "visual reconstruction",
+      "note": "Estimated deck-to-frame fixing at visible corner region."
+    },
+    {
+      "id": "fastener-frame--95-60-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -95,
+        60,
+        100
+      ],
+      "evidence": "Photos 22 and 35; candidate deck CAD",
+      "confidence": "visual reconstruction",
+      "note": "Estimated deck-to-frame fixing at visible corner region."
+    },
+    {
+      "id": "fastener-frame-95--60",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        95,
+        -60,
+        103
+      ],
+      "evidence": "Photos 22 and 35; candidate deck CAD",
+      "confidence": "visual reconstruction",
+      "note": "Estimated deck-to-frame fixing at visible corner region."
+    },
+    {
+      "id": "fastener-frame-95--60-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        95,
+        -60,
+        100
+      ],
+      "evidence": "Photos 22 and 35; candidate deck CAD",
+      "confidence": "visual reconstruction",
+      "note": "Estimated deck-to-frame fixing at visible corner region."
+    },
+    {
+      "id": "fastener-frame-95-60",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        95,
+        60,
+        103
+      ],
+      "evidence": "Photos 22 and 35; candidate deck CAD",
+      "confidence": "visual reconstruction",
+      "note": "Estimated deck-to-frame fixing at visible corner region."
+    },
+    {
+      "id": "fastener-frame-95-60-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        95,
+        60,
+        100
+      ],
+      "evidence": "Photos 22 and 35; candidate deck CAD",
+      "confidence": "visual reconstruction",
+      "note": "Estimated deck-to-frame fixing at visible corner region."
+    },
+    {
+      "id": "lidar-base",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        17,
+        0,
+        196
+      ],
+      "evidence": "Photos 42, 58, 66, 68",
+      "confidence": "visual reconstruction",
+      "note": "Rectangular LiDAR base."
+    },
+    {
+      "id": "lidar-drum",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        17,
+        0,
+        217
+      ],
+      "evidence": "Photos 42, 58, 66, 68",
+      "confidence": "visual reconstruction",
+      "note": "Cylindrical LiDAR scanner."
+    },
+    {
+      "id": "fastener-lidar-0--20",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        -20,
+        208
+      ],
+      "evidence": "Photos 58 and 66",
+      "confidence": "visual reconstruction",
+      "note": "LiDAR base screw visual estimate; count unverified."
+    },
+    {
+      "id": "fastener-lidar-0--20-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        -20,
+        205
+      ],
+      "evidence": "Photos 58 and 66",
+      "confidence": "visual reconstruction",
+      "note": "LiDAR base screw visual estimate; count unverified."
+    },
+    {
+      "id": "fastener-lidar-0-20",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        20,
+        208
+      ],
+      "evidence": "Photos 58 and 66",
+      "confidence": "visual reconstruction",
+      "note": "LiDAR base screw visual estimate; count unverified."
+    },
+    {
+      "id": "fastener-lidar-0-20-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        0,
+        20,
+        205
+      ],
+      "evidence": "Photos 58 and 66",
+      "confidence": "visual reconstruction",
+      "note": "LiDAR base screw visual estimate; count unverified."
+    },
+    {
+      "id": "fastener-lidar-34--20",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        34,
+        -20,
+        208
+      ],
+      "evidence": "Photos 58 and 66",
+      "confidence": "visual reconstruction",
+      "note": "LiDAR base screw visual estimate; count unverified."
+    },
+    {
+      "id": "fastener-lidar-34--20-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        34,
+        -20,
+        205
+      ],
+      "evidence": "Photos 58 and 66",
+      "confidence": "visual reconstruction",
+      "note": "LiDAR base screw visual estimate; count unverified."
+    },
+    {
+      "id": "fastener-lidar-34-20",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        34,
+        20,
+        208
+      ],
+      "evidence": "Photos 58 and 66",
+      "confidence": "visual reconstruction",
+      "note": "LiDAR base screw visual estimate; count unverified."
+    },
+    {
+      "id": "fastener-lidar-34-20-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        34,
+        20,
+        205
+      ],
+      "evidence": "Photos 58 and 66",
+      "confidence": "visual reconstruction",
+      "note": "LiDAR base screw visual estimate; count unverified."
+    }
+  ]
+}

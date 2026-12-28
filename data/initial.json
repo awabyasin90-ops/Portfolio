@@ -53,7 +53,30 @@
       ]
     }
   ],
-  "projects": [],
+  "projects": [
+    {
+      "id": "autonomous-industrial-safety-robot",
+      "title": "Autonomous Industrial Safety & Monitoring Robot",
+      "status": "Graduation project · 2026",
+      "summary": "A team-built mobile robot combining ROS 2 navigation, LiDAR mapping, computer vision and four-wheel mecanum drive for industrial safety research.",
+      "tags": [
+        "Robotics",
+        "ROS 2",
+        "Computer Vision",
+        "CAD"
+      ],
+      "image": "/media/0b88e3844da272140ba094dba39a4cf8.webp",
+      "image_alt": "Two original views of the finished four-wheel robot: its left side and open rear electronics bay, with roof LiDAR.",
+      "explorer": "/static/graduation/component-and-motion-explorer.html",
+      "problem": "Industrial monitoring needs a mobile platform that can sense its environment, map indoor spaces and inspect potential safety hazards.",
+      "research": "The graduation thesis documents the drive, power, control and compute subsystems and their integration. The interactive study also uses original build photographs and selected printed-part CAD.",
+      "design": "The sloped bumper defines the front. Four individually driven mecanum wheels surround a lower power bay. The Arduino Mega and motor shield sit on the structural deck; a clear raised shelf carries the Raspberry Pi 4; the final roof carries LiDAR.",
+      "architecture": "The Pi 4 runs ROS 2 and higher-level perception. The Arduino Mega and motor shield handle motor control. A four-cell 2S2P battery system includes protection, charging, voltage sensing and regulated power branches.",
+      "simulation": "The interactive model demonstrates six wheel-command modes: forward, strafe, diagonal travel, an arc, in-place turn and offset pivot. Paths are ideal kinematic illustrations, not measured performance.",
+      "results": "Explore the photo-guided 3D reconstruction and compare each visible assembly layer with the actual robot. Dimensions and hidden fixings that cannot be established from the available photos are marked as estimates.",
+      "reflection": "The digital reconstruction reveals where source CAD revisions and final assembly photographs disagree. Physical measurements and camera calibration are the next step toward a true as-built digital twin."
+    }
+  ],
   "courses": [],
   "settings": {
     "show_courses": true,
