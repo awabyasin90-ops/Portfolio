@@ -1,29 +1,48 @@
-// The new appearance enters from the left with a soft, rounded leading edge.
+// Match the recorded wave: the curved front travels beyond the right edge.
+export function themeSweepFrames(width,height){
+ const cap=Math.min(height/2,width*.45),finish=width+cap;
+ return [[0,0,0],[.14,width*.13,3],[.38,width*.49,3],[.62,width*.92,2],[.84,finish,0],[1,finish,0]].map(([offset,x,blur])=>({
+  offset,clipPath:`inset(0 ${width-x}px 0 0 round 0 ${Math.min(cap,x*.75)}px ${Math.min(cap,x*.75)}px 0)`,filter:`blur(${blur}px)`
+ }))
+}
+
+function snapshot(){
+ const root=document.documentElement,frame=document.createElement('div'),copy=document.body.cloneNode(true);
+ frame.className='theme-snapshot';frame.inert=true;frame.setAttribute('aria-hidden','true');
+ // Freeze theme variables before the live page changes; these copies last 620 ms.
+ const computed=getComputedStyle(root);
+ for(const name of computed)if(name.startsWith('--'))frame.style.setProperty(name,computed.getPropertyValue(name));
+ frame.style.backgroundColor=getComputedStyle(document.body).backgroundColor;
+ frame.style.color=getComputedStyle(document.body).color;
+ copy.querySelectorAll('script,.theme-snapshot').forEach(node=>node.remove());
+ copy.style.cssText+=`;position:absolute;top:${-scrollY}px;left:${-scrollX}px;width:${innerWidth}px;margin:0;pointer-events:none`;
+ frame.append(copy);return frame
+}
+
 export async function transitionTheme(button,update,reduced=false){
  if(button.disabled)return;
  if(reduced){update();return}
- const root=document.documentElement;
- if(!document.startViewTransition){
-  root.classList.add('theme-fade');update();
-  setTimeout(()=>root.classList.remove('theme-fade'),700);return
- }
+ const root=document.documentElement,frames=themeSweepFrames(innerWidth,innerHeight);
+ const timing={duration:620,easing:'linear',fill:'both'};
  button.disabled=true;
- let transition;
+ let transition,oldFrame,newFrame;
  try{
-  transition=document.startViewTransition(update);
-  await transition.ready;
-  const sweep=root.animate([
-   {clipPath:'inset(0 100% 0 0 round 0 0 0 0)',filter:'blur(0px)',offset:0},
-   {clipPath:'inset(0 84% 0 0 round 0 12vh 12vh 0)',filter:'blur(3px)',offset:.2},
-   {clipPath:'inset(0 38% 0 0 round 0 50vh 50vh 0)',filter:'blur(3px)',offset:.5},
-   {clipPath:'inset(0 0% 0 0 round 0 14vh 14vh 0)',filter:'blur(1px)',offset:.82},
-   {clipPath:'inset(0 0% 0 0 round 0 0 0 0)',filter:'blur(0px)',offset:1}
-  ],{duration:700,easing:'cubic-bezier(.45,0,.2,1)',pseudoElement:'::view-transition-new(root)',fill:'both'});
-  await sweep.finished;
+  if(document.startViewTransition){
+   transition=document.startViewTransition(update);
+   await transition.ready;
+   await root.animate(frames,{...timing,pseudoElement:'::view-transition-new(root)'}).finished;
+  }else{
+   // The same wave for embedded browsers without native View Transitions.
+   oldFrame=snapshot();update();newFrame=snapshot();
+   newFrame.style.clipPath=frames[0].clipPath;
+   document.body.append(oldFrame,newFrame);
+   await newFrame.animate(frames,timing).finished;
+  }
  }catch{
-  // The selected appearance still applies if snapshot animation is unsupported.
-  if(!transition)update();
+  // Keep the chosen appearance even when an animation is interrupted.
+  if(!transition&&!oldFrame)update();
  }finally{
+  oldFrame?.remove();newFrame?.remove();
   if(transition)await transition.finished.catch(()=>{});
   button.disabled=false
  }

@@ -1,5 +1,5 @@
 import {setupContact} from './contact.js?v=2';
-import {transitionTheme,setupAssemblyScroll} from './motion.js?v=2';
+import {transitionTheme,setupAssemblyScroll} from './motion.js?v=3';
 import {handwriting} from './handwriting.js?v=5';
 const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const base=document.body.dataset.base||'', isStatic=document.body.dataset.static==='true',preview=location.pathname.endsWith('/preview');

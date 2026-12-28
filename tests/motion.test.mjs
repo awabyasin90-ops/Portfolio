@@ -15,7 +15,7 @@ test('theme sweeps from the left with a rounded edge and reduced motion skips an
  globalThis.innerWidth=1000;globalThis.innerHeight=800;let options,keyframes,updates=0;
  globalThis.document={documentElement:{animate:(keys,opts)=>{keyframes=keys;options=opts;return {finished:Promise.resolve()}}},startViewTransition:update=>{update();return {ready:Promise.resolve(),finished:Promise.resolve()}}};
  const button={disabled:false,getBoundingClientRect:()=>({left:10,top:20,width:40,height:40})};
- await transitionTheme(button,()=>updates++);assert.equal(keyframes[0].clipPath,'inset(0 100% 0 0 round 0 0 0 0)');assert.ok(keyframes[2].clipPath.includes('50vh'));assert.equal(keyframes.at(-1).filter,'blur(0px)');assert.equal(options.duration,700);assert.equal(button.disabled,false);
+ await transitionTheme(button,()=>updates++);assert.equal(keyframes[0].clipPath,'inset(0 1000px 0 0 round 0 0px 0px 0)');assert.match(keyframes.at(-1).clipPath,/inset\(0 -[0-9]+px/);assert.ok(!keyframes.at(-1).clipPath.endsWith('0px 0px 0)'));assert.equal(keyframes.at(-1).filter,'blur(0px)');assert.equal(options.duration,620);assert.equal(button.disabled,false);
  document.startViewTransition=()=>{throw Error('Must not animate')};await transitionTheme(button,()=>updates++,true);assert.equal(updates,2);
 });
 test('slower handwriting loops automatically, while Submitted plays only once',()=>{
@@ -40,4 +40,18 @@ test('fast Submitted completes before the smile and restarts their sequence on r
  advance(500);assert.equal(complete,1);advance(2000);assert.equal(complete,1);
  observer([{isIntersecting:false}]);observer([{isIntersecting:true}]);assert.equal(replay,2);
  advance(1900);assert.equal(complete,2);control.destroy();
+});
+
+for(const interrupted of [false,true])test(`fallback preserves both appearances and cleans up (interrupted: ${interrupted})`,async()=>{
+ let theme='light',mounted=[],created=[];
+ globalThis.innerWidth=1000;globalThis.innerHeight=800;globalThis.scrollY=350;globalThis.scrollX=0;
+ globalThis.getComputedStyle=()=>({*[Symbol.iterator](){yield '--paper'},getPropertyValue:()=>theme,backgroundColor:theme,color:theme});
+ const body={cloneNode:()=>({style:{cssText:''},querySelectorAll:()=>[]}),append(...frames){mounted.push(...frames)}};
+ globalThis.document={body,documentElement:{},createElement:()=>{
+  const frame={style:{setProperty(){}},setAttribute(){},append(){},remove(){mounted=mounted.filter(x=>x!==frame)},animate(){return {finished:interrupted?Promise.reject(Error('Cancelled')):Promise.resolve()}}};created.push(frame);return frame
+ }};
+ const button={disabled:false};await transitionTheme(button,()=>theme='dark');
+ assert.equal(created[0].style.backgroundColor,'light');assert.equal(created[1].style.backgroundColor,'dark');
+ assert.equal(created[0].inert,true);assert.equal(created[1].inert,true);
+ assert.equal(theme,'dark');assert.equal(mounted.length,0);assert.equal(button.disabled,false);
 });

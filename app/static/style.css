@@ -18,3 +18,5 @@
 @media(prefers-reduced-motion:reduce){.assembly-story{height:auto}.assembly-sticky{position:relative;min-height:0;padding:60px 0}.assembly-stage [data-layer]{will-change:auto}.theme-icon{transition:none}}
 
 @media(prefers-reduced-motion:reduce){.smile-eyes,.smile-mouth{transition:none}.submission-face:is(:hover,:focus-visible) .smile-mouth{transform:none}}
+
+.theme-snapshot{position:fixed;inset:0;z-index:2147483646;overflow:hidden;pointer-events:none;isolation:isolate}.theme-snapshot+.theme-snapshot{z-index:2147483647}

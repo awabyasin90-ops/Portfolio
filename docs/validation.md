@@ -22,3 +22,7 @@ Seven JavaScript checks cover Formspree request construction, success-only handw
 - Headless Chrome verified the real View Transition animation, both theme directions, reduced motion on load, and no horizontal overflow at 390 px width. Temporary captures were visually inspected outside the repository.
 - A mocked successful Formspree response verified fast Submitted-before-smile ordering, pointer tracking, click and Enter wink behavior. No real contact message was sent.
 - Home roles and footer signature retain their approved slower timing. The smile uses a native keyboard/touch-capable button with an accessible name.
+
+## Owner recording refinement
+
+The 28 December screen recording was inspected at 8 frames per second around 0.60–1.35 s. The 620 ms sweep now carries its rounded front beyond the viewport rather than flattening at the right edge. Headless Chrome checked native snapshots plus forced fallback in both directions, including a scrolled contact section and overlay cleanup. Temporary captures were reviewed outside the repository. The fallback also has success/interruption cleanup checks.
