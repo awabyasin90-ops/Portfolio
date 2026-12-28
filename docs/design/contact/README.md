@@ -2,7 +2,7 @@
 
 Email: awab.yasin.eng@gmail.com. Location: Istanbul, Turkey.
 
-The heading and contact details follow the old portfolio. Its existing Formspree ID, `mzezdevo`, is reused on GitHub Pages until migration to Python hosting. The ID is public routing information, not an API secret. The receiving account there is managed in Formspree; changing the displayed email alone does not change its recipient. Python always saves messages in the private inbox and queues English confirmation emails.
+The heading and contact details follow the old portfolio. The replacement Formspree ID, `xpprbarq`, is used on GitHub Pages until migration to Python hosting. The ID is public routing information, not an API secret. The receiving account there is managed in Formspree; changing the displayed email alone does not change its recipient. Python always saves messages in the private inbox and queues English confirmation emails.
 
 The owner can edit the static site's Formspree ID in the private Profile editor. Submissions send name, email and message as JSON to Formspree on Pages or `/api/contact` on Python. The button disables while pending; errors preserve the visitor’s text. Only a successful response resets the form and draws the red, underlined “Submitted” once. The public form does not show a provider-processing note. No external test email was sent during implementation.
 

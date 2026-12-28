@@ -56,7 +56,7 @@ For a server deployment, inject `PORTFOLIO_EMAIL_MODE=smtp`, `GMAIL_USERNAME`, `
 
 ## Delivery behavior and limits
 
-- Gmail SMTP uses `smtp.gmail.com:587`, STARTTLS with certificate verification before authentication, and a 15-second socket timeout.
+- Gmail SMTP uses `smtp.gmail.com:587`, STARTTLS with certificate verification before authentication, and a 15-second socket timeout. The pinned `certifi` CA bundle supplies trust roots on macOS installations where Python's system certificate path is empty; certificate and hostname checks remain enabled. Install the updated requirements before starting the server.
 - Temporary failures retry after 1 minute, 5 minutes, 15 minutes and 1 hour, up to five attempts total. Authentication, recipient, certificate and permanent SMTP errors stop retries. Messages remain in the inbox regardless of email failure.
 - Queue claims are transactional. After a worker crash, a claim can be recovered after five minutes. A stable Message-ID is reused. SMTP cannot guarantee exactly-once delivery: a crash or lost connection after Gmail accepts an email can lead to a duplicate on retry.
 - The form retains its honeypot and four submissions per IP per hour. Confirmation is limited to one per recipient per 24 hours; additional enquiries are still saved. This reduces repeated-email abuse but is not proof that a visitor owns an address. Monitor sending volume and add stronger anti-abuse controls if publicly targeted.

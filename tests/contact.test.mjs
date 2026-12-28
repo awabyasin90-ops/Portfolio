@@ -14,31 +14,31 @@ function fixture(){
  const form={values:{name:'Test',email:'example@example.com',message:'A mock message only.',website:''},resets:0,querySelector:s=>nodes[s],reset(){this.resets++}};
  return {form,nodes,face,eyes,classes};
 }
-test('success reuses old Formspree endpoint, clears input and reveals handwriting',async()=>{
+test('static success uses the replacement Formspree endpoint, clears input and reveals handwriting',async()=>{
  const {form,nodes}=fixture();let call;
- setupContact(form,{formspree_id:'mzezdevo'},{isStatic:true,fetcher:async(url,options)=>{call={url,options};assert.equal(nodes['button[type=submit]'].disabled,true);return {ok:true,json:async()=>({ok:true})}}});
+ setupContact(form,{formspree_id:'xpprbarq'},{isStatic:true,fetcher:async(url,options)=>{call={url,options};assert.equal(nodes['button[type=submit]'].disabled,true);return {ok:true,json:async()=>({ok:true})}}});
  await form.onsubmit({preventDefault(){}});
- assert.equal(call.url,'https://formspree.io/f/mzezdevo');assert.equal(call.options.headers.Accept,'application/json');
+ assert.equal(call.url,'https://formspree.io/f/xpprbarq');assert.equal(call.options.headers.Accept,'application/json');
  assert.deepEqual(JSON.parse(call.options.body),{name:'Test',email:'example@example.com',message:'A mock message only.'});
  assert.equal(form.resets,1);assert.equal(nodes['.contact-success'].hidden,false);assert.equal(nodes['button[type=submit]'].disabled,false);
 });
 test('service rejection preserves text and never displays submission animation',async()=>{
- const {form,nodes}=fixture();setupContact(form,{formspree_id:'mzezdevo'},{fetcher:async()=>({ok:false,json:async()=>({errors:[{message:'Please check your email.'}]})})});
+ const {form,nodes}=fixture();setupContact(form,{formspree_id:'xpprbarq'},{fetcher:async()=>({ok:false,json:async()=>({errors:[{message:'Please check your email.'}]})})});
  await form.onsubmit({preventDefault(){}});assert.equal(form.resets,0);assert.equal(nodes['.contact-success'].hidden,true);assert.equal(nodes['.form-status'].textContent,'Please check your email.');assert.equal(nodes['button[type=submit]'].disabled,false);
 });
 test('Python hosting always saves through the local API even with a Formspree ID',async()=>{
  const {form,nodes}=fixture();let endpoint;
- setupContact(form,{formspree_id:'mzezdevo'},{fetcher:async url=>{endpoint=url;return {ok:true,json:async()=>({ok:true})}}});
+ setupContact(form,{formspree_id:'xpprbarq'},{fetcher:async url=>{endpoint=url;return {ok:true,json:async()=>({ok:true})}}});
  await form.onsubmit({preventDefault(){}});
  assert.equal(endpoint,'/api/contact');assert.equal(form.resets,1);
  assert.equal(nodes['.form-status'].textContent,'Thank you. Your message is in my portfolio inbox.');
 });
 test('network failure preserves input and restores the submit button',async()=>{
- const {form,nodes}=fixture();setupContact(form,{formspree_id:'mzezdevo'},{fetcher:async()=>{throw Error('Network unavailable')}});
+ const {form,nodes}=fixture();setupContact(form,{formspree_id:'xpprbarq'},{fetcher:async()=>{throw Error('Network unavailable')}});
  await form.onsubmit({preventDefault(){}});assert.equal(form.resets,0);assert.equal(nodes['.contact-success'].hidden,true);assert.equal(nodes['button[type=submit]'].disabled,false);
 });
 test('honeypot blocks outbound requests',async()=>{
- const {form,nodes}=fixture();form.values.website='spam';setupContact(form,{formspree_id:'mzezdevo'},{fetcher:async()=>{throw Error('Must not send')}});
+ const {form,nodes}=fixture();form.values.website='spam';setupContact(form,{formspree_id:'xpprbarq'},{fetcher:async()=>{throw Error('Must not send')}});
  await form.onsubmit({preventDefault(){}});assert.equal(form.resets,0);assert.equal(nodes['.form-status'].textContent,'');
 });
 

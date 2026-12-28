@@ -132,6 +132,7 @@ class EmailDeliveryTests(unittest.TestCase):
             context = smtp.starttls.call_args.kwargs['context']
             self.assertTrue(context.check_hostname)
             self.assertEqual(context.verify_mode, ssl.CERT_REQUIRED)
+            self.assertGreater(len(context.get_ca_certs()), 0)
             self.assertEqual(smtp.send_message.call_args.kwargs['to_addrs'], ['visitor@example.com'])
 
     def test_safe_configuration_defaults_and_private_file(self):

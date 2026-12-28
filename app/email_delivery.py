@@ -3,6 +3,7 @@ from dataclasses import dataclass, field
 from email.message import EmailMessage
 from email.utils import formatdate, formataddr
 from pathlib import Path
+import certifi
 import json
 import os
 import re
@@ -104,7 +105,7 @@ def send_gmail(message, settings):
     # Credentials are used only after certificate-verified TLS has started.
     with smtplib.SMTP('smtp.gmail.com', 587, timeout=15) as smtp:
         smtp.ehlo()
-        smtp.starttls(context=ssl.create_default_context())
+        smtp.starttls(context=ssl.create_default_context(cafile=certifi.where()))
         smtp.ehlo()
         smtp.login(settings.username, settings.password)
         refused = smtp.send_message(message, from_addr=settings.username, to_addrs=[message['To']])
