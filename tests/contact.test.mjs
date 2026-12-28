@@ -49,6 +49,29 @@ test('honeypot blocks outbound requests',async()=>{
  await form.onsubmit({preventDefault(){}});assert.equal(form.resets,0);assert.equal(nodes['.form-status'].textContent,'');
 });
 
+const emailjsProfile={formspree_id:'xpprbarq',emailjs_service_id:'service_test',emailjs_template_id:'template_contact',emailjs_public_key:'public_test'};
+test('EmailJS makes one request for the main template on preview and static hosting',async()=>{
+ for(const isStatic of [false,true]){
+  const {form,nodes}=fixture();const calls=[];
+  setupContact(form,emailjsProfile,{isStatic,fetcher:async(url,options)=>{calls.push({url,options});return {ok:true}}});
+  await form.onsubmit({preventDefault(){}});
+  assert.equal(calls.length,1);assert.equal(calls[0].url,'https://api.emailjs.com/api/v1.0/email/send');
+  assert.deepEqual(JSON.parse(calls[0].options.body),{service_id:'service_test',template_id:'template_contact',user_id:'public_test',template_params:{name:'Test',email:'example@example.com',message:'A mock message only.'}});
+  assert.equal(form.resets,1);assert.equal(nodes['.contact-success'].hidden,false);
+ }
+});
+test('EmailJS rejection preserves the form and never falls back to Formspree',async()=>{
+ const {form,nodes}=fixture();let calls=0;
+ setupContact(form,emailjsProfile,{fetcher:async()=>{calls++;return {ok:false,status:429}}});
+ await form.onsubmit({preventDefault(){}});
+ assert.equal(calls,1);assert.equal(form.resets,0);assert.equal(nodes['.contact-success'].hidden,true);assert.equal(nodes['button[type=submit]'].disabled,false);
+});
+test('incomplete EmailJS setup leaves the working Formspree route active',async()=>{
+ const {form}=fixture();let endpoint;
+ setupContact(form,{...emailjsProfile,emailjs_public_key:''},{fetcher:async url=>{endpoint=url;return {ok:true,json:async()=>({})}}});
+ await form.onsubmit({preventDefault(){}});assert.equal(endpoint,'https://formspree.io/f/xpprbarq');
+});
+
 test('drawn smile tracks the pointer, winks on activation and resets for the next submission',()=>{
  globalThis.matchMedia=()=>({matches:false});
  const {face,eyes,classes}=fixture(),control=setupSubmissionFace(face);

@@ -1,4 +1,4 @@
-import os,tempfile,json,unittest,io
+import os,tempfile,json,unittest,io,time
 from unittest.mock import patch
 from pathlib import Path
 _temp=tempfile.TemporaryDirectory();os.environ['PORTFOLIO_DATA']=_temp.name;os.environ['ADMIN_PASSWORD']='test-password-for-portfolio-123';os.environ.pop('PORTFOLIO_AUTO_PUSH',None);os.environ['PORTFOLIO_EMAIL_MODE']='capture'
@@ -61,6 +61,16 @@ class PortfolioTests(unittest.TestCase):
         for _ in range(4):self.assertEqual(self.client.post('/api/contact',json=message).status_code,200)
         self.assertEqual(self.client.post('/api/contact',json=message).status_code,429)
         self.login();self.assertEqual(len(self.client.get('/api/admin/messages').json()),4)
+    def test_emailjs_public_configuration(self):
+        headers=self.login();draft=json.loads(json.dumps(BASE))
+        draft['profile']['emailjs_template_id']='template_contact'
+        draft['profile']['emailjs_public_key']=''
+        self.assertEqual(self.client.put('/api/admin/content',headers=headers,json=draft).status_code,422)
+        draft['profile']['emailjs_public_key']='public_test'
+        self.assertEqual(self.client.put('/api/admin/content',headers=headers,json=draft).status_code,200)
+        self.assertIn('https://api.emailjs.com',self.client.get('/').headers['content-security-policy'])
+        draft['profile']['emailjs_service_id']='invalid service'
+        self.assertEqual(self.client.put('/api/admin/content',headers=headers,json=draft).status_code,422)
     def test_contact_queue_is_private_atomic_and_deletes_with_message(self):
         message={'name':'Test visitor','email':'visitor@example.com','message':'Hi'}
         self.assertEqual(self.client.get('/api/admin/email-status').status_code,401)
@@ -72,12 +82,25 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(self.client.post('/api/contact',json=message).status_code,200)
         headers=self.login();inbox=self.client.get('/api/admin/messages').json()
         self.assertEqual(inbox[0]['confirmation_status'],'queued')
+        self.assertEqual(inbox[0]['notification_status'],'queued')
+        with db() as c:self.assertEqual(c.execute('SELECT COUNT(*) FROM email_outbox').fetchone()[0],2)
         self.assertEqual(self.client.get('/api/admin/email-status').json(),{'mode':'capture'})
         self.client.delete('/api/admin/messages/'+str(inbox[0]['id']),headers=headers)
         with db() as c:self.assertEqual(c.execute('SELECT COUNT(*) FROM email_outbox').fetchone()[0],0)
     def test_contact_rejects_recipient_lists_and_header_injection(self):
         for email in ('a@example.com,b@example.com','a@example.com\r\nBcc: b@example.com','Name<a@example.com>'):
             self.assertEqual(self.client.post('/api/contact',json={'name':'A','email':email,'message':'Hi'}).status_code,422)
+    def test_running_app_processes_both_emails_without_external_delivery(self):
+        with TestClient(app) as running:
+            response=running.post('/api/contact',json={'name':'Local preview','email':'local-test@example.com','message':'Hi'})
+            self.assertEqual(response.status_code,200)
+            statuses=[]
+            deadline=time.monotonic()+3
+            while time.monotonic()<deadline:
+                with db() as c:statuses=[r[0] for r in c.execute('SELECT status FROM email_outbox')]
+                if statuses==['captured','captured']:break
+                time.sleep(.02)
+            self.assertEqual(statuses,['captured','captured'])
     def test_static_export_excludes_admin_and_handles_base_path(self):
         from scripts.export_site import export
         with tempfile.TemporaryDirectory() as d:

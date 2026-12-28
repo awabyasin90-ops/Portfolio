@@ -109,7 +109,7 @@ async def security(request:Request,call_next):
     response.headers['Referrer-Policy']='strict-origin-when-cross-origin'
     response.headers['X-Frame-Options']='DENY'
     response.headers['Permissions-Policy']='camera=(), microphone=(), geolocation=()'
-    response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self' 'sha256-S5KHZ7Ykplaceholder'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://formspree.io; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+    response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self' 'sha256-S5KHZ7Ykplaceholder'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://formspree.io https://api.emailjs.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
     # The import map is the only inline script; authorize its exact bytes.
     response.headers['Content-Security-Policy']=response.headers['Content-Security-Policy'].replace('sha256-S5KHZ7Ykplaceholder','sha256-'+IMPORT_HASH)
     if request.url.path.startswith(('/api/','/admin','/lab','/preview')):response.headers['Cache-Control']='no-store'
@@ -161,6 +161,11 @@ def validate_content(content):
         if not isinstance(content['profile'].get(field),str):raise HTTPException(422,'Profile fields must be text.')
     form_id=content['profile'].get('formspree_id','')
     if not isinstance(form_id,str) or (form_id and not re.fullmatch(r'[a-zA-Z0-9]{6,32}',form_id)):raise HTTPException(422,'Invalid Formspree form ID.')
+    for field in ('emailjs_service_id','emailjs_template_id','emailjs_public_key'):
+        value=content['profile'].get(field,'')
+        if not isinstance(value,str) or (value and not re.fullmatch(r'[a-zA-Z0-9_-]{1,100}',value)):raise HTTPException(422,'Invalid EmailJS public setting.')
+    if bool(content['profile'].get('emailjs_template_id')) != bool(content['profile'].get('emailjs_public_key')):
+        raise HTTPException(422,'Set both the EmailJS main template ID and public key, or clear both.')
     for collection in ('projects','skills','courses'):
         if not isinstance(content[collection],list) or len(content[collection])>200:raise HTTPException(422,'Invalid collection.')
         ids=set()
@@ -288,6 +293,7 @@ def contact(payload:Message,request:Request):
     rate(request,'contact',4,3600)
     with db() as c:
         message_id=c.execute('INSERT INTO messages(created,name,email,message) VALUES (?,?,?,?)',(time.time(),payload.name,email,payload.message)).lastrowid
+        enqueue(c,message_id,MAIL_SETTINGS.owner,MAIL_SETTINGS,kind='owner')
         enqueue(c,message_id,email,MAIL_SETTINGS)
     worker=getattr(request.app.state,'email_worker',None)
     if worker:worker.wake()
@@ -295,18 +301,20 @@ def contact(payload:Message,request:Request):
 @app.get('/api/admin/messages')
 def messages(row=Depends(admin)):
     with db() as c:return [dict(r) for r in c.execute('''SELECT m.*,e.status AS confirmation_status,
-        e.error AS confirmation_error,e.attempts AS confirmation_attempts,e.sent_at AS confirmation_sent_at
-        FROM messages m LEFT JOIN email_outbox e ON e.message_id=m.id ORDER BY m.created DESC''')]
+        e.error AS confirmation_error,e.attempts AS confirmation_attempts,e.sent_at AS confirmation_sent_at,
+        n.status AS notification_status,n.error AS notification_error
+        FROM messages m LEFT JOIN email_outbox e ON e.message_id=m.id AND e.kind='confirmation'
+        LEFT JOIN email_outbox n ON n.message_id=m.id AND n.kind='owner' ORDER BY m.created DESC''')]
 @app.get('/api/admin/email-status')
 def email_status(row=Depends(admin)):
     return {'mode':MAIL_SETTINGS.mode}
 @app.delete('/api/admin/messages/{message_id}')
 def delete_message(message_id:int,row=Depends(admin)):
     with db() as c:
-        preview=c.execute('SELECT id FROM email_outbox WHERE message_id=?',(message_id,)).fetchone()
+        previews=c.execute('SELECT id FROM email_outbox WHERE message_id=?',(message_id,)).fetchall()
         c.execute('DELETE FROM email_outbox WHERE message_id=?',(message_id,))
         c.execute('DELETE FROM messages WHERE id=?',(message_id,))
-    if preview:(LOCAL/'email-previews'/(preview['id']+'.eml')).unlink(missing_ok=True)
+    for preview in previews:(LOCAL/'email-previews'/(preview['id']+'.eml')).unlink(missing_ok=True)
     return {'ok':True}
 
 app.mount('/static',StaticFiles(directory=ROOT/'app/static'),name='static')

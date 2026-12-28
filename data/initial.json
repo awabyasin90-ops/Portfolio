@@ -17,7 +17,10 @@
       "Developer",
       "Innovation"
     ],
-    "formspree_id": "xpprbarq"
+    "formspree_id": "xpprbarq",
+    "emailjs_service_id": "primary_service",
+    "emailjs_template_id": "template_gumdvam",
+    "emailjs_public_key": "MVCd8t0h81YfuGeNJ"
   },
   "skills": [
     {

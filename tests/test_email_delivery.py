@@ -74,6 +74,51 @@ class EmailDeliveryTests(unittest.TestCase):
         self.queue(message_id=3, recipient='visitor@example.com', now=86600)
         self.assertEqual([r['status'] for r in self.rows()], ['queued', 'suppressed', 'queued'])
 
+    def test_owner_gets_full_message_but_visitor_only_gets_fixed_receipt(self):
+        with self.db() as conn:
+            conn.execute('CREATE TABLE messages (id INTEGER PRIMARY KEY,name TEXT,email TEXT,message TEXT)')
+            conn.execute('INSERT INTO messages VALUES (1,?,?,?)', ('Visitor name', 'visitor@example.com', 'Private project question'))
+            enqueue(conn, 1, self.capture.owner, self.capture, now=100, kind='owner')
+            enqueue(conn, 1, 'visitor@example.com', self.capture, now=100)
+        worker = EmailWorker(self.db, self.local, self.capture)
+        self.assertTrue(worker.process_one(100))
+        self.assertTrue(worker.process_one(100))
+        self.assertFalse(worker.process_one(100))
+        mails = {}
+        for path in (self.local / 'email-previews').glob('*.eml'):
+            mail = BytesParser(policy=policy.default).parsebytes(path.read_bytes())
+            mails[mail['To']] = mail
+        owner = mails[self.capture.owner]
+        self.assertEqual(owner['Subject'], 'New message from your portfolio')
+        self.assertEqual(owner['Reply-To'], 'visitor@example.com')
+        self.assertIn('Private project question', owner.get_content())
+        visitor = mails['visitor@example.com']
+        self.assertEqual(visitor.get_content(), BODY)
+        self.assertNotIn('Private project question', visitor.get_content())
+        self.assertEqual(visitor['Reply-To'], self.capture.reply_to)
+
+    def test_owner_notifications_are_not_suppressed_by_recipient_cooldown(self):
+        with self.db() as conn:
+            for message_id in (1, 2):
+                enqueue(conn, message_id, self.capture.owner, self.capture, now=100, kind='owner')
+        self.assertEqual([r['status'] for r in self.rows()], ['queued', 'queued'])
+
+    def test_legacy_confirmation_migration_preserves_pending_work(self):
+        with self.db() as conn:
+            conn.execute('DROP TABLE email_outbox')
+            conn.execute('''CREATE TABLE email_outbox (id TEXT PRIMARY KEY,message_id INTEGER UNIQUE,
+                recipient TEXT,mode TEXT,status TEXT,created REAL,next_attempt REAL,attempts INTEGER,
+                lease_until REAL,sent_at REAL,error TEXT)''')
+            conn.execute("INSERT INTO email_outbox VALUES ('existing',1,'visitor@example.com','smtp','queued',100,160,1,NULL,NULL,'Temporary failure')")
+            initialize_queue(conn)
+            initialize_queue(conn)
+            enqueue(conn, 1, self.smtp.owner, self.smtp, now=100, kind='owner')
+        rows = self.rows()
+        original = next(row for row in rows if row['id'] == 'existing')
+        self.assertEqual(original['kind'], 'confirmation')
+        self.assertEqual((original['attempts'], original['next_attempt'], original['status']), (1, 160, 'queued'))
+        self.assertEqual(len(rows), 2)
+
     def test_retry_survives_restart_then_sends_once(self):
         self.queue(self.smtp)
         worker = EmailWorker(self.db, self.local, self.smtp)

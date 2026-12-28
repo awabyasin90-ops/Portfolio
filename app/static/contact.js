@@ -1,9 +1,13 @@
 import {handwriting} from './handwriting.js?v=5';
 
+export function emailjsConfigured(profile){
+ return /^[\w-]{1,100}$/.test(profile.emailjs_public_key||'')&&/^[\w-]{1,100}$/.test(profile.emailjs_template_id||'')&&(!profile.emailjs_service_id||/^[\w-]{1,100}$/.test(profile.emailjs_service_id));
+}
+
 export function setupContact(form,profile,{isStatic=false,fetcher=fetch}={}){
  const status=form.querySelector('.form-status'),button=form.querySelector('button[type=submit]'),success=form.querySelector('.contact-success');
- const formId=profile.formspree_id||'',remote=/^[a-zA-Z0-9]{6,32}$/.test(formId);
- const endpoint=remote?`https://formspree.io/f/${formId}`:'/api/contact';
+ const emailjs=emailjsConfigured(profile),formId=profile.formspree_id||'',formspree=/^[a-zA-Z0-9]{6,32}$/.test(formId),remote=emailjs||formspree;
+ const endpoint=emailjs?'https://api.emailjs.com/api/v1.0/email/send':formspree?`https://formspree.io/f/${formId}`:'/api/contact';
  const face=setupSubmissionFace(success.querySelector('.submission-face'));
  let animation;
  if(isStatic&&!remote){button.textContent='Open email draft';form.querySelector('.form-note').textContent='Opens your email app. Send the draft there to contact me.'}
@@ -17,8 +21,12 @@ export function setupContact(form,profile,{isStatic=false,fetcher=fetch}={}){
   button.disabled=true;button.textContent='Sending…';status.textContent='Sending your message…';
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
   try{
-   const response=await fetcher(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:data.name,email:data.email,message:data.message}),signal:controller.signal});
-   const result=await response.json().catch(()=>({}));
+   // One call triggers the owner template and its server-linked thank-you template.
+   // Never fall back to a second provider after an uncertain result: that can duplicate mail.
+   const params={name:data.name,email:data.email,message:data.message};
+   const payload=emailjs?{service_id:profile.emailjs_service_id||'primary_service',template_id:profile.emailjs_template_id,user_id:profile.emailjs_public_key,template_params:params}:params;
+   const response=await fetcher(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:emailjs?'text/plain':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
+   const result=emailjs?{}:await response.json().catch(()=>({}));
    if(!response.ok){const detail=result.errors?.map(e=>e.message).join(' ')||result.detail;throw Error(typeof detail==='string'?detail:'Your message could not be sent. Please try again or email me directly.')}
    form.reset();status.textContent=remote?'Thank you. Your message was submitted successfully.':'Thank you. Your message is in my portfolio inbox.';
    success.hidden=false;animation=handwriting(success.querySelector('svg'),['Submitted'],false,{once:true,onComplete:()=>face.reveal(),onReplay:()=>face.reset()});

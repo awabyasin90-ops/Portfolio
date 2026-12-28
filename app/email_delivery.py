@@ -1,4 +1,4 @@
-"""Private, durable confirmation queue. No visitor text is copied into email."""
+"""Private email queue: owner notifications and fixed-text visitor confirmations."""
 from dataclasses import dataclass, field
 from email.message import EmailMessage
 from email.utils import formatdate, formataddr
@@ -35,6 +35,7 @@ class MailSettings:
     username: str = ''
     password: str = field(default='', repr=False)
     reply_to: str = 'awab.yasin.eng@gmail.com'
+    owner: str = 'awab.yasin.eng@gmail.com'
 
     @classmethod
     def load(cls, local, production=False):
@@ -45,45 +46,70 @@ class MailSettings:
             username=os.environ.get('GMAIL_USERNAME', private.get('username', '')),
             password=os.environ.get('GMAIL_APP_PASSWORD', private.get('password', '')).replace(' ', ''),
             reply_to=os.environ.get('PORTFOLIO_REPLY_TO', private.get('reply_to', 'awab.yasin.eng@gmail.com')),
+            owner=os.environ.get('PORTFOLIO_OWNER_EMAIL', private.get('owner', 'awab.yasin.eng@gmail.com')),
         )
         if settings.mode not in ('off', 'capture', 'smtp'):
             raise RuntimeError('PORTFOLIO_EMAIL_MODE must be off, capture or smtp.')
         if not valid_email(settings.reply_to):
             raise RuntimeError('PORTFOLIO_REPLY_TO must be a single email address.')
+        if not valid_email(settings.owner):
+            raise RuntimeError('PORTFOLIO_OWNER_EMAIL must be a single email address.')
         if settings.mode == 'smtp' and (not valid_email(settings.username) or not settings.password):
             raise RuntimeError('Gmail email delivery requires a username and app password.')
         return settings
 
 
 def initialize_queue(conn):
-    conn.executescript('''
-        CREATE TABLE IF NOT EXISTS email_outbox (
-            id TEXT PRIMARY KEY, message_id INTEGER NOT NULL UNIQUE,
+    conn.execute('SAVEPOINT email_queue_schema')
+    try:
+        _initialize_queue(conn)
+    except Exception:
+        conn.execute('ROLLBACK TO SAVEPOINT email_queue_schema')
+        raise
+    finally:
+        conn.execute('RELEASE SAVEPOINT email_queue_schema')
+
+
+def _initialize_queue(conn):
+    existing = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='email_outbox'").fetchone()
+    legacy = existing and 'kind' not in {row[1] for row in conn.execute('PRAGMA table_info(email_outbox)')}
+    # Preserve pending and completed confirmations when upgrading the old schema.
+    # Historical messages do not receive newly generated owner notifications.
+    if legacy:
+        conn.execute('ALTER TABLE email_outbox RENAME TO email_outbox_legacy')
+    conn.execute('''CREATE TABLE IF NOT EXISTS email_outbox (
+            id TEXT PRIMARY KEY, message_id INTEGER NOT NULL,
+            kind TEXT NOT NULL DEFAULT 'confirmation' CHECK(kind IN ('confirmation','owner')),
             recipient TEXT NOT NULL, mode TEXT NOT NULL, status TEXT NOT NULL,
             created REAL NOT NULL, next_attempt REAL NOT NULL,
             attempts INTEGER NOT NULL DEFAULT 0, lease_until REAL,
-            sent_at REAL, error TEXT
-        );
-        CREATE INDEX IF NOT EXISTS email_outbox_due ON email_outbox(status,next_attempt);
-        CREATE INDEX IF NOT EXISTS email_outbox_recipient ON email_outbox(recipient,created);
-    ''')
+            sent_at REAL, error TEXT, UNIQUE(message_id,kind)
+        )''')
+    if legacy:
+        conn.execute('''INSERT INTO email_outbox
+            (id,message_id,recipient,mode,status,created,next_attempt,attempts,lease_until,sent_at,error)
+            SELECT id,message_id,recipient,mode,status,created,next_attempt,attempts,lease_until,sent_at,error
+            FROM email_outbox_legacy''')
+        conn.execute('DROP TABLE email_outbox_legacy')
+    conn.execute('CREATE INDEX IF NOT EXISTS email_outbox_due ON email_outbox(status,next_attempt)')
+    conn.execute('CREATE INDEX IF NOT EXISTS email_outbox_recipient ON email_outbox(recipient,created)')
 
 
-def enqueue(conn, message_id, recipient, settings, now=None):
+def enqueue(conn, message_id, recipient, settings, now=None, kind='confirmation'):
     """Call inside the same transaction as the inbox insert."""
     now = time.time() if now is None else now
     recipient = recipient.lower()
     status = 'disabled' if settings.mode == 'off' else 'queued'
     # Store every enquiry, but acknowledge an address at most once per day.
     # This also covers distributed form abuse and repeated visitor clicks.
-    if status == 'queued' and conn.execute('''SELECT 1 FROM email_outbox
-            WHERE recipient=? AND mode=? AND created>? AND status IN
+    if kind == 'confirmation' and status == 'queued' and conn.execute('''SELECT 1 FROM email_outbox
+            WHERE kind='confirmation' AND recipient=? AND mode=? AND created>? AND status IN
             ('queued','sending','sent','captured') LIMIT 1''',
             (recipient, settings.mode, now - 86400)).fetchone():
         status = 'suppressed'
     conn.execute('''INSERT INTO email_outbox
-        (id,message_id,recipient,mode,status,created,next_attempt) VALUES (?,?,?,?,?,?,?)''',
-        (secrets.token_hex(16), message_id, recipient, settings.mode, status, now, now))
+        (id,message_id,kind,recipient,mode,status,created,next_attempt) VALUES (?,?,?,?,?,?,?,?)''',
+        (secrets.token_hex(16), message_id, kind, recipient, settings.mode, status, now, now))
 
 
 def make_confirmation(row, settings):
@@ -98,6 +124,21 @@ def make_confirmation(row, settings):
     message['Auto-Submitted'] = 'auto-replied'
     message['X-Auto-Response-Suppress'] = 'All'
     message.set_content(BODY)
+    return message
+
+
+def make_owner_notification(row, settings, submission):
+    message = make_confirmation(row, settings)
+    message.replace_header('Subject', 'New message from your portfolio')
+    message.replace_header('Reply-To', submission['email'])
+    message.replace_header('Auto-Submitted', 'auto-generated')
+    message.set_content(
+        'A visitor sent you a message through your portfolio.\n\n'
+        f"Name: {submission['name']}\nEmail: {submission['email']}\n\n"
+        f"Message:\n{submission['message']}\n\n"
+        'Reply to this email to respond to the visitor.\n'
+        'A copy is also saved in your private portfolio inbox.\n'
+    )
     return message
 
 
@@ -155,14 +196,24 @@ class EmailWorker:
                 WHERE status='sending' AND lease_until<? AND attempts>=?''', (now, MAX_ATTEMPTS))
             row = conn.execute('''SELECT * FROM email_outbox WHERE mode=? AND attempts<? AND
                 ((status='queued' AND next_attempt<=?) OR (status='sending' AND lease_until<?))
-                ORDER BY created LIMIT 1''', (self.settings.mode, MAX_ATTEMPTS, now, now)).fetchone()
+                ORDER BY created, CASE kind WHEN 'owner' THEN 0 ELSE 1 END LIMIT 1''', (self.settings.mode, MAX_ATTEMPTS, now, now)).fetchone()
             if not row:
                 return False
             row = dict(row)
             conn.execute("UPDATE email_outbox SET status='sending', attempts=attempts+1, lease_until=? WHERE id=?",
                          (now + 300, row['id']))
         try:
-            message = make_confirmation(row, self.settings)
+            if row['kind'] == 'owner':
+                with self.db() as conn:
+                    submission = conn.execute('SELECT name,email,message FROM messages WHERE id=?', (row['message_id'],)).fetchone()
+                if submission is None:
+                    # Deleted messages must not produce owner notifications.
+                    with self.db() as conn:
+                        conn.execute('DELETE FROM email_outbox WHERE id=?', (row['id'],))
+                    return True
+                message = make_owner_notification(row, self.settings, submission)
+            else:
+                message = make_confirmation(row, self.settings)
             if self.settings.mode == 'capture':
                 directory = self.local / 'email-previews'
                 directory.mkdir(mode=0o700, exist_ok=True)
@@ -183,7 +234,7 @@ class EmailWorker:
             state = 'failed' if permanent or attempts >= MAX_ATTEMPTS else 'queued'
             error = ('Gmail sign-in failed. Check the account and app password.'
                      if isinstance(exc, smtplib.SMTPAuthenticationError)
-                     else 'Confirmation could not be delivered. Check email configuration and connectivity.')
+                     else 'Email could not be delivered. Check email configuration and connectivity.')
             with self.db() as conn:
                 conn.execute('''UPDATE email_outbox SET status=?,error=?,lease_until=NULL,next_attempt=? WHERE id=?''',
                     (state, error, now + RETRY_DELAYS[min(attempts - 1, len(RETRY_DELAYS) - 1)], row['id']))
