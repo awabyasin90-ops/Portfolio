@@ -72,7 +72,7 @@ roof.apply_transform(transform([[-1,0,0],[0,-1,0],[0,0,1]], [0,0,0]))
 roof_faces = roof.vertices[roof.faces]
 roof.update_faces(~np.all(roof_faces[:,:,1] > 55, axis=1))
 roof.remove_unreferenced_vertices()
-add('roof-shell', roof, (50,53,57), 'photo-corrected source CAD', str(roof_path),
+add('roof-shell', roof, (16,18,20), 'photo-corrected source CAD', str(roof_path),
     np.eye(3).tolist(), [0,0,100], 'Photos 42, 47, 58, 68; user-confirmed roof screenshot',
     'photo-guided; physical fit still unmeasured',
     'Source top and right side retained. Left side slots replaced to match the long window in the finished build. Original source bounds: '+str(roof_native_bounds.round(2).tolist()))
@@ -82,7 +82,7 @@ for label, size, location in [
     ('rear', [65,8,12], [-79.5,63.5,131]),
     ('front', [18,8,12], [56,63.5,131]),
 ]:
-    box('roof-shell-left-'+label, size, location, (50,53,57),
+    box('roof-shell-left-'+label, size, location, (16,18,20),
         'Photos 42 and 58; user-confirmed roof screenshot',
         'Photo-reconstructed left wall: preserves a single long horizontal opening.')
 box('roof-window-interior', [94,2,11], [0,55,131], (29,41,45),
@@ -92,7 +92,7 @@ side_poly = [(65,0),(65,56),(112.5,0)]
 v = np.array([[x,y,z] for y in (59.5,67.5) for x,z in side_poly], dtype=float)
 f = np.array([[0,1,2],[3,5,4],[0,3,4],[0,4,1],[1,4,5],[1,5,2],[2,5,3],[2,3,0]])
 add('roof-shell-left-slope', trimesh.Trimesh(vertices=v,faces=f,process=False),
-    (50,53,57), 'photo reconstruction', None, np.eye(3).tolist(), [0,0,100],
+    (16,18,20), 'photo reconstruction', None, np.eye(3).tolist(), [0,0,100],
     'Photos 42 and 58; user-confirmed roof screenshot', 'visual reconstruction',
     'Front extension reconnects the repaired left wall to the bumper area.')
 def nose_surface(label, points, rgb=(53,56,60)):
@@ -139,6 +139,13 @@ source('lower-frame', CREALITY/'ROSMASTER+M1-V1.01 2.STL',
        [[0,-1,0],[1,0,0],[0,0,1]], [0,0,25], (39,42,46),
        'Photos 21, 46, 74; thesis Figs 3.1-3.2', 'frame candidate',
        'One frame revision. The ROSMASTER filename indicates unresolved provenance.')
+# In the finished rear view the lower enclosure is continuous down to the
+# chassis bottom. The source frame leaves a pale projecting ledge visible.
+# Keep the source mesh for the assembly replay, but close its photographed
+# rear face with a dark, thin panel rather than exposing that ledge.
+box('lower-frame-rear-fascia',[6,126,70],[-134,0,60],(26,29,32),
+    'Finished rear photo 63; user-marked rear photo',
+    'Continuous black rear enclosure, from chassis bottom to electronics shelf. Thickness and hidden fastening are estimated.')
 for side in (-1,1):
     box('lower-frame-side-panel-%s'%side,[178,5,38],[-2,side*69,72],(41,44,48),
         'Finished side photos 42 and 58; open lower chassis photo 22',
@@ -148,7 +155,7 @@ for side in (-1,1):
     box('lower-frame-rear-clamp-%s'%side,[8,7,28],[-64,side*75,85],(139,146,148),
         'Finished side photo 58','Silver rear wheel/frame bracket outside the lower rail.')
 source('main-deck', CREALITY/'Body1619.3mf',
-       [[0,1,0],[1,0,0],[0,0,-1]], [0,0,102], (56,59,63),
+       [[0,1,0],[1,0,0],[0,0,-1]], [0,0,102], (24,27,30),
        'Photos 21, 31, 53, 63', 'photo inferred',
        'Deck above frame; rear flange extends below open rear bay.')
 source('battery-support', CREALITY/'Body1620.3mf',
@@ -207,12 +214,12 @@ box('power-charge-board',[28,17,2],[-73,8,65],(39,112,81),
     'Photo 22; thesis Fig. 3.14','Type-C charging module near rear connector end.')
 box('power-charge-usbc',[7,9,3],[-88,8,67],(149,157,158),
     'Photos 22 and 35; thesis Fig. 3.14','Type-C connector.')
-box('power-charge-rear-usbc',[2,14,7],[-132,0,52],(142,151,155),
+box('power-charge-rear-usbc',[1.5,14,7],[-138,0,52],(142,151,155),
     'Photos 35 and 63','Visible rear panel USB-C connector surround; exact depth is estimated.')
-box('power-charge-rear-usbc-slot',[1,10,3],[-134,0,52],(14,17,19),
+box('power-charge-rear-usbc-slot',[1,10,3],[-139,0,52],(14,17,19),
     'Photos 35 and 63','Dark inset of the rear USB-C opening.')
 for y in (-42,42):
-    cylinder_x('lower-frame-rear-panel-hole-%s'%y,2.4,1.2,[-132,y,52],(12,14,16),
+    cylinder_x('lower-frame-rear-panel-hole-%s'%y,2.4,1.2,[-138,y,52],(12,14,16),
                'Finished rear photo 63','Small rear panel opening on either side of the USB-C port.')
 box('power-voltage-board',[31,13,2],[65,0,69],(38,111,172),
     'Photo 22; thesis Fig. 3.19',
@@ -225,46 +232,50 @@ box('power-switch',[5,13,17],[49,-75,78],(184,44,39),
     'Photos 22 and 58','Side power switch; position approximate.')
 
 # Controller stack: the blue shield plugs onto the Arduino Mega, not the Pi.
-box('control-arduino-board',[101,53,2],[-9,0,109],(30,85,142),
+# In the rear photos this stack sits under the clear Pi shelf, with its USB-B
+# connector facing the open rear. The former center (-9 mm) placed most of
+# the 101 mm board beyond that shelf and left the blue cable unattached.
+def controller_at(x,y,z): return [x-50,y,z]
+box('control-arduino-board',[101,53,2],controller_at(-9,0,109),(30,85,142),
     'Photo 5; thesis Fig. 3.7','Arduino Mega 2560 on the upper deck.')
 # The Mega outline follows Arduino's 99 x 53 mm mechanical drawing; the
 # representative socket/connector heights remain photo-guided. The linked
 # Sketchfab mesh is purchase-only and is not shipped in this portfolio.
-box('control-arduino-main-ic',[13,13,1.5],[-10,0,111],(31,33,37),
+box('control-arduino-main-ic',[13,13,1.5],controller_at(-10,0,111),(31,33,37),
     'Arduino Mega 2560 Rev3 datasheet; photo 5','ATmega package, visible in the separated board stage.')
-box('control-arduino-usb-b',[12,13,9],[-59,14,116],(167,174,177),
+box('control-arduino-usb-b',[12,13,9],controller_at(-59,14,116),(167,174,177),
     'Arduino Mega 2560 Rev3 board drawing; rear photo 63','USB-B connector on the rear end of the Mega.')
-box('control-arduino-barrel-jack',[12,10,10],[-59,-16,116],(34,36,39),
+box('control-arduino-barrel-jack',[12,10,10],controller_at(-59,-16,116),(34,36,39),
     'Arduino Mega 2560 Rev3 board drawing','Power jack on the rear edge; hidden in the finished build.')
 for side in (-1,1):
-    box('control-arduino-socket-%s'%side,[85,4,6],[-8,side*23,113],(25,27,31),
+    box('control-arduino-socket-%s'%side,[85,4,6],controller_at(-8,side*23,113),(25,27,31),
         'Arduino Mega 2560 Rev3 board drawing','Long black socket/header row under the motor shield.')
 for x in (-48,30):
-    box('control-arduino-end-header-%s'%x,[4,37,5],[x,0,113],(24,26,29),
+    box('control-arduino-end-header-%s'%x,[4,37,5],controller_at(x,0,113),(24,26,29),
         'Arduino Mega 2560 Rev3 board drawing','Short socket/header row under the shield.')
 for x in (-50,41):
     for y in (-23,23):
-        screw('fastener-arduino-%s-%s'%(x,y),[x,y,112],
+        screw('fastener-arduino-%s-%s'%(x,y),controller_at(x,y,112),
               'Photo 5; Arduino Mega board drawing','Estimated mounting screw; final hole location needs measurement.')
-box('control-shield-board',[88,50,3],[-9,0,115],(28,72,130),
+box('control-shield-board',[88,50,3],controller_at(-9,0,115),(28,72,130),
     'Photo 5; thesis Fig. 3.8','Motor driver shield stacked on Mega headers.')
 for x in (-29,23):
-    box('control-shield-heatsink-%s'%x,[25,13,8],[x,0,122],(193,153,52),
+    box('control-shield-heatsink-%s'%x,[25,13,8],controller_at(x,0,122),(193,153,52),
         'Photo 5','Gold heat sink on motor driver shield.')
     for fin in range(5):
         box('control-shield-heatsink-%s-fin-%s'%(x,fin),[1.5,13,2.5],
-            [x-10+fin*5,0,127],(214,177,66),
+            controller_at(x-10+fin*5,0,127),(214,177,66),
             'Photo 5','Raised fin on one of the two gold motor-driver heat sinks.')
 for y in (-20,20):
-    box('control-shield-terminal-%s'%y,[42,7,8],[-6,y,122],(36,101,171),
+    box('control-shield-terminal-%s'%y,[42,7,8],controller_at(-6,y,122),(36,101,171),
         'Photo 5','Blue motor terminal block.')
     for x in (-21,-11,-1,9):
         cylinder('control-shield-terminal-screw-%s-%s'%(y,x),1.6,0.8,
-                 [x,y,126.5],(159,166,169),'Photo 5',
+                 controller_at(x,y,126.5),(159,166,169),'Photo 5',
                  'Visible terminal screw; spacing estimated from the shield photograph.')
 for x in (-49,31):
     for y in (-20,20):
-        box('control-shield-header-%s-%s'%(x,y),[3,5,5],[x,y,112],(35,37,38),
+        box('control-shield-header-%s-%s'%(x,y),[3,5,5],controller_at(x,y,112),(35,37,38),
             'Thesis Figs. 3.7–3.8','Inter-board header linking shield to Mega.')
 
 # The top rear shelf is clear in the open and finished rear photos.
@@ -298,25 +309,49 @@ for x in (-108,-30):
         screw('fastener-shelf-%s-%s'%(x,y),[x,y,151],
               'Photos 35 and 63','Visible standoff-top fastener, estimated size.')
 
-# Only the principal observed cable runs are drawn. Segmented tubes are
+# Only the principal observed cable runs are drawn. These tubes are
 # explanatory geometry, not a claim about the exact electrical connector pins.
 def cable(part, points, radius, rgb, evidence, note):
-    # Catmull-Rom interpolation keeps the photographed loops visibly curved.
+    # One continuous Catmull-Rom tube avoids the visible joints of separate
+    # cylinders. The sampled path is a photo-guided visual route, not a wiring
+    # diagram or a physically measured cable length.
     control=np.array(points,dtype=float);curve=[]
     for j in range(len(control)-1):
         p0=control[max(0,j-1)];p1=control[j]
         p2=control[j+1];p3=control[min(len(control)-1,j+2)]
-        for u in np.linspace(0,1,5,endpoint=False):
+        for u in np.linspace(0,1,9,endpoint=False):
             curve.append(.5*((2*p1)+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u*u+(-p0+3*p1-3*p2+p3)*u*u*u))
     curve.append(control[-1]);curve=np.array(curve)
-    for i,(a,b) in enumerate(zip(curve,curve[1:])):
-        a=np.array(a,dtype=float);b=np.array(b,dtype=float);delta=b-a
-        mesh=trimesh.creation.cylinder(radius=radius,height=np.linalg.norm(delta),sections=8)
-        mesh.apply_transform(trimesh.geometry.align_vectors([0,0,1],delta))
-        add('%s-segment-%02d'%(part,i),mesh,rgb,'photo reconstructed',None,
-            np.eye(3).tolist(),((a+b)/2).tolist(),evidence,'visual reconstruction',note)
-cable('wiring-usb-blue',[[-112,20,160],[-130,27,153],[-141,23,134],[-142,8,102],[-142,-7,100],[-137,-13,118],[-127,-7,138],[-112,0,125]],
-      2.5,(37,105,186),'Photos 35 and 63','Blue Pi-to-controller USB loop in open rear bay.')
+    rings=[];sides=12
+    for i,p in enumerate(curve):
+        tangent=curve[min(i+1,len(curve)-1)]-curve[max(i-1,0)]
+        tangent/=np.linalg.norm(tangent)
+        ref=np.array([0.,1.,0.])
+        if abs(np.dot(ref,tangent))>.95: ref=np.array([1.,0.,0.])
+        normal=np.cross(tangent,ref);normal/=np.linalg.norm(normal)
+        binormal=np.cross(tangent,normal)
+        rings.extend(p+radius*(np.cos(a)*normal+np.sin(a)*binormal)
+                     for a in np.linspace(0,2*np.pi,sides,endpoint=False))
+    faces=[]
+    for i in range(len(curve)-1):
+        for j in range(sides):
+            a=i*sides+j;b=i*sides+(j+1)%sides
+            c=(i+1)*sides+j;d=(i+1)*sides+(j+1)%sides
+            faces.extend(([a,b,c],[b,d,c]))
+    faces.extend(([0,j+1,j] for j in range(1,sides-1)))
+    end=(len(curve)-1)*sides
+    faces.extend(([end,end+j,end+j+1] for j in range(1,sides-1)))
+    add(part,trimesh.Trimesh(vertices=np.array(rings),faces=np.array(faces),process=False),
+        rgb,'photo reconstructed',None,np.eye(3).tolist(),[0,0,0],evidence,
+        'visual reconstruction',note)
+box('wiring-usb-blue-pi-plug',[8,10,6],[-122,20,164],(34,45,57),
+    'Finished rear photo 63; user-marked rear photo','Plug seated in the upper Pi USB-A port; housing size estimated.')
+box('wiring-usb-blue-arduino-plug',[9,11,9],[-119,14,116],(31,107,182),
+    'Finished rear photo 63; user-marked rear photo','Blue plug seated in the lower Arduino USB-B connector; housing size estimated.')
+cable('wiring-usb-blue',[[-126,20,164],[-135,19,145],[-145,10,105],[-147,-18,65],
+                         [-148,-23,56],[-148,-10,65],[-146,4,84],[-140,14,102],[-124,14,116]],
+      2.5,(64,140,208),'Photos 35 and 63; user-marked rear photo',
+      'Visible blue USB lead loops down from the Pi to the Arduino Mega. Route inferred from the finished rear view; plug ends are connected.')
 cable('wiring-battery-red',[[-26,-20,65],[-30,-29,77],[2,-36,86],[22,-18,107]],
       1.4,(175,45,37),'Photos 22, 74, 35','Representative pack-to-control cable route.')
 cable('wiring-battery-black',[[-27,20,65],[-38,29,78],[-20,36,86],[23,19,107]],

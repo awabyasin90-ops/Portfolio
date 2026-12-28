@@ -1141,6 +1141,42 @@
       "note": "One frame revision. The ROSMASTER filename indicates unresolved provenance."
     },
     {
+      "id": "lower-frame-rear-fascia",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -134,
+        0,
+        60
+      ],
+      "evidence": "Finished rear photo 63; user-marked rear photo",
+      "confidence": "visual reconstruction",
+      "note": "Continuous black rear enclosure, from chassis bottom to electronics shelf. Thickness and hidden fastening are estimated."
+    },
+    {
       "id": "lower-frame-side-panel--1",
       "kind": "photo reconstructed",
       "source": null,
@@ -2810,7 +2846,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -132,
+        -138,
         0,
         52
       ],
@@ -2846,7 +2882,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -134,
+        -139,
         0,
         52
       ],
@@ -2882,7 +2918,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -132,
+        -138,
         -42,
         52
       ],
@@ -2918,7 +2954,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -132,
+        -138,
         42,
         52
       ],
@@ -3098,7 +3134,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -9,
+        -59,
         0,
         109
       ],
@@ -3134,7 +3170,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -10,
+        -60,
         0,
         111
       ],
@@ -3170,7 +3206,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -59,
+        -109,
         14,
         116
       ],
@@ -3206,7 +3242,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -59,
+        -109,
         -16,
         116
       ],
@@ -3242,7 +3278,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -8,
+        -58,
         -23,
         113
       ],
@@ -3278,7 +3314,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -8,
+        -58,
         23,
         113
       ],
@@ -3314,7 +3350,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -48,
+        -98,
         0,
         113
       ],
@@ -3350,7 +3386,7 @@
         ]
       ],
       "robot_translation_mm": [
-        30,
+        -20,
         0,
         113
       ],
@@ -3386,7 +3422,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -50,
+        -100,
         -23,
         112
       ],
@@ -3422,7 +3458,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -50,
+        -100,
         -23,
         109
       ],
@@ -3458,7 +3494,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -50,
+        -100,
         23,
         112
       ],
@@ -3494,7 +3530,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -50,
+        -100,
         23,
         109
       ],
@@ -3530,7 +3566,7 @@
         ]
       ],
       "robot_translation_mm": [
-        41,
+        -9,
         -23,
         112
       ],
@@ -3566,7 +3602,7 @@
         ]
       ],
       "robot_translation_mm": [
-        41,
+        -9,
         -23,
         109
       ],
@@ -3602,7 +3638,7 @@
         ]
       ],
       "robot_translation_mm": [
-        41,
+        -9,
         23,
         112
       ],
@@ -3638,7 +3674,7 @@
         ]
       ],
       "robot_translation_mm": [
-        41,
+        -9,
         23,
         109
       ],
@@ -3674,7 +3710,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -9,
+        -59,
         0,
         115
       ],
@@ -3710,7 +3746,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -29,
+        -79,
         0,
         122
       ],
@@ -3746,7 +3782,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -39,
+        -89,
         0,
         127
       ],
@@ -3782,7 +3818,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -34,
+        -84,
         0,
         127
       ],
@@ -3818,7 +3854,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -29,
+        -79,
         0,
         127
       ],
@@ -3854,7 +3890,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -24,
+        -74,
         0,
         127
       ],
@@ -3890,7 +3926,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -19,
+        -69,
         0,
         127
       ],
@@ -3926,7 +3962,7 @@
         ]
       ],
       "robot_translation_mm": [
-        23,
+        -27,
         0,
         122
       ],
@@ -3962,7 +3998,7 @@
         ]
       ],
       "robot_translation_mm": [
-        13,
+        -37,
         0,
         127
       ],
@@ -3998,7 +4034,7 @@
         ]
       ],
       "robot_translation_mm": [
-        18,
+        -32,
         0,
         127
       ],
@@ -4034,7 +4070,7 @@
         ]
       ],
       "robot_translation_mm": [
-        23,
+        -27,
         0,
         127
       ],
@@ -4070,7 +4106,7 @@
         ]
       ],
       "robot_translation_mm": [
-        28,
+        -22,
         0,
         127
       ],
@@ -4106,7 +4142,7 @@
         ]
       ],
       "robot_translation_mm": [
-        33,
+        -17,
         0,
         127
       ],
@@ -4142,7 +4178,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -6,
+        -56,
         -20,
         122
       ],
@@ -4178,7 +4214,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -21,
+        -71,
         -20,
         126.5
       ],
@@ -4214,7 +4250,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -11,
+        -61,
         -20,
         126.5
       ],
@@ -4250,7 +4286,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -1,
+        -51,
         -20,
         126.5
       ],
@@ -4286,7 +4322,7 @@
         ]
       ],
       "robot_translation_mm": [
-        9,
+        -41,
         -20,
         126.5
       ],
@@ -4322,7 +4358,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -6,
+        -56,
         20,
         122
       ],
@@ -4358,7 +4394,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -21,
+        -71,
         20,
         126.5
       ],
@@ -4394,7 +4430,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -11,
+        -61,
         20,
         126.5
       ],
@@ -4430,7 +4466,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -1,
+        -51,
         20,
         126.5
       ],
@@ -4466,7 +4502,7 @@
         ]
       ],
       "robot_translation_mm": [
-        9,
+        -41,
         20,
         126.5
       ],
@@ -4502,7 +4538,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -49,
+        -99,
         -20,
         112
       ],
@@ -4538,7 +4574,7 @@
         ]
       ],
       "robot_translation_mm": [
-        -49,
+        -99,
         20,
         112
       ],
@@ -4574,7 +4610,7 @@
         ]
       ],
       "robot_translation_mm": [
-        31,
+        -19,
         -20,
         112
       ],
@@ -4610,7 +4646,7 @@
         ]
       ],
       "robot_translation_mm": [
-        31,
+        -19,
         20,
         112
       ],
@@ -5627,7 +5663,7 @@
       "note": "Visible standoff-top fastener, estimated size."
     },
     {
-      "id": "wiring-usb-blue-segment-00",
+      "id": "wiring-usb-blue-pi-plug",
       "kind": "photo reconstructed",
       "source": null,
       "source_bounds_native": null,
@@ -5654,16 +5690,16 @@
         ]
       ],
       "robot_translation_mm": [
-        -113.28,
-        20.564,
-        159.62
+        -122,
+        20,
+        164
       ],
-      "evidence": "Photos 35 and 63",
+      "evidence": "Finished rear photo 63; user-marked rear photo",
       "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
+      "note": "Plug seated in the upper Pi USB-A port; housing size estimated."
     },
     {
-      "id": "wiring-usb-blue-segment-01",
+      "id": "wiring-usb-blue-arduino-plug",
       "kind": "photo reconstructed",
       "source": null,
       "source_bounds_native": null,
@@ -5690,16 +5726,16 @@
         ]
       ],
       "robot_translation_mm": [
-        -116.4,
-        21.976,
-        158.76
+        -119,
+        14,
+        116
       ],
-      "evidence": "Photos 35 and 63",
+      "evidence": "Finished rear photo 63; user-marked rear photo",
       "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
+      "note": "Blue plug seated in the lower Arduino USB-B connector; housing size estimated."
     },
     {
-      "id": "wiring-usb-blue-segment-02",
+      "id": "wiring-usb-blue",
       "kind": "photo reconstructed",
       "source": null,
       "source_bounds_native": null,
@@ -5726,16 +5762,16 @@
         ]
       ],
       "robot_translation_mm": [
-        -120.34,
-        23.740000000000002,
-        157.64
+        0,
+        0,
+        0
       ],
-      "evidence": "Photos 35 and 63",
+      "evidence": "Photos 35 and 63; user-marked rear photo",
       "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
+      "note": "Visible blue USB lead loops down from the Pi to the Arduino Mega. Route inferred from the finished rear view; plug ends are connected."
     },
     {
-      "id": "wiring-usb-blue-segment-03",
+      "id": "wiring-battery-red",
       "kind": "photo reconstructed",
       "source": null,
       "source_bounds_native": null,
@@ -5762,1168 +5798,16 @@
         ]
       ],
       "robot_translation_mm": [
-        -124.5,
-        25.424,
-        156.14
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-04",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -128.28,
-        26.596,
-        154.14
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-05",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -131.404,
-        27.04,
-        151.58800000000002
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-06",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -134.096,
-        26.900000000000002,
-        148.532
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-07",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -136.51999999999998,
-        26.32,
-        145.0
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-08",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -138.60399999999998,
-        25.299999999999997,
-        140.968
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-09",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -140.276,
-        23.84,
-        136.41199999999998
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-10",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -141.428,
-        21.852,
-        130.976
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-11",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -142.012,
-        19.247999999999998,
-        124.324
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-12",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -142.16000000000003,
-        16.159999999999997,
-        116.98
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-13",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -142.08800000000002,
-        12.851999999999997,
-        109.976
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-14",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -142.012,
-        9.588,
-        104.344
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-15",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -142.072,
-        6.428,
-        100.67999999999999
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-16",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -142.228,
-        3.2119999999999997,
-        98.72
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-17",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -142.36,
-        -0.04000000000000081,
-        98.0
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-18",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -142.372,
-        -3.112000000000001,
-        98.28
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-19",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -142.168,
-        -5.788,
-        99.32
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-20",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -141.7,
-        -7.984,
-        101.144
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-21",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -141.0,
-        -9.796,
-        103.976
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-22",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -140.1,
-        -11.26,
-        107.68
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-23",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -139.0,
-        -12.304,
-        111.824
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-24",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -137.7,
-        -12.856,
-        115.976
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-25",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -136.2,
-        -12.792,
-        120.19999999999999
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-26",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -134.5,
-        -12.048,
-        124.91999999999999
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-27",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -132.6,
-        -10.780000000000001,
-        129.86
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-28",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -130.5,
-        -9.251999999999999,
-        134.18
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-29",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -128.2,
-        -7.728,
-        137.04
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-30",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -125.53999999999999,
-        -6.276,
-        137.652
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-31",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -122.36,
-        -4.744000000000001,
-        135.928
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-32",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -118.9,
-        -3.1399999999999997,
-        132.7
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-33",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -115.64,
-        -1.6559999999999997,
-        129.072
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-usb-blue-segment-34",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -113.06,
-        -0.484,
-        126.14800000000001
-      ],
-      "evidence": "Photos 35 and 63",
-      "confidence": "visual reconstruction",
-      "note": "Blue Pi-to-controller USB loop in open rear bay."
-    },
-    {
-      "id": "wiring-battery-red-segment-00",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -26.56,
-        -20.628,
-        65.84
+        0,
+        0,
+        0
       ],
       "evidence": "Photos 22, 74, 35",
       "confidence": "visual reconstruction",
       "note": "Representative pack-to-control cable route."
     },
     {
-      "id": "wiring-battery-red-segment-01",
+      "id": "wiring-battery-black",
       "kind": "photo reconstructed",
       "source": null,
       "source_bounds_native": null,
@@ -6950,1017 +5834,9 @@
         ]
       ],
       "robot_translation_mm": [
-        -28.08,
-        -22.152,
-        67.88
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative pack-to-control cable route."
-    },
-    {
-      "id": "wiring-battery-red-segment-02",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -29.92,
-        -24.080000000000002,
-        70.46
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative pack-to-control cable route."
-    },
-    {
-      "id": "wiring-battery-red-segment-03",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -31.120000000000005,
-        -26.148,
-        73.22
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative pack-to-control cable route."
-    },
-    {
-      "id": "wiring-battery-red-segment-04",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -30.720000000000002,
-        -28.092,
-        75.8
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative pack-to-control cable route."
-    },
-    {
-      "id": "wiring-battery-red-segment-05",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -27.856,
-        -29.964000000000002,
-        77.9
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative pack-to-control cable route."
-    },
-    {
-      "id": "wiring-battery-red-segment-06",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -22.464,
-        -32.036,
-        79.52000000000001
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative pack-to-control cable route."
-    },
-    {
-      "id": "wiring-battery-red-segment-07",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -15.439999999999998,
-        -34.120000000000005,
-        80.96000000000001
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative pack-to-control cable route."
-    },
-    {
-      "id": "wiring-battery-red-segment-08",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -7.935999999999996,
-        -35.664,
-        82.58000000000001
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative pack-to-control cable route."
-    },
-    {
-      "id": "wiring-battery-red-segment-09",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -1.1039999999999992,
-        -36.116,
-        84.74000000000001
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative pack-to-control cable route."
-    },
-    {
-      "id": "wiring-battery-red-segment-10",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        4.5440000000000005,
-        -34.855999999999995,
-        87.884
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative pack-to-control cable route."
-    },
-    {
-      "id": "wiring-battery-red-segment-11",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        9.456,
-        -31.723999999999997,
-        92.156
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative pack-to-control cable route."
-    },
-    {
-      "id": "wiring-battery-red-segment-12",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        13.920000000000002,
-        -27.42,
-        97.03999999999999
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative pack-to-control cable route."
-    },
-    {
-      "id": "wiring-battery-red-segment-13",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        17.744,
-        -22.976,
-        101.744
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative pack-to-control cable route."
-    },
-    {
-      "id": "wiring-battery-red-segment-14",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        20.735999999999997,
-        -19.424,
-        105.476
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative pack-to-control cable route."
-    },
-    {
-      "id": "wiring-battery-black-segment-00",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -27.98,
-        20.628,
-        65.924
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative return cable route."
-    },
-    {
-      "id": "wiring-battery-black-segment-01",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -30.48,
-        22.152,
-        68.176
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative return cable route."
-    },
-    {
-      "id": "wiring-battery-black-segment-02",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -33.58,
-        24.080000000000002,
-        71.02000000000001
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative return cable route."
-    },
-    {
-      "id": "wiring-battery-black-segment-03",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -36.32,
-        26.148,
-        74.024
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative return cable route."
-    },
-    {
-      "id": "wiring-battery-black-segment-04",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -37.739999999999995,
-        28.092,
-        76.756
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative return cable route."
-    },
-    {
-      "id": "wiring-battery-black-segment-05",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -37.328,
-        29.956,
-        78.856
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative return cable route."
-    },
-    {
-      "id": "wiring-battery-black-segment-06",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -35.372,
-        32.004000000000005,
-        80.324
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative return cable route."
-    },
-    {
-      "id": "wiring-battery-black-segment-07",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -32.239999999999995,
-        34.06,
-        81.52
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative return cable route."
-    },
-    {
-      "id": "wiring-battery-black-segment-08",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -28.028,
-        35.596,
-        82.876
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative return cable route."
-    },
-    {
-      "id": "wiring-battery-black-segment-09",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -22.832,
-        36.083999999999996,
-        84.82400000000001
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative return cable route."
-    },
-    {
-      "id": "wiring-battery-black-segment-10",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -16.156,
-        34.932,
-        87.852
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative return cable route."
-    },
-    {
-      "id": "wiring-battery-black-segment-11",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        -7.423999999999999,
-        31.988000000000003,
-        92.08800000000001
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative return cable route."
-    },
-    {
-      "id": "wiring-battery-black-segment-12",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        2.5800000000000045,
-        27.92,
-        96.98000000000002
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative return cable route."
-    },
-    {
-      "id": "wiring-battery-black-segment-13",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        12.224000000000007,
-        23.712000000000003,
-        101.712
-      ],
-      "evidence": "Photos 22, 74, 35",
-      "confidence": "visual reconstruction",
-      "note": "Representative return cable route."
-    },
-    {
-      "id": "wiring-battery-black-segment-14",
-      "kind": "photo reconstructed",
-      "source": null,
-      "source_bounds_native": null,
-      "source_origin_subtracted": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "robot_axes_from_source": [
-        [
-          1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          1.0
-        ]
-      ],
-      "robot_translation_mm": [
-        19.876000000000005,
-        20.348,
-        105.46799999999999
+        0,
+        0,
+        0
       ],
       "evidence": "Photos 22, 74, 35",
       "confidence": "visual reconstruction",

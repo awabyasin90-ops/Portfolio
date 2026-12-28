@@ -1,0 +1,32 @@
+{
+  "coordinate_system": "Three.js world: X right, Y up, -Z forward; millimetres",
+  "method": "Manually estimated pixel centres/corners on original 1200x1600 finished photographs. Approximate, not measured with a calibrated camera.",
+  "views": [
+    {
+      "name": "finished-left-side-58",
+      "image": "/Users/mazeny/Desktop/images/PHOTO-2026-12-21-01-02-14 12.jpg",
+      "landmarks": [
+        {"name":"roof-front-near", "model_xyz_mm":[-67.5,180,-62.5], "photo_xy_px":[352,670], "uncertainty_px":12, "note":"Visible near edge of flat roof; CAD corner may differ from finished print."},
+        {"name":"roof-rear-near", "model_xyz_mm":[-67.5,180,112.5], "photo_xy_px":[1063,662], "uncertainty_px":12, "note":"Near rear flat-roof corner."},
+        {"name":"roof-front-far", "model_xyz_mm":[67.5,180,-62.5], "photo_xy_px":[416,478], "uncertainty_px":16, "note":"Far front corner, partly softened by the photo."},
+        {"name":"roof-rear-far", "model_xyz_mm":[67.5,180,112.5], "photo_xy_px":[913,477], "uncertainty_px":16, "note":"Far rear flat-roof corner."},
+        {"name":"front-near-wheel-centre", "model_xyz_mm":[-91,40,-95], "photo_xy_px":[184,1196], "uncertainty_px":10, "note":"Centre of silver near-side front hub."},
+        {"name":"rear-near-wheel-centre", "model_xyz_mm":[-91,40,95], "photo_xy_px":[958,1194], "uncertainty_px":10, "note":"Centre of silver near-side rear hub."},
+        {"name":"lidar-top-centre", "model_xyz_mm":[0,227,-17], "photo_xy_px":[512,396], "uncertainty_px":10, "note":"Top optical cap centre; ellipse makes vertical centre approximate."}
+      ]
+    },
+    {
+      "name": "finished-front-66",
+      "image": "/Users/mazeny/Desktop/images/PHOTO-2026-12-21-01-02-14 2.jpg",
+      "landmarks": [
+        {"name":"roof-rear-left", "model_xyz_mm":[-67.5,180,112.5], "photo_xy_px":[378,200], "uncertainty_px":15, "note":"Far-left back corner of flat roof."},
+        {"name":"roof-rear-right", "model_xyz_mm":[67.5,180,112.5], "photo_xy_px":[848,200], "uncertainty_px":15, "note":"Far-right back corner of flat roof."},
+        {"name":"roof-front-left", "model_xyz_mm":[-67.5,180,-62.5], "photo_xy_px":[265,575], "uncertainty_px":15, "note":"Front-left flat-roof edge."},
+        {"name":"roof-front-right", "model_xyz_mm":[67.5,180,-62.5], "photo_xy_px":[946,575], "uncertainty_px":15, "note":"Front-right flat-roof edge."},
+        {"name":"lidar-top-centre", "model_xyz_mm":[0,227,-17], "photo_xy_px":[610,290], "uncertainty_px":16, "note":"Top cap centre, vertical ellipse centre approximate."},
+        {"name":"nose-top-hole", "model_xyz_mm":[0,118,-106], "photo_xy_px":[601,944], "uncertainty_px":12, "note":"Circular opening on sloped nose; model is a visual recess."},
+        {"name":"nose-face-aperture", "model_xyz_mm":[0,95,-147], "photo_xy_px":[605,1120], "uncertainty_px":12, "note":"Centre of dark rectangular aperture."}
+      ]
+    }
+  ]
+}

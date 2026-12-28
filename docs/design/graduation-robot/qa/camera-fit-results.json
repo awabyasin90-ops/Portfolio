@@ -1,0 +1,212 @@
+[
+  {
+    "view": "finished-left-side-58",
+    "image_size_px": [
+      1200,
+      1600
+    ],
+    "camera": "provisional pinhole, square pixels, centre principal point, no distortion",
+    "focal_length_px": 1773.7,
+    "rms_reprojection_px": 28.3,
+    "maximum_reprojection_px": 50.8,
+    "landmarks": [
+      {
+        "name": "roof-front-near",
+        "photo_xy_px": [
+          352,
+          670
+        ],
+        "model_projection_xy_px": [
+          328.1,
+          656.2
+        ],
+        "residual_px": 27.6,
+        "marking_uncertainty_px": 12
+      },
+      {
+        "name": "roof-rear-near",
+        "photo_xy_px": [
+          1063,
+          662
+        ],
+        "model_projection_xy_px": [
+          1066.1,
+          666.0
+        ],
+        "residual_px": 5.0,
+        "marking_uncertainty_px": 12
+      },
+      {
+        "name": "roof-front-far",
+        "photo_xy_px": [
+          416,
+          478
+        ],
+        "model_projection_xy_px": [
+          366.1,
+          487.1
+        ],
+        "residual_px": 50.8,
+        "marking_uncertainty_px": 16
+      },
+      {
+        "name": "roof-rear-far",
+        "photo_xy_px": [
+          913,
+          477
+        ],
+        "model_projection_xy_px": [
+          940.0,
+          498.1
+        ],
+        "residual_px": 34.3,
+        "marking_uncertainty_px": 16
+      },
+      {
+        "name": "front-near-wheel-centre",
+        "photo_xy_px": [
+          184,
+          1196
+        ],
+        "model_projection_xy_px": [
+          210.1,
+          1199.4
+        ],
+        "residual_px": 26.3,
+        "marking_uncertainty_px": 10
+      },
+      {
+        "name": "rear-near-wheel-centre",
+        "photo_xy_px": [
+          958,
+          1194
+        ],
+        "model_projection_xy_px": [
+          944.3,
+          1195.2
+        ],
+        "residual_px": 13.8,
+        "marking_uncertainty_px": 10
+      },
+      {
+        "name": "lidar-top-centre",
+        "photo_xy_px": [
+          512,
+          396
+        ],
+        "model_projection_xy_px": [
+          523.0,
+          389.0
+        ],
+        "residual_px": 13.1,
+        "marking_uncertainty_px": 10
+      }
+    ],
+    "interpretation": "Residuals mix model geometry, manually marked points, camera assumptions and photo distortion; they are not a percentage match."
+  },
+  {
+    "view": "finished-front-66",
+    "image_size_px": [
+      1200,
+      1600
+    ],
+    "camera": "provisional pinhole, square pixels, centre principal point, no distortion",
+    "focal_length_px": 1696.3,
+    "rms_reprojection_px": 18.5,
+    "maximum_reprojection_px": 24.9,
+    "landmarks": [
+      {
+        "name": "roof-rear-left",
+        "photo_xy_px": [
+          378,
+          200
+        ],
+        "model_projection_xy_px": [
+          376.2,
+          199.9
+        ],
+        "residual_px": 1.9,
+        "marking_uncertainty_px": 15
+      },
+      {
+        "name": "roof-rear-right",
+        "photo_xy_px": [
+          848,
+          200
+        ],
+        "model_projection_xy_px": [
+          848.9,
+          200.3
+        ],
+        "residual_px": 1.0,
+        "marking_uncertainty_px": 15
+      },
+      {
+        "name": "roof-front-left",
+        "photo_xy_px": [
+          265,
+          575
+        ],
+        "model_projection_xy_px": [
+          289.6,
+          579.1
+        ],
+        "residual_px": 24.9,
+        "marking_uncertainty_px": 15
+      },
+      {
+        "name": "roof-front-right",
+        "photo_xy_px": [
+          946,
+          575
+        ],
+        "model_projection_xy_px": [
+          923.2,
+          581.5
+        ],
+        "residual_px": 23.7,
+        "marking_uncertainty_px": 15
+      },
+      {
+        "name": "lidar-top-centre",
+        "photo_xy_px": [
+          610,
+          290
+        ],
+        "model_projection_xy_px": [
+          607.2,
+          271.1
+        ],
+        "residual_px": 19.1,
+        "marking_uncertainty_px": 16
+      },
+      {
+        "name": "nose-top-hole",
+        "photo_xy_px": [
+          601,
+          944
+        ],
+        "model_projection_xy_px": [
+          604.4,
+          925.4
+        ],
+        "residual_px": 18.9,
+        "marking_uncertainty_px": 12
+      },
+      {
+        "name": "nose-face-aperture",
+        "photo_xy_px": [
+          605,
+          1120
+        ],
+        "model_projection_xy_px": [
+          602.6,
+          1141.8
+        ],
+        "residual_px": 22.0,
+        "marking_uncertainty_px": 12
+      }
+    ],
+    "interpretation": "Residuals mix model geometry, manually marked points, camera assumptions and photo distortion; they are not a percentage match."
+  }
+]
