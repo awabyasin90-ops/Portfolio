@@ -206,6 +206,21 @@ box('power-switch',[5,13,17],[49,-75,78],(184,44,39),
 # Controller stack: the blue shield plugs onto the Arduino Mega, not the Pi.
 box('control-arduino-board',[101,53,2],[-9,0,109],(30,85,142),
     'Photo 5; thesis Fig. 3.7','Arduino Mega 2560 on the upper deck.')
+# The Mega outline follows Arduino's 99 x 53 mm mechanical drawing; the
+# representative socket/connector heights remain photo-guided. The linked
+# Sketchfab mesh is purchase-only and is not shipped in this portfolio.
+box('control-arduino-main-ic',[13,13,1.5],[-10,0,111],(31,33,37),
+    'Arduino Mega 2560 Rev3 datasheet; photo 5','ATmega package, visible in the separated board stage.')
+box('control-arduino-usb-b',[12,13,9],[-59,14,116],(167,174,177),
+    'Arduino Mega 2560 Rev3 board drawing; rear photo 63','USB-B connector on the rear end of the Mega.')
+box('control-arduino-barrel-jack',[12,10,10],[-59,-16,116],(34,36,39),
+    'Arduino Mega 2560 Rev3 board drawing','Power jack on the rear edge; hidden in the finished build.')
+for side in (-1,1):
+    box('control-arduino-socket-%s'%side,[85,4,6],[-8,side*23,113],(25,27,31),
+        'Arduino Mega 2560 Rev3 board drawing','Long black socket/header row under the motor shield.')
+for x in (-48,30):
+    box('control-arduino-end-header-%s'%x,[4,37,5],[x,0,113],(24,26,29),
+        'Arduino Mega 2560 Rev3 board drawing','Short socket/header row under the shield.')
 for x in (-50,41):
     for y in (-23,23):
         screw('fastener-arduino-%s-%s'%(x,y),[x,y,112],
@@ -215,9 +230,17 @@ box('control-shield-board',[88,50,3],[-9,0,115],(28,72,130),
 for x in (-29,23):
     box('control-shield-heatsink-%s'%x,[25,13,8],[x,0,122],(193,153,52),
         'Photo 5','Gold heat sink on motor driver shield.')
+    for fin in range(5):
+        box('control-shield-heatsink-%s-fin-%s'%(x,fin),[1.5,13,2.5],
+            [x-10+fin*5,0,127],(214,177,66),
+            'Photo 5','Raised fin on one of the two gold motor-driver heat sinks.')
 for y in (-20,20):
     box('control-shield-terminal-%s'%y,[42,7,8],[-6,y,122],(36,101,171),
         'Photo 5','Blue motor terminal block.')
+    for x in (-21,-11,-1,9):
+        cylinder('control-shield-terminal-screw-%s-%s'%(y,x),1.6,0.8,
+                 [x,y,126.5],(159,166,169),'Photo 5',
+                 'Visible terminal screw; spacing estimated from the shield photograph.')
 for x in (-49,31):
     for y in (-20,20):
         box('control-shield-header-%s-%s'%(x,y),[3,5,5],[x,y,112],(35,37,38),
@@ -225,17 +248,26 @@ for x in (-49,31):
 
 # The top rear shelf is clear in the open and finished rear photos.
 box('compute-pi-board',[85,56,2],[-69,0,153],(35,96,69),
-    'Photos 35 and 63; thesis Fig. 3.9','Raspberry Pi 4 on transparent upper shelf.')
+    'Photos 35 and 63; thesis Fig. 3.9; official Raspberry Pi 4B mechanical drawing',
+    '85 x 56 mm Raspberry Pi 4 on transparent upper shelf.')
 for y in (-24,24):
     for x in (-105,-33):
         screw('fastener-pi-%s-%s'%(x,y),[x,y,157],
               'Official Raspberry Pi 4 mechanical drawing; photos 35 and 63',
               'M2.5-size visual estimate at a Pi mounting point.')
-for i,x in enumerate((-108,-88,-65)):
-    box('compute-pi-usb-%d'%i,[10,12,11],[x,-17,161],(150,159,163),
-        'Photo 35','Rear-facing Pi port block.')
-box('compute-pi-ethernet',[15,17,15],[-105,18,163],(151,158,161),
-    'Photo 35','Rear-facing Ethernet port.')
+for i,y in enumerate((20,5)):
+    box('compute-pi-usb-%d'%i,[10,12,12],[-113,y,161],(150,159,163),
+        'Photos 35 and 63; Raspberry Pi 4B mechanical drawing',
+        'One of the rear-facing paired USB socket blocks; the blue lead uses the left block.')
+    for z in (158,164):
+        box('compute-pi-usb-%d-inset-%s'%(i,z),[.7,8,3],[-118.4,y,z],(27,71,115),
+            'Rear photo 63','Recessed blue USB opening on the stacked socket.')
+box('compute-pi-ethernet',[15,17,15],[-114,-18,163],(151,158,161),
+    'Photos 35 and 63; Raspberry Pi 4B mechanical drawing','Rear-facing Ethernet port beside the paired USB sockets.')
+box('compute-pi-ethernet-inset',[.8,12,7],[-122,-18,164],(27,31,33),
+    'Rear photo 63','Dark Ethernet socket opening.')
+box('compute-pi-gpio-header',[48,5,7],[-57,24,158],(27,30,31),
+    'Official Raspberry Pi 4B mechanical drawing','40-pin GPIO header along the long edge; contact pins are simplified.')
 box('compute-cooler-heatsink',[36,33,9],[-69,0,161],(48,52,54),
     'Thesis Fig. 3.10; photo 35','Pi heat sink; no separate electronic HAT identified.')
 cylinder('compute-cooler-fan',15,4,[-69,0,168],(35,38,40),
@@ -272,14 +304,27 @@ for x in (-95,95):
     for y in (-60,60):
         screw('fastener-frame-%s-%s'%(x,y),[x,y,103],
               'Photos 22 and 35; candidate deck CAD','Estimated deck-to-frame fixing at visible corner region.')
-box('lidar-base', [47,51,20], [17,0,196], (66,70,75),
-    'Photos 42, 58, 66, 68', 'Rectangular LiDAR base.')
-cylinder('lidar-drum', 24, 23, [17,0,217], (89,94,100),
-         'Photos 42, 58, 66, 68', 'Cylindrical LiDAR scanner.')
-for x in (0,34):
-    for y in (-20,20):
-        screw('fastener-lidar-%s-%s'%(x,y),[x,y,208],
-              'Photos 58 and 66','LiDAR base screw visual estimate; count unverified.')
+box('lidar-base', [55.6,55.6,23.1], [17,0,197.55], (60,64,69),
+    'Photos 42, 58, 66, 68; SLAMTEC RPLIDAR C1 datasheet Fig. 4-1',
+    'RPLIDAR C1 base; 55.6 mm square and 23.1 mm tall per manufacturer drawing.')
+cylinder('lidar-drum', 25.5, 18.2, [17,0,218.2], (85,90,96),
+         'Photos 42, 58, 66, 68; SLAMTEC RPLIDAR C1 datasheet Fig. 4-1',
+         'Cylindrical optical enclosure; overall installed LiDAR height 41.3 mm.')
+cylinder('lidar-optical-band',25.6,6,[17,0,219.7],(29,32,38),
+         'Photos 58 and 66; SLAMTEC RPLIDAR C1 datasheet Fig. 4-1',
+         'Dark scanning window on the upper optical enclosure.')
+cylinder('lidar-top-cap',25.5,2.4,[17,0,226.1],(150,154,153),
+         'Photo 66; SLAMTEC RPLIDAR C1 datasheet Fig. 4-1',
+         'Light circular top of the optical enclosure.')
+cylinder('lidar-top-mark',17,.3,[17,0,227.45],(86,91,91),
+         'Photo 66','Concentric printed top mark; fine lettering is omitted.')
+cylinder('lidar-top-mark-center',6,.4,[17,0,227.55],(143,147,146),
+         'Photo 66','Central top mark, visually inferred.')
+for x in (17-21.5,17+21.5):
+    for y in (-21.5,21.5):
+        screw('fastener-lidar-%s-%s'%(x,y),[x,y,210.1],
+              'Photos 58 and 66; SLAMTEC RPLIDAR C1 datasheet Fig. 4-1',
+              'Four base mounting points on 43 mm centers; visible screw style estimated.')
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_bytes(scene.export(file_type='glb'))

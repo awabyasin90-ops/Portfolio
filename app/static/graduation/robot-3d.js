@@ -49,10 +49,13 @@ try{
  status.textContent='Source CAD guided by finished photos · reconstructed wheels and visible hardware · drag to inspect.';
 }catch(e){status.textContent='The model could not load. Open this page through the local web address.';console.error(e)}
 
-const bodyMat=new THREE.MeshStandardMaterial({color:0x25282b,roughness:.78});
-const rollerMat=new THREE.MeshStandardMaterial({color:0x30353a,roughness:.92});
-const metal=new THREE.MeshStandardMaterial({color:0xb5bdc2,metalness:.72,roughness:.3});
+const bodyMat=new THREE.MeshStandardMaterial({color:0x191b1d,roughness:.72});
+const rollerMat=new THREE.MeshStandardMaterial({color:0x464b50,roughness:.86});
+const metal=new THREE.MeshStandardMaterial({color:0xc6ccd0,metalness:.68,roughness:.3});
+const hubFace=new THREE.MeshStandardMaterial({color:0xd7dcdf,metalness:.38,roughness:.34,emissive:0x343434,emissiveIntensity:.2});
 const edgeMetal=new THREE.MeshStandardMaterial({color:0x899398,metalness:.65,roughness:.35});
+const rollerCap=new THREE.MeshStandardMaterial({color:0xd4d7d4,roughness:.65});
+const hubRecess=new THREE.MeshStandardMaterial({color:0x657077,metalness:.5,roughness:.42,side:THREE.DoubleSide});
 const warm=new THREE.MeshStandardMaterial({color:0xff9b65,emissive:0x301309,roughness:.5});
 const dark=new THREE.MeshStandardMaterial({color:0x171a1d,roughness:.78});
 const wheels=[],motorParts=[];
@@ -72,31 +75,52 @@ stations.forEach((s,i)=>{
  shaft.rotation.z=Math.PI/2;shaft.position.set(sign*86,40,s.z);robot.add(shaft);motorParts.push(shaft);
  const wheel=new THREE.Group();wheel.name='wheel-'+s.id;wheel.position.set(s.x,40,s.z);robot.add(wheel);wheels.push(wheel);
  wheel.userData.assembledPosition=wheel.position.clone();
- const core=new THREE.Mesh(new THREE.CylinderGeometry(30,30,31,36),bodyMat.clone());
+ const core=new THREE.Mesh(new THREE.CylinderGeometry(29,29,35,40),bodyMat.clone());
  core.rotation.z=Math.PI/2;wheel.add(core);core.castShadow=true;
- const hub=new THREE.Mesh(new THREE.CylinderGeometry(19,19,36,40),metal.clone());
+ const hub=new THREE.Mesh(new THREE.CylinderGeometry(21.5,21.5,38,48),hubFace.clone());
  hub.rotation.z=Math.PI/2;wheel.add(hub);hub.castShadow=true;
  for(const face of [-1,1]){
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(19,2.8,8,40),edgeMetal.clone());
-  ring.rotation.y=Math.PI/2;ring.position.x=face*18.6;wheel.add(ring);
-  for(let k=0;k<6;k++){
-   const a=k*Math.PI/3;
-   const spoke=new THREE.Mesh(new THREE.BoxGeometry(1.5,2.5,15),metal.clone());
-   spoke.position.set(face*19,Math.sin(a)*9,Math.cos(a)*9);
-   spoke.rotation.x=-a;wheel.add(spoke);
+  // The finished side photographs show a silver fan-cast face, rather than
+  // open straight spokes. These shallow swept recesses keep that silhouette.
+  for(let k=0;k<8;k++){
+   const a=k*Math.PI/4;
+   const point=(r,angle)=>[r*Math.cos(angle),r*Math.sin(angle)];
+   const p0=point(5,a),p1=point(12,a+.10),p2=point(18,a+.34);
+   const p3=point(18,a+.48),p4=point(12,a+.27),p5=point(5,a+.18);
+   const groove=new THREE.Shape();groove.moveTo(...p0);
+   groove.quadraticCurveTo(...p1,...p2);groove.lineTo(...p3);
+   groove.quadraticCurveTo(...p4,...p5);groove.closePath();
+   const recess=new THREE.Mesh(new THREE.ShapeGeometry(groove),hubRecess.clone());
+   recess.rotation.y=face*Math.PI/2;recess.position.x=face*19.08;wheel.add(recess);
   }
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(21.5,1.2,8,48),edgeMetal.clone());
+  ring.rotation.y=Math.PI/2;ring.position.x=face*19.1;wheel.add(ring);
+  for(let k=0;k<10;k++){
+   const a=k*2*Math.PI/10;
+   const bolt=new THREE.Mesh(new THREE.SphereGeometry(.8,8,6),edgeMetal.clone());
+   bolt.position.set(face*19.75,20.6*Math.sin(a),20.6*Math.cos(a));wheel.add(bolt);
+  }
+  const bore=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.2,.8,24),dark.clone());
+  bore.rotation.z=Math.PI/2;bore.position.x=face*19.6;wheel.add(bore);
  }
- const axle=new THREE.Mesh(new THREE.CylinderGeometry(5,5,39,18),dark.clone());
+ const axle=new THREE.Mesh(new THREE.CylinderGeometry(3.5,3.5,40,18),dark.clone());
  axle.rotation.z=Math.PI/2;wheel.add(axle);
  for(let k=0;k<9;k++){
   const angle=k*2*Math.PI/9;
   const tangent=new THREE.Vector3(0,Math.cos(angle),-Math.sin(angle));
   const axis=new THREE.Vector3(s.hand*.71,tangent.y*.71,tangent.z*.71).normalize();
-  const roller=new THREE.Mesh(new THREE.CylinderGeometry(6.4,6.4,32,14),rollerMat.clone());
+  const barrel=[[-15,4.8],[-13,6.3],[-9,7.6],[0,8],[9,7.6],[13,6.3],[15,4.8]];
+  const roller=new THREE.Mesh(new THREE.LatheGeometry(barrel.map(([y,r])=>new THREE.Vector2(r,y)),18),rollerMat.clone());
   roller.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),axis);
-  roller.position.set(0,33.5*Math.sin(angle),33.5*Math.cos(angle));roller.castShadow=true;wheel.add(roller);
-  const end=new THREE.Mesh(new THREE.CylinderGeometry(2,2,35,10),edgeMetal.clone());
-  end.quaternion.copy(roller.quaternion);end.position.copy(roller.position);wheel.add(end);
+  roller.position.set(0,33*Math.sin(angle),33*Math.cos(angle));roller.castShadow=true;wheel.add(roller);
+  for(const endSign of [-1,1]){
+   const cap=new THREE.Mesh(new THREE.CylinderGeometry(4.9,4.9,1.6,16),rollerCap.clone());
+   cap.quaternion.copy(roller.quaternion);
+   cap.position.copy(roller.position).addScaledVector(axis,endSign*15.4);wheel.add(cap);
+   const pin=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,2,12),edgeMetal.clone());
+   pin.quaternion.copy(roller.quaternion);
+   pin.position.copy(roller.position).addScaledVector(axis,endSign*16.8);wheel.add(pin);
+  }
  }
 });
 motorParts.forEach(p=>p.userData.assembledPosition=p.position.clone());

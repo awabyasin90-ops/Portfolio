@@ -6,6 +6,12 @@
 
 **Model group:** `wheels`. **Status:** photo reconstructed.
 
-**Visible check:** Four wheels with angled roller handedness and silver hubs; verify front/rear pairing.
+**Visible check:** Four wheels with angled roller handedness and silver hubs; verify front/rear pairing. Loose-wheel photo 55 shows the dark barrel rollers and pale end caps. Finished side photo 58 shows the bright, swept hub face and approximate hub-to-wheel diameter ratio.
+
+**Current reconstruction:** Nine barrel-shaped rollers per wheel, pale end caps, a silver fan-cast face with eight shallow swept recesses, ten small perimeter marks, and diagonal handedness. The spoke/recess count and exact contours are visual approximations because no wheel CAD or manufacturer drawing was found. The [latest side-view capture](../../qa/model-left-wheel-revision.png) should be compared with finished photo 58 after every wheel change.
 
 **Review rule:** Compare the finished robot from front, rear, side and three-quarter views before treating an installed transform as verified. Preserve uncertain hidden surfaces, hole sizes and fastener counts as estimates.
+
+## Candidate 3D design reference
+
+[Mecanum wheel candidate](https://free3d.com/3d-model/dji-robomaster-mecanum-wheel-5200.html). Paid DJI mesh; not established as the robot’s exact wheel variant. See the [fit and availability audit](../../external-component-reference-audit.md).

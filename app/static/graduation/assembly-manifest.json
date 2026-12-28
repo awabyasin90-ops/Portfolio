@@ -2603,6 +2603,258 @@
       "note": "Arduino Mega 2560 on the upper deck."
     },
     {
+      "id": "control-arduino-main-ic",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -10,
+        0,
+        111
+      ],
+      "evidence": "Arduino Mega 2560 Rev3 datasheet; photo 5",
+      "confidence": "visual reconstruction",
+      "note": "ATmega package, visible in the separated board stage."
+    },
+    {
+      "id": "control-arduino-usb-b",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -59,
+        14,
+        116
+      ],
+      "evidence": "Arduino Mega 2560 Rev3 board drawing; rear photo 63",
+      "confidence": "visual reconstruction",
+      "note": "USB-B connector on the rear end of the Mega."
+    },
+    {
+      "id": "control-arduino-barrel-jack",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -59,
+        -16,
+        116
+      ],
+      "evidence": "Arduino Mega 2560 Rev3 board drawing",
+      "confidence": "visual reconstruction",
+      "note": "Power jack on the rear edge; hidden in the finished build."
+    },
+    {
+      "id": "control-arduino-socket--1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -8,
+        -23,
+        113
+      ],
+      "evidence": "Arduino Mega 2560 Rev3 board drawing",
+      "confidence": "visual reconstruction",
+      "note": "Long black socket/header row under the motor shield."
+    },
+    {
+      "id": "control-arduino-socket-1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -8,
+        23,
+        113
+      ],
+      "evidence": "Arduino Mega 2560 Rev3 board drawing",
+      "confidence": "visual reconstruction",
+      "note": "Long black socket/header row under the motor shield."
+    },
+    {
+      "id": "control-arduino-end-header--48",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -48,
+        0,
+        113
+      ],
+      "evidence": "Arduino Mega 2560 Rev3 board drawing",
+      "confidence": "visual reconstruction",
+      "note": "Short socket/header row under the shield."
+    },
+    {
+      "id": "control-arduino-end-header-30",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        30,
+        0,
+        113
+      ],
+      "evidence": "Arduino Mega 2560 Rev3 board drawing",
+      "confidence": "visual reconstruction",
+      "note": "Short socket/header row under the shield."
+    },
+    {
       "id": "fastener-arduino--50--23",
       "kind": "photo reconstructed",
       "source": null,
@@ -2963,6 +3215,186 @@
       "note": "Gold heat sink on motor driver shield."
     },
     {
+      "id": "control-shield-heatsink--29-fin-0",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -39,
+        0,
+        127
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Raised fin on one of the two gold motor-driver heat sinks."
+    },
+    {
+      "id": "control-shield-heatsink--29-fin-1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -34,
+        0,
+        127
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Raised fin on one of the two gold motor-driver heat sinks."
+    },
+    {
+      "id": "control-shield-heatsink--29-fin-2",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -29,
+        0,
+        127
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Raised fin on one of the two gold motor-driver heat sinks."
+    },
+    {
+      "id": "control-shield-heatsink--29-fin-3",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -24,
+        0,
+        127
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Raised fin on one of the two gold motor-driver heat sinks."
+    },
+    {
+      "id": "control-shield-heatsink--29-fin-4",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -19,
+        0,
+        127
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Raised fin on one of the two gold motor-driver heat sinks."
+    },
+    {
       "id": "control-shield-heatsink-23",
       "kind": "photo reconstructed",
       "source": null,
@@ -2997,6 +3429,186 @@
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
       "note": "Gold heat sink on motor driver shield."
+    },
+    {
+      "id": "control-shield-heatsink-23-fin-0",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        13,
+        0,
+        127
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Raised fin on one of the two gold motor-driver heat sinks."
+    },
+    {
+      "id": "control-shield-heatsink-23-fin-1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        18,
+        0,
+        127
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Raised fin on one of the two gold motor-driver heat sinks."
+    },
+    {
+      "id": "control-shield-heatsink-23-fin-2",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        23,
+        0,
+        127
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Raised fin on one of the two gold motor-driver heat sinks."
+    },
+    {
+      "id": "control-shield-heatsink-23-fin-3",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        28,
+        0,
+        127
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Raised fin on one of the two gold motor-driver heat sinks."
+    },
+    {
+      "id": "control-shield-heatsink-23-fin-4",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        33,
+        0,
+        127
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Raised fin on one of the two gold motor-driver heat sinks."
     },
     {
       "id": "control-shield-terminal--20",
@@ -3035,6 +3647,150 @@
       "note": "Blue motor terminal block."
     },
     {
+      "id": "control-shield-terminal-screw--20--21",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -21,
+        -20,
+        126.5
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Visible terminal screw; spacing estimated from the shield photograph."
+    },
+    {
+      "id": "control-shield-terminal-screw--20--11",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -11,
+        -20,
+        126.5
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Visible terminal screw; spacing estimated from the shield photograph."
+    },
+    {
+      "id": "control-shield-terminal-screw--20--1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -1,
+        -20,
+        126.5
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Visible terminal screw; spacing estimated from the shield photograph."
+    },
+    {
+      "id": "control-shield-terminal-screw--20-9",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        9,
+        -20,
+        126.5
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Visible terminal screw; spacing estimated from the shield photograph."
+    },
+    {
       "id": "control-shield-terminal-20",
       "kind": "photo reconstructed",
       "source": null,
@@ -3069,6 +3825,150 @@
       "evidence": "Photo 5",
       "confidence": "visual reconstruction",
       "note": "Blue motor terminal block."
+    },
+    {
+      "id": "control-shield-terminal-screw-20--21",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -21,
+        20,
+        126.5
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Visible terminal screw; spacing estimated from the shield photograph."
+    },
+    {
+      "id": "control-shield-terminal-screw-20--11",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -11,
+        20,
+        126.5
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Visible terminal screw; spacing estimated from the shield photograph."
+    },
+    {
+      "id": "control-shield-terminal-screw-20--1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -1,
+        20,
+        126.5
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Visible terminal screw; spacing estimated from the shield photograph."
+    },
+    {
+      "id": "control-shield-terminal-screw-20-9",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        9,
+        20,
+        126.5
+      ],
+      "evidence": "Photo 5",
+      "confidence": "visual reconstruction",
+      "note": "Visible terminal screw; spacing estimated from the shield photograph."
     },
     {
       "id": "control-shield-header--49--20",
@@ -3246,9 +4146,9 @@
         0,
         153
       ],
-      "evidence": "Photos 35 and 63; thesis Fig. 3.9",
+      "evidence": "Photos 35 and 63; thesis Fig. 3.9; official Raspberry Pi 4B mechanical drawing",
       "confidence": "visual reconstruction",
-      "note": "Raspberry Pi 4 on transparent upper shelf."
+      "note": "85 x 56 mm Raspberry Pi 4 on transparent upper shelf."
     },
     {
       "id": "fastener-pi--105--24",
@@ -3566,13 +4466,85 @@
         ]
       ],
       "robot_translation_mm": [
-        -108,
-        -17,
+        -113,
+        20,
         161
       ],
-      "evidence": "Photo 35",
+      "evidence": "Photos 35 and 63; Raspberry Pi 4B mechanical drawing",
       "confidence": "visual reconstruction",
-      "note": "Rear-facing Pi port block."
+      "note": "One of the rear-facing paired USB socket blocks; the blue lead uses the left block."
+    },
+    {
+      "id": "compute-pi-usb-0-inset-158",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -118.4,
+        20,
+        158
+      ],
+      "evidence": "Rear photo 63",
+      "confidence": "visual reconstruction",
+      "note": "Recessed blue USB opening on the stacked socket."
+    },
+    {
+      "id": "compute-pi-usb-0-inset-164",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -118.4,
+        20,
+        164
+      ],
+      "evidence": "Rear photo 63",
+      "confidence": "visual reconstruction",
+      "note": "Recessed blue USB opening on the stacked socket."
     },
     {
       "id": "compute-pi-usb-1",
@@ -3602,16 +4574,16 @@
         ]
       ],
       "robot_translation_mm": [
-        -88,
-        -17,
+        -113,
+        5,
         161
       ],
-      "evidence": "Photo 35",
+      "evidence": "Photos 35 and 63; Raspberry Pi 4B mechanical drawing",
       "confidence": "visual reconstruction",
-      "note": "Rear-facing Pi port block."
+      "note": "One of the rear-facing paired USB socket blocks; the blue lead uses the left block."
     },
     {
-      "id": "compute-pi-usb-2",
+      "id": "compute-pi-usb-1-inset-158",
       "kind": "photo reconstructed",
       "source": null,
       "source_bounds_native": null,
@@ -3638,13 +4610,49 @@
         ]
       ],
       "robot_translation_mm": [
-        -65,
-        -17,
-        161
+        -118.4,
+        5,
+        158
       ],
-      "evidence": "Photo 35",
+      "evidence": "Rear photo 63",
       "confidence": "visual reconstruction",
-      "note": "Rear-facing Pi port block."
+      "note": "Recessed blue USB opening on the stacked socket."
+    },
+    {
+      "id": "compute-pi-usb-1-inset-164",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -118.4,
+        5,
+        164
+      ],
+      "evidence": "Rear photo 63",
+      "confidence": "visual reconstruction",
+      "note": "Recessed blue USB opening on the stacked socket."
     },
     {
       "id": "compute-pi-ethernet",
@@ -3674,13 +4682,85 @@
         ]
       ],
       "robot_translation_mm": [
-        -105,
-        18,
+        -114,
+        -18,
         163
       ],
-      "evidence": "Photo 35",
+      "evidence": "Photos 35 and 63; Raspberry Pi 4B mechanical drawing",
       "confidence": "visual reconstruction",
-      "note": "Rear-facing Ethernet port."
+      "note": "Rear-facing Ethernet port beside the paired USB sockets."
+    },
+    {
+      "id": "compute-pi-ethernet-inset",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -122,
+        -18,
+        164
+      ],
+      "evidence": "Rear photo 63",
+      "confidence": "visual reconstruction",
+      "note": "Dark Ethernet socket opening."
+    },
+    {
+      "id": "compute-pi-gpio-header",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -57,
+        24,
+        158
+      ],
+      "evidence": "Official Raspberry Pi 4B mechanical drawing",
+      "confidence": "visual reconstruction",
+      "note": "40-pin GPIO header along the long edge; contact pins are simplified."
     },
     {
       "id": "compute-cooler-heatsink",
@@ -6700,11 +7780,11 @@
       "robot_translation_mm": [
         17,
         0,
-        196
+        197.55
       ],
-      "evidence": "Photos 42, 58, 66, 68",
+      "evidence": "Photos 42, 58, 66, 68; SLAMTEC RPLIDAR C1 datasheet Fig. 4-1",
       "confidence": "visual reconstruction",
-      "note": "Rectangular LiDAR base."
+      "note": "RPLIDAR C1 base; 55.6 mm square and 23.1 mm tall per manufacturer drawing."
     },
     {
       "id": "lidar-drum",
@@ -6736,14 +7816,14 @@
       "robot_translation_mm": [
         17,
         0,
-        217
+        218.2
       ],
-      "evidence": "Photos 42, 58, 66, 68",
+      "evidence": "Photos 42, 58, 66, 68; SLAMTEC RPLIDAR C1 datasheet Fig. 4-1",
       "confidence": "visual reconstruction",
-      "note": "Cylindrical LiDAR scanner."
+      "note": "Cylindrical optical enclosure; overall installed LiDAR height 41.3 mm."
     },
     {
-      "id": "fastener-lidar-0--20",
+      "id": "lidar-optical-band",
       "kind": "photo reconstructed",
       "source": null,
       "source_bounds_native": null,
@@ -6770,16 +7850,16 @@
         ]
       ],
       "robot_translation_mm": [
+        17,
         0,
-        -20,
-        208
+        219.7
       ],
-      "evidence": "Photos 58 and 66",
+      "evidence": "Photos 58 and 66; SLAMTEC RPLIDAR C1 datasheet Fig. 4-1",
       "confidence": "visual reconstruction",
-      "note": "LiDAR base screw visual estimate; count unverified."
+      "note": "Dark scanning window on the upper optical enclosure."
     },
     {
-      "id": "fastener-lidar-0--20-shaft",
+      "id": "lidar-top-cap",
       "kind": "photo reconstructed",
       "source": null,
       "source_bounds_native": null,
@@ -6806,16 +7886,16 @@
         ]
       ],
       "robot_translation_mm": [
+        17,
         0,
-        -20,
-        205
+        226.1
       ],
-      "evidence": "Photos 58 and 66",
+      "evidence": "Photo 66; SLAMTEC RPLIDAR C1 datasheet Fig. 4-1",
       "confidence": "visual reconstruction",
-      "note": "LiDAR base screw visual estimate; count unverified."
+      "note": "Light circular top of the optical enclosure."
     },
     {
-      "id": "fastener-lidar-0-20",
+      "id": "lidar-top-mark",
       "kind": "photo reconstructed",
       "source": null,
       "source_bounds_native": null,
@@ -6842,16 +7922,16 @@
         ]
       ],
       "robot_translation_mm": [
+        17,
         0,
-        20,
-        208
+        227.45
       ],
-      "evidence": "Photos 58 and 66",
+      "evidence": "Photo 66",
       "confidence": "visual reconstruction",
-      "note": "LiDAR base screw visual estimate; count unverified."
+      "note": "Concentric printed top mark; fine lettering is omitted."
     },
     {
-      "id": "fastener-lidar-0-20-shaft",
+      "id": "lidar-top-mark-center",
       "kind": "photo reconstructed",
       "source": null,
       "source_bounds_native": null,
@@ -6878,16 +7958,16 @@
         ]
       ],
       "robot_translation_mm": [
+        17,
         0,
-        20,
-        205
+        227.55
       ],
-      "evidence": "Photos 58 and 66",
+      "evidence": "Photo 66",
       "confidence": "visual reconstruction",
-      "note": "LiDAR base screw visual estimate; count unverified."
+      "note": "Central top mark, visually inferred."
     },
     {
-      "id": "fastener-lidar-34--20",
+      "id": "fastener-lidar--4.5--21.5",
       "kind": "photo reconstructed",
       "source": null,
       "source_bounds_native": null,
@@ -6914,16 +7994,16 @@
         ]
       ],
       "robot_translation_mm": [
-        34,
-        -20,
-        208
+        -4.5,
+        -21.5,
+        210.1
       ],
-      "evidence": "Photos 58 and 66",
+      "evidence": "Photos 58 and 66; SLAMTEC RPLIDAR C1 datasheet Fig. 4-1",
       "confidence": "visual reconstruction",
-      "note": "LiDAR base screw visual estimate; count unverified."
+      "note": "Four base mounting points on 43 mm centers; visible screw style estimated."
     },
     {
-      "id": "fastener-lidar-34--20-shaft",
+      "id": "fastener-lidar--4.5--21.5-shaft",
       "kind": "photo reconstructed",
       "source": null,
       "source_bounds_native": null,
@@ -6950,16 +8030,16 @@
         ]
       ],
       "robot_translation_mm": [
-        34,
-        -20,
-        205
+        -4.5,
+        -21.5,
+        207.1
       ],
-      "evidence": "Photos 58 and 66",
+      "evidence": "Photos 58 and 66; SLAMTEC RPLIDAR C1 datasheet Fig. 4-1",
       "confidence": "visual reconstruction",
-      "note": "LiDAR base screw visual estimate; count unverified."
+      "note": "Four base mounting points on 43 mm centers; visible screw style estimated."
     },
     {
-      "id": "fastener-lidar-34-20",
+      "id": "fastener-lidar--4.5-21.5",
       "kind": "photo reconstructed",
       "source": null,
       "source_bounds_native": null,
@@ -6986,16 +8066,16 @@
         ]
       ],
       "robot_translation_mm": [
-        34,
-        20,
-        208
+        -4.5,
+        21.5,
+        210.1
       ],
-      "evidence": "Photos 58 and 66",
+      "evidence": "Photos 58 and 66; SLAMTEC RPLIDAR C1 datasheet Fig. 4-1",
       "confidence": "visual reconstruction",
-      "note": "LiDAR base screw visual estimate; count unverified."
+      "note": "Four base mounting points on 43 mm centers; visible screw style estimated."
     },
     {
-      "id": "fastener-lidar-34-20-shaft",
+      "id": "fastener-lidar--4.5-21.5-shaft",
       "kind": "photo reconstructed",
       "source": null,
       "source_bounds_native": null,
@@ -7022,13 +8102,157 @@
         ]
       ],
       "robot_translation_mm": [
-        34,
-        20,
-        205
+        -4.5,
+        21.5,
+        207.1
       ],
-      "evidence": "Photos 58 and 66",
+      "evidence": "Photos 58 and 66; SLAMTEC RPLIDAR C1 datasheet Fig. 4-1",
       "confidence": "visual reconstruction",
-      "note": "LiDAR base screw visual estimate; count unverified."
+      "note": "Four base mounting points on 43 mm centers; visible screw style estimated."
+    },
+    {
+      "id": "fastener-lidar-38.5--21.5",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        38.5,
+        -21.5,
+        210.1
+      ],
+      "evidence": "Photos 58 and 66; SLAMTEC RPLIDAR C1 datasheet Fig. 4-1",
+      "confidence": "visual reconstruction",
+      "note": "Four base mounting points on 43 mm centers; visible screw style estimated."
+    },
+    {
+      "id": "fastener-lidar-38.5--21.5-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        38.5,
+        -21.5,
+        207.1
+      ],
+      "evidence": "Photos 58 and 66; SLAMTEC RPLIDAR C1 datasheet Fig. 4-1",
+      "confidence": "visual reconstruction",
+      "note": "Four base mounting points on 43 mm centers; visible screw style estimated."
+    },
+    {
+      "id": "fastener-lidar-38.5-21.5",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        38.5,
+        21.5,
+        210.1
+      ],
+      "evidence": "Photos 58 and 66; SLAMTEC RPLIDAR C1 datasheet Fig. 4-1",
+      "confidence": "visual reconstruction",
+      "note": "Four base mounting points on 43 mm centers; visible screw style estimated."
+    },
+    {
+      "id": "fastener-lidar-38.5-21.5-shaft",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        38.5,
+        21.5,
+        207.1
+      ],
+      "evidence": "Photos 58 and 66; SLAMTEC RPLIDAR C1 datasheet Fig. 4-1",
+      "confidence": "visual reconstruction",
+      "note": "Four base mounting points on 43 mm centers; visible screw style estimated."
     }
   ]
 }
