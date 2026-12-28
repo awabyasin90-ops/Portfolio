@@ -21,7 +21,7 @@ controls.enableDamping=true;controls.dampingFactor=.1;
 controls.minDistance=210;controls.maxDistance=900;
 controls.enablePan=false;
 let following=true,cameraGoal=new THREE.Vector3(-390,275,-390);
-let focusGoal=new THREE.Vector3(0,112,0);
+let focusHeight=110,focusGoal=new THREE.Vector3(0,112,0);
 camera.position.copy(cameraGoal);controls.target.copy(focusGoal);
 controls.addEventListener('start',()=>following=false);
 scene.add(new THREE.HemisphereLight(0xffffff,0x202532,2.2));
@@ -30,6 +30,8 @@ key.position.set(-220,430,-250);key.castShadow=true;key.shadow.mapSize.set(2048,
 Object.assign(key.shadow.camera,{left:-430,right:430,top:430,bottom:-430,near:1,far:1100});
 scene.add(key);
 const rim=new THREE.DirectionalLight(0x9bb2c2,2.4);rim.position.set(220,320,270);scene.add(rim);
+const underFill=new THREE.DirectionalLight(0xe6edf4,3.2);
+underFill.position.set(-110,-240,-110);underFill.visible=false;scene.add(underFill);
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),new THREE.MeshStandardMaterial({color:0x111111,roughness:1}));
 floor.rotation.x=-Math.PI/2;floor.position.y=-1;floor.receiveShadow=true;scene.add(floor);
 
@@ -148,9 +150,21 @@ function partName(o){
   p=p.parent;
  }return '';
 }
-let selected='';
+let selected=window.selectedRobotPart||'';
+const focusBox=new THREE.Box3Helper(new THREE.Box3(),0xff9b65);
+focusBox.material.transparent=true;focusBox.material.opacity=.78;
+focusBox.visible=false;scene.add(focusBox);
+const outlinedParts=new Set(['bms','boost','buck','charger','voltage','switch','arduino','shield','pi','cooler','lidar']);
+function updateFocusBox(){
+ const box=focusBox.box;box.makeEmpty();
+ if(!outlinedParts.has(selected)){focusBox.visible=false;return}
+ robot.updateMatrixWorld(true);
+ modelParts.forEach(o=>{if(partName(o)===selected)box.expandByObject(o)});
+ focusBox.visible=!box.isEmpty();
+}
 function highlight(){
- const power=['battery-support','batteries','bms','boost','buck','charger','voltage','switch'].includes(selected);
+ const powerGroups=['battery-support','batteries','bms','boost','buck','charger','voltage','switch'];
+ const power=powerGroups.includes(selected);
  const control=['arduino','shield'].includes(selected);
  const compute=['shelf','pi','cooler','cables'].includes(selected);
  const interior=power||control||compute||selected==='motors';
@@ -158,13 +172,16 @@ function highlight(){
   const id=partName(o),active=selected===id;
   const occludes=!active&&((interior&&['roof-shell','front-nose'].includes(id))||
    (power&&['lower-frame','main-deck'].includes(id))||
+   (power&&powerGroups.includes(id))||
+   (selected==='arduino'&&id==='shield')||
    (control&&id==='shelf')||(selected==='motors'&&id==='lower-frame'));
   const mats=Array.isArray(o.material)?o.material:[o.material];
-  mats.forEach(m=>{m.transparent=occludes;m.opacity=occludes?.16:1;m.depthWrite=!occludes;
-   if('emissive' in m){m.emissive.setHex(active?(id==='batteries'?0x3c8ffe:0xff9b65):0x000000);m.emissiveIntensity=active?.13:0}});
+  mats.forEach(m=>{m.transparent=occludes;m.opacity=occludes?(power ? .08 : .16):1;m.depthWrite=!occludes;
+   if('emissive' in m){m.emissive.setHex(active?0x999999:0x000000);m.emissiveIntensity=active?.25:0}});
  });
  wheels.forEach(w=>w.traverse(o=>{if(o.isMesh&&'emissive' in o.material){o.material.emissive.setHex(selected==='wheels'?0x6f3017:0x000000);o.material.emissiveIntensity=selected==='wheels'?.32:0}}));
  motorParts.forEach(o=>o.material.emissive.setHex(selected==='motors'?0x543122:0x000000));
+ updateFocusBox();
 }
 highlight();
 window.addEventListener('robot-part',e=>{selected=e.detail.id;highlight()});
@@ -181,19 +198,27 @@ window.addEventListener('robot-view',e=>{
  robot.position.set(0,0,0);robot.rotation.y=0;wheels.forEach(w=>w.rotation.x=0);
  runTime=0;setPath();
  assemblyStart=e.detail.target==='placement-viewport'?performance.now():-Infinity;
+ const inspectBelow=e.detail.target==='placement-viewport'&&
+  ['battery-support','batteries','bms','boost','buck','charger','voltage','switch','motors'].includes(selected);
+ focusHeight=inspectBelow?65:110;underFill.visible=inspectBelow;
+ if(e.detail.target==='robot-viewport')cameraGoal.set(-390,275,-390);
+ if(inspectBelow)cameraGoal.set(-80,-390,-80);
  following=true;
 });
 const presets={
  hero:[-390,275,-390],front:[0,190,-480],left:[-480,190,0],
- right:[480,190,0],rear:[0,190,480],top:[-70,610,-80]
+ right:[480,190,0],rear:[0,190,480],top:[-70,610,-80],underside:[-80,-390,-80]
 };
 const initialView=new URLSearchParams(location.search).get('view');
 if(initialView&&presets[initialView]){
  cameraGoal.set(...presets[initialView]);camera.position.copy(cameraGoal);
+ underFill.visible=initialView==='underside';
 }
 window.addEventListener('robot-camera',e=>{
  cameraGoal.set(...(presets[e.detail.view]||presets.hero)).add(robot.position);
- focusGoal.set(robot.position.x,110,robot.position.z);following=true;
+ focusHeight=e.detail.view==='underside'?65:110;
+ underFill.visible=e.detail.view==='underside';
+ focusGoal.set(robot.position.x,focusHeight,robot.position.z);following=true;
 });
 
 // Every visual uses the same wheel commands published by explorer-ui.js.
@@ -300,7 +325,7 @@ function tick(now){
   }
  }
  // Keep the model centred as the robot moves, while preserving the chosen view.
- const desiredFocus=new THREE.Vector3(robot.position.x,110,robot.position.z);
+ const desiredFocus=new THREE.Vector3(robot.position.x,focusHeight,robot.position.z);
  const followDelta=desiredFocus.clone().sub(focusGoal);
  focusGoal.copy(desiredFocus);cameraGoal.add(followDelta);
  if(following){
@@ -308,6 +333,7 @@ function tick(now){
   controls.target.lerp(focusGoal,Math.min(1,dt*5));
  }
  animateAssembly(now);
+ if(focusBox.visible)updateFocusBox();
  controls.update();renderer.render(scene,camera);requestAnimationFrame(tick);
 }
 resize();requestAnimationFrame(tick);

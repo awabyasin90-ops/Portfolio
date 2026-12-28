@@ -6,6 +6,8 @@
 
 **Model group:** `bms`. **Status:** photo reconstructed.
 
+**Shape check:** In exposed underside photo 22, the board is long and narrow beside the central cell holders. Its long direction follows the robot's front–rear axis, with two rows of dark devices. The current model follows that orientation; exact PCB dimensions and solder pads are still estimated.
+
 **Visible check:** Slender green board beside the battery holders.
 
 **Review rule:** Compare the finished robot from front, rear, side and three-quarter views before treating an installed transform as verified. Preserve uncertain hidden surfaces, hole sizes and fastener counts as estimates.

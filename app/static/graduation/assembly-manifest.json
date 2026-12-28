@@ -1910,16 +1910,16 @@
         ]
       ],
       "robot_translation_mm": [
-        -20,
-        -46,
+        -13,
+        -50,
         66
       ],
       "evidence": "Photos 22 and 74; thesis Fig. 3.15",
       "confidence": "visual reconstruction",
-      "note": "BMS beside the cell holders; placement is photo inferred."
+      "note": "Long narrow BMS beside the cell holders; the exposed photo establishes its long axis, dimensions remain estimated."
     },
     {
-      "id": "power-bms-chip-0",
+      "id": "power-bms-chip-0-0",
       "kind": "photo reconstructed",
       "source": null,
       "source_bounds_native": null,
@@ -1946,16 +1946,16 @@
         ]
       ],
       "robot_translation_mm": [
-        -24,
-        -46,
+        -27,
+        -53,
         68
       ],
       "evidence": "Photo 22; thesis Fig. 3.15",
       "confidence": "visual reconstruction",
-      "note": "BMS device detail."
+      "note": "Two rows of power devices along the long narrow BMS board."
     },
     {
-      "id": "power-bms-chip-1",
+      "id": "power-bms-chip-0-1",
       "kind": "photo reconstructed",
       "source": null,
       "source_bounds_native": null,
@@ -1982,16 +1982,16 @@
         ]
       ],
       "robot_translation_mm": [
-        -19,
-        -46,
+        -27,
+        -47,
         68
       ],
       "evidence": "Photo 22; thesis Fig. 3.15",
       "confidence": "visual reconstruction",
-      "note": "BMS device detail."
+      "note": "Two rows of power devices along the long narrow BMS board."
     },
     {
-      "id": "power-bms-chip-2",
+      "id": "power-bms-chip-1-0",
       "kind": "photo reconstructed",
       "source": null,
       "source_bounds_native": null,
@@ -2019,15 +2019,15 @@
       ],
       "robot_translation_mm": [
         -14,
-        -46,
+        -53,
         68
       ],
       "evidence": "Photo 22; thesis Fig. 3.15",
       "confidence": "visual reconstruction",
-      "note": "BMS device detail."
+      "note": "Two rows of power devices along the long narrow BMS board."
     },
     {
-      "id": "power-bms-chip-3",
+      "id": "power-bms-chip-1-1",
       "kind": "photo reconstructed",
       "source": null,
       "source_bounds_native": null,
@@ -2054,13 +2054,157 @@
         ]
       ],
       "robot_translation_mm": [
-        -9,
-        -46,
+        -14,
+        -47,
         68
       ],
       "evidence": "Photo 22; thesis Fig. 3.15",
       "confidence": "visual reconstruction",
-      "note": "BMS device detail."
+      "note": "Two rows of power devices along the long narrow BMS board."
+    },
+    {
+      "id": "power-bms-chip-2-0",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -1,
+        -53,
+        68
+      ],
+      "evidence": "Photo 22; thesis Fig. 3.15",
+      "confidence": "visual reconstruction",
+      "note": "Two rows of power devices along the long narrow BMS board."
+    },
+    {
+      "id": "power-bms-chip-2-1",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -1,
+        -47,
+        68
+      ],
+      "evidence": "Photo 22; thesis Fig. 3.15",
+      "confidence": "visual reconstruction",
+      "note": "Two rows of power devices along the long narrow BMS board."
+    },
+    {
+      "id": "power-bms-solder-pad-7",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        7,
+        -50,
+        67.2
+      ],
+      "evidence": "Photo 22",
+      "confidence": "visual reconstruction",
+      "note": "Visible wire-termination pad; exact trace and contact position estimated."
+    },
+    {
+      "id": "power-bms-solder-pad-12",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        12,
+        -50,
+        67.2
+      ],
+      "evidence": "Photo 22",
+      "confidence": "visual reconstruction",
+      "note": "Visible wire-termination pad; exact trace and contact position estimated."
     },
     {
       "id": "power-boost-board",
@@ -2133,6 +2277,150 @@
       "evidence": "Photo 22; thesis Fig. 3.12",
       "confidence": "visual reconstruction",
       "note": "Copper-coloured inductor on boost converter."
+    },
+    {
+      "id": "power-boost-capacitor-29",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        29,
+        -47,
+        72
+      ],
+      "evidence": "Photo 22; thesis Fig. 3.12",
+      "confidence": "visual reconstruction",
+      "note": "One of the two metal-capped capacitors on the green converter board."
+    },
+    {
+      "id": "power-boost-capacitor-50",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        50,
+        -47,
+        72
+      ],
+      "evidence": "Photo 22; thesis Fig. 3.12",
+      "confidence": "visual reconstruction",
+      "note": "One of the two metal-capped capacitors on the green converter board."
+    },
+    {
+      "id": "power-boost-terminal-27",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        27,
+        -32,
+        72
+      ],
+      "evidence": "Photo 22",
+      "confidence": "visual reconstruction",
+      "note": "Blue screw-terminal block at a converter board end."
+    },
+    {
+      "id": "power-boost-terminal-52",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        52,
+        -32,
+        72
+      ],
+      "evidence": "Photo 22",
+      "confidence": "visual reconstruction",
+      "note": "Blue screw-terminal block at a converter board end."
     },
     {
       "id": "power-buck-board",
@@ -2241,6 +2529,42 @@
       "evidence": "Thesis Fig. 3.13",
       "confidence": "visual reconstruction",
       "note": "USB port detail on buck board."
+    },
+    {
+      "id": "power-buck-controller",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        -39,
+        34,
+        72
+      ],
+      "evidence": "Thesis Fig. 3.13",
+      "confidence": "visual reconstruction",
+      "note": "Main controller package; exact converter revision remains unverified."
     },
     {
       "id": "power-charge-board",
@@ -2492,7 +2816,7 @@
       ],
       "evidence": "Photo 22; thesis Fig. 3.19",
       "confidence": "visual reconstruction",
-      "note": "Blue voltage sensor near the forward motor pair."
+      "note": "Long blue voltage sensor between the forward motor pair; long axis follows the exposed photo."
     },
     {
       "id": "power-voltage-terminal",
@@ -2522,13 +2846,49 @@
         ]
       ],
       "robot_translation_mm": [
-        65,
+        52,
         0,
         73
       ],
       "evidence": "Photo 22",
       "confidence": "visual reconstruction",
-      "note": "Two-terminal voltage sensor connector."
+      "note": "Two-terminal voltage sensor connector at one end of the board."
+    },
+    {
+      "id": "power-voltage-trimmer",
+      "kind": "photo reconstructed",
+      "source": null,
+      "source_bounds_native": null,
+      "source_origin_subtracted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "robot_axes_from_source": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "robot_translation_mm": [
+        69,
+        0,
+        72
+      ],
+      "evidence": "Photo 22",
+      "confidence": "visual reconstruction",
+      "note": "Central adjustment component on the blue voltage sensor board."
     },
     {
       "id": "power-switch",

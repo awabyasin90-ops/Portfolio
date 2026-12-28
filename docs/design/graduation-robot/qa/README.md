@@ -14,6 +14,10 @@ The first comparison corrected a major mismatch: the first model exposed the bat
 
 The [new front](model-front-component-revision.png), [rear](model-rear-component-revision.png) and [top](model-top-component-revision.png) captures also show the RPLIDAR C1 dimension correction, rear-facing Raspberry Pi USB/Ethernet blocks, Arduino connectors, shield terminals and finned gold heat sinks. Compare these with photos 66, 63 and 5 respectively. The internal chip layouts, hidden ports and cable mounts are still estimated; the photos do not establish their exact dimensions.
 
+The [selected BMS underside view](model-bms-selected.png) checks that choosing a small lower-board part moves the camera underneath the installed robot, ghosts the obscuring shell and neighboring power parts, and outlines the chosen board in place. Its board outline and cable terminations still need direct measurements; the selection view is a location check, not proof of mechanical fit.
+
+The BMS and blue voltage board were corrected to run front–rear in the lower bay after comparing their silhouettes with exposed underside photo 22. The [selected voltage-board view](model-voltage-selected.png) checks its location between the forward motors. The boost board gained the two visible capacitor caps and blue terminals. This is more faithful to the photographed component layout, though hidden board thickness and mating points are still unmeasured.
+
 These corrections do not establish 99% accuracy. Before assigning a percentage, annotate original-resolution landmarks, fit a camera for each view, calculate reprojection and silhouette error, and measure the hidden mechanical interfaces.
 
 The model snapshots are captured from the public viewer using the `?assembly=complete` state and its six camera presets. Re-run this comparison whenever a part transform, side wall, roof, wheel or bumper changes.

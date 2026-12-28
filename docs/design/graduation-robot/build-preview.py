@@ -171,20 +171,33 @@ for side in (-1, 1):
                    'One of four installed blue 18650 cells; 2S2P is the electrical configuration.')
         cylinder_x('power-cell-contact-%s-%s'%(side,slot), 5, 1.2, [34,y,65],
                    (186,187,180), 'Photo 74', 'Visible metal contact.')
-box('power-bms-board',[18,30,2],[-20,-46,66],(40,111,78),
-    'Photos 22 and 74; thesis Fig. 3.15','BMS beside the cell holders; placement is photo inferred.')
-for i in range(4):
-    box('power-bms-chip-%d'%i,[5,5,1.5],[-24+i*5,-46,68],(30,35,35),
-        'Photo 22; thesis Fig. 3.15','BMS device detail.')
+box('power-bms-board',[45,12,2],[-13,-50,66],(40,111,78),
+    'Photos 22 and 74; thesis Fig. 3.15',
+    'Long narrow BMS beside the cell holders; the exposed photo establishes its long axis, dimensions remain estimated.')
+for row,x in enumerate((-27,-14,-1)):
+    for column,y in enumerate((-53,-47)):
+        box('power-bms-chip-%s-%s'%(row,column),[7,4,1.5],[x,y,68],(30,35,35),
+            'Photo 22; thesis Fig. 3.15','Two rows of power devices along the long narrow BMS board.')
+for x in (7,12):
+    box('power-bms-solder-pad-%s'%x,[3,5,.4],[x,-50,67.2],(183,181,150),
+        'Photo 22','Visible wire-termination pad; exact trace and contact position estimated.')
 box('power-boost-board',[30,26,2],[39,-40,68],(30,117,74),
     'Photo 22; thesis Fig. 3.12','Green boost converter; mount inferred from exposed underside.')
 cylinder('power-boost-coil',8,5,[40,-40,72],(197,138,55),
          'Photo 22; thesis Fig. 3.12','Copper-coloured inductor on boost converter.')
+for x in (29,50):
+    cylinder('power-boost-capacitor-%s'%x,3.8,7,[x,-47,72],(104,114,119),
+             'Photo 22; thesis Fig. 3.12','One of the two metal-capped capacitors on the green converter board.')
+for x in (27,52):
+    box('power-boost-terminal-%s'%x,[7,8,6],[x,-32,72],(38,100,152),
+        'Photo 22','Blue screw-terminal block at a converter board end.')
 box('power-buck-board',[37,20,2],[-45,34,70],(139,50,43),
     'Thesis Fig. 3.13 and Table 4.1','Dual-USB buck converter. Exact finished mount remains unverified.')
 for i in (-1,1):
     box('power-buck-usb-%s'%i,[9,7,5],[-59,34+i*5,74],(158,164,161),
         'Thesis Fig. 3.13','USB port detail on buck board.')
+box('power-buck-controller',[9,8,2],[-39,34,72],(31,33,36),
+    'Thesis Fig. 3.13','Main controller package; exact converter revision remains unverified.')
 box('power-charge-board',[28,17,2],[-73,8,65],(39,112,81),
     'Photo 22; thesis Fig. 3.14','Type-C charging module near rear connector end.')
 box('power-charge-usbc',[7,9,3],[-88,8,67],(149,157,158),
@@ -196,10 +209,13 @@ box('power-charge-rear-usbc-slot',[1,10,3],[-134,0,52],(14,17,19),
 for y in (-42,42):
     cylinder_x('lower-frame-rear-panel-hole-%s'%y,2.4,1.2,[-132,y,52],(12,14,16),
                'Finished rear photo 63','Small rear panel opening on either side of the USB-C port.')
-box('power-voltage-board',[16,22,2],[65,0,69],(38,111,172),
-    'Photo 22; thesis Fig. 3.19','Blue voltage sensor near the forward motor pair.')
-box('power-voltage-terminal',[6,10,5],[65,0,73],(37,82,117),
-    'Photo 22','Two-terminal voltage sensor connector.')
+box('power-voltage-board',[31,13,2],[65,0,69],(38,111,172),
+    'Photo 22; thesis Fig. 3.19',
+    'Long blue voltage sensor between the forward motor pair; long axis follows the exposed photo.')
+box('power-voltage-terminal',[7,10,5],[52,0,73],(37,82,117),
+    'Photo 22','Two-terminal voltage sensor connector at one end of the board.')
+cylinder('power-voltage-trimmer',3.2,3,[69,0,72],(173,177,170),
+         'Photo 22','Central adjustment component on the blue voltage sensor board.')
 box('power-switch',[5,13,17],[49,-75,78],(184,44,39),
     'Photos 22 and 58','Side power switch; position approximate.')
 

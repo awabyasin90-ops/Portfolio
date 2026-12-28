@@ -55,6 +55,11 @@ function selectPart(i){
  document.getElementById('mesh-note').textContent=p.source;
  window.selectedRobotPart=p.id;
  window.dispatchEvent(new CustomEvent('robot-part',{detail:{id:p.id}}));
+ const view=['battery-support','batteries','bms','boost','buck','charger','voltage','switch','motors'].includes(p.id)?'underside':
+  ['shelf','pi','cooler','cables'].includes(p.id)?'rear':
+  ['arduino','shield','main-deck'].includes(p.id)?'top':
+  p.id==='front-nose'?'front':'hero';
+ window.dispatchEvent(new CustomEvent('robot-camera',{detail:{view}}));
 }
 selectPart(0);
 const layerOrder=['drive','power','control','compute','cover'];

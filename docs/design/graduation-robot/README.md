@@ -5,7 +5,7 @@ The public [3D explorer](../../../app/static/graduation/component-and-motion-exp
 ## What is deployed
 
 - A layered assembly replay from printed drive base through motors, wheels, lower battery system, Arduino stack, clear Pi shelf, front bumper, final cover and LiDAR.
-- Selectable parts linked to original build photos. Hidden dimensions and fastener sizes are marked as estimated.
+- Selectable parts linked to original build photos. Small hidden boards automatically use an underside view and a location outline; hidden dimensions and fastener sizes are marked as estimated.
 - Six scroll-selected mecanum drive modes on the same assembled robot, with independent four-wheel commands and an illustrative top-view path.
 - A [machine-readable assembly manifest](../../../app/static/graduation/assembly-manifest.json) identifying geometry provenance for each modeled piece.
 
