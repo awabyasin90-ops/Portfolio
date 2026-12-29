@@ -30,7 +30,7 @@ if(matchMedia('(pointer:fine)').matches&&!reduced){document.addEventListener('po
 function tags(items){const list=el('div','small-tags');for(const t of items||[])list.append(el('span','',t));return list}
 function renderProjects(filter='All'){
  const grid=$('#project-grid');grid.replaceChildren();const all=site.projects.filter(p=>p.visible!==false),projects=all.filter(p=>filter==='All'||p.tags?.includes(filter));$('.empty-project').hidden=all.length>0;
- for(const p of projects){const card=el('article','project-card spotlight');if(p.image){const image=el('img');image.src=asset(p.image);image.alt=p.image_alt||p.title;image.loading='lazy';card.append(image)}card.append(el('span','eyebrow',p.status||'PROJECT'),el('h3','',p.title),el('p','',p.card_line||p.summary||''),tags(p.tags));card.append(link('View full project',projectUrl(p.id),'button project-open'));grid.append(card)}
+ for(const p of projects){const card=el('article','project-card spotlight');card.dataset.project=p.id;if(p.image){const image=el('img');image.src=asset(p.image);image.alt=p.image_alt||p.title;image.loading='lazy';card.append(image)}card.append(el('span','eyebrow',p.status||'PROJECT'),el('h3','',p.title),el('p','',p.card_line||p.summary||''),tags(p.tags));card.append(link('View full project',projectUrl(p.id),'button project-open'));grid.append(card)}
  if(all.length&&!projects.length)grid.append(el('p','empty-course','No projects match this filter.'));
 }
 function renderCourses(status='Current'){
@@ -80,7 +80,16 @@ async function renderProject(id){
  if(p.explorer||p.system_showcase)navigation.append(link('Explore the system ↓','#case-explorer'));
  if(p.explorer)navigation.append(link('See wheel motion ↓','#case-motion'));
  article.append(navigation);
- if(p.image){const figure=el('figure','case-hero-media'),img=el('img','project-cover');img.src=asset(p.image);img.alt=p.image_alt||p.title;figure.append(img);if(p.hero_caption)figure.append(el('figcaption','',p.hero_caption));article.append(figure)}
+ if(p.image){
+  const figure=el('figure','case-hero-media'),img=el('img','project-cover');img.src=asset(p.image);img.alt=p.image_alt||p.title;figure.append(img);if(p.hero_caption)figure.append(el('figcaption','',p.hero_caption));
+  if(p.project_poster?.image&&p.project_poster?.pdf){
+   const gallery=el('div','case-hero-gallery'),poster=el('figure','case-poster-media'),preview=el('img','project-poster-preview');
+   const posterUrl=asset(p.project_poster.pdf),posterLink=link('',posterUrl,'case-poster-link');posterLink.target='_blank';posterLink.rel='noreferrer';posterLink.setAttribute('aria-label','Open project poster PDF');
+   preview.src=asset(p.project_poster.image);preview.alt=p.project_poster.alt||`${p.title} project poster`;preview.loading='lazy';posterLink.append(preview);
+   const caption=el('figcaption','case-poster-caption');caption.append(el('strong','','Project poster'));const open=link('Open PDF ↗',posterUrl);open.target='_blank';open.rel='noreferrer';caption.append(open);
+   poster.append(posterLink,caption);gallery.append(figure,poster);article.append(gallery);
+  }else article.append(figure);
+ }
  const story=p.story||[];
  const storyHighlights={
   power:'<rect x="28" y="53" width="42" height="26" rx="3"/>',

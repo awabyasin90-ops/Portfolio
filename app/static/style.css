@@ -253,3 +253,16 @@ mark{background-size:0 48%;background-position:0 92%}
  body.nav-open:after{content:"";position:fixed;inset:0;background:#0008;z-index:49}
 }
 @media(prefers-reduced-motion:reduce){.sidebar,.sidebar *,::view-transition-new(root){animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Keep the graduation photo and its poster at their natural portrait proportions. */
+.project-card[data-project="autonomous-industrial-safety-robot"] > img{height:auto;aspect-ratio:825/1100;object-fit:contain;background:var(--soft)}
+[data-project="autonomous-industrial-safety-robot"] .case-hero-media .project-cover{height:auto;aspect-ratio:825/1100;object-fit:contain;background:var(--soft)}
+.case-hero-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(14px,2.5vw,30px);margin:0 0 70px}
+.case-hero-gallery .case-hero-media,.case-poster-media{min-width:0;margin:0}
+.case-poster-link{display:block;border-radius:5px;overflow:hidden}
+.case-poster-link:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.project-poster-preview{display:block;width:100%;height:auto;aspect-ratio:1263/1788;object-fit:contain;background:#fff;border-radius:5px;transition:transform .25s ease}
+.case-poster-link:hover .project-poster-preview{transform:scale(1.015)}
+.case-poster-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;font-size:12px;letter-spacing:.035em;color:var(--muted)}
+.case-poster-caption strong{font-weight:650;color:var(--ink)}
+@media(max-width:560px){.case-hero-gallery{grid-template-columns:1fr}.case-poster-media{max-width:520px}}

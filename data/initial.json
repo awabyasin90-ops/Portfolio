@@ -88,6 +88,11 @@
       "reflection": "The digital reconstruction reveals where source CAD revisions and final assembly photographs disagree. Physical measurements and camera calibration are the next step toward a true as-built digital twin.",
       "card_line": "A real build, a mapped space, and a camera-to-alert workflow.",
       "hero_caption": "Built prototype · front view",
+      "project_poster": {
+        "image": "/static/graduation/evidence/project-poster.webp",
+        "pdf": "/static/graduation/evidence/project-poster.pdf",
+        "alt": "Project poster for the autonomous industrial safety and monitoring robot"
+      },
       "story": [
         {
           "label": "THE PHYSICAL BUILD",
