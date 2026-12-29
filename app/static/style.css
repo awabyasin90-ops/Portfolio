@@ -151,7 +151,7 @@ body{line-height:1.58}
 mark{background-size:0 48%;background-position:0 92%}
 .is-visible mark{background-size:100% 48%}
 .case-status{font-size:clamp(16px,1.6vw,21px)}
-.featured-course-kicker{display:table;width:fit-content;padding:0 3px;background-image:linear-gradient(var(--highlight),var(--highlight));background-size:100% 48%;background-position:0 91%;background-repeat:no-repeat;color:var(--ink)!important}
+.featured-course-kicker{display:table;width:fit-content;color:var(--muted)!important}
 .story-beat[data-story-label="power"] .media-label-wide,.story-beat[data-story-label="control"] .media-label-wide{grid-column:1/-1;grid-row:2;margin:0;text-align:center}
 .story-part-highlight{position:relative;width:fit-content;max-width:100%;margin-inline:auto;overflow:hidden;border-radius:5px}
 .story-part-highlight img{display:block;width:100%;height:auto;min-height:0;max-height:none;object-fit:contain}
