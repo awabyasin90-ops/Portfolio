@@ -220,8 +220,8 @@
         "Autonomy",
         "Software"
       ],
-      "image": "/static/tekno/evidence/gazebo-report.webp",
-      "image_alt": "Original Gazebo course screenshot from the TeknoSudan engineering report",
+      "image": "/static/tekno/evidence/ugv-cad-concept.webp",
+      "image_alt": "Perspective CAD render of the proposed tracked TeknoSudan UGV from the final page of the team report",
       "system_showcase": true,
       "contribution": "Software and systems design",
       "problem": "An unmanned ground vehicle needs to turn mixed sensor evidence and course requirements into movement requests without allowing mission logic to override safety.",
@@ -238,7 +238,7 @@
         }
       ],
       "card_line": "Course simulation, trained perception and a safety-led software design.",
-      "hero_caption": "Gazebo course · original team report evidence",
+      "hero_caption": "Tracked UGV concept · team design report, final page",
       "story": [
         {
           "label": "SYSTEMS DESIGN",

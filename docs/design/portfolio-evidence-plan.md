@@ -12,7 +12,7 @@ The public pages should lead with real photographs and recordings, then show the
 8. [x] Use the 19 May Nav2 screen recording.
 9. [x] Align model-development images and show the source image/class counts plus configured augmentations.
 10. [x] Trim the alert recording to 00:04–00:33.
-11. [ ] Replace the TeknoFest hero with the original LinkedIn project poster when its full-resolution file is available. The screen recording contains only a small thumbnail. The report's original Gazebo course image is the current evidence-led hero.
+11. [x] Use the perspective UGV CAD image from the last page of the original TeknoFest team report as the project hero, as the user requested. Label it as a design-stage concept.
 12. [x] Slow the five-stage TeknoFest software diagram loop and show it with the system architecture evidence.
 
 TeknoFest visuals also include the team's report screenshots of Gazebo, the 5,080-image dataset, YOLOv8 training curves, and sign/target detection tests. Keep the project labeled design-stage; these images do not establish a completed vehicle trial. The two 29 December user photos belong to the graduation build, not the TeknoFest UGV.

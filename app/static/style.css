@@ -47,6 +47,7 @@ body{line-height:1.58}
 .case-jump a:hover{background:var(--soft);border-color:var(--muted)}
 .case-hero-media{margin:0 0 70px}.case-hero-media .project-cover{width:100%;height:min(72vh,780px);max-height:none;object-fit:contain;background:var(--soft);border-radius:5px;margin:0}.case-hero-media figcaption,.story-media figcaption{font-size:12px;letter-spacing:.035em;color:var(--muted);padding:11px 0}
 [data-project="autonomous-industrial-safety-robot"] .case-hero-media .project-cover{object-fit:cover;object-position:center 58%;background:#1a2022}
+[data-project="teknosudan-ugv-software-systems"] .case-hero-media .project-cover{height:auto;aspect-ratio:973/435;object-fit:contain;background:#f3f4f7}
 .project-card:first-child img{object-fit:cover;object-position:center 58%;background:#1a2022}
 .story-beat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:clamp(24px,4vw,78px);align-items:end;padding:0 0 95px;margin:0 0 95px;border-bottom:1px solid var(--line);scroll-margin-top:26px}
 .story-beat:nth-of-type(even){grid-template-columns:minmax(260px,.65fr) minmax(0,1.35fr)}.story-beat:nth-of-type(even) .story-media{grid-column:2;grid-row:1}.story-beat:nth-of-type(even) .story-copy{grid-column:1;grid-row:1}
