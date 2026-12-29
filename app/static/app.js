@@ -135,7 +135,8 @@ async function renderProject(id){
  if(p.github){const a=link('View repository',p.github,'button');a.target='_blank';a.rel='noreferrer';article.append(a)}article.append(el('div','case-section'),link('Let’s talk about this project',localUrl('contact'),'button solid'));
 }
 try{
- const response=await fetch(preview?'/api/admin/content':isStatic?base+'/content.json':'/api/site');if(!response.ok)throw Error('Unable to load portfolio content. Please refresh.');site=await response.json();
+ const contentVersion=new URL(import.meta.url).searchParams.get('v')||'1';
+ const response=await fetch(preview?'/api/admin/content':isStatic?`${base}/content.json?v=${encodeURIComponent(contentVersion)}`:'/api/site');if(!response.ok)throw Error('Unable to load portfolio content. Please refresh.');site=await response.json();
  renderHome();
  if(preview){const banner=el('div','preview-banner','Private draft preview — changes are not public until published.');document.body.prepend(banner)}
  const projectId=new URLSearchParams(location.search).get('project')||location.pathname.match(/\/projects\/([^/]+)/)?.[1];if(projectId)await renderProject(decodeURIComponent(projectId));
