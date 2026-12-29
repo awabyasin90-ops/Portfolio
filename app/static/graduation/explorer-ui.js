@@ -173,17 +173,31 @@ function updateUi(now){
 selectMode(0);[...story.children][0].classList.add('active');choices.children[0].setAttribute('aria-pressed','true');
 requestAnimationFrame(updateUi);
 const observer=new IntersectionObserver(entries=>{
- for(const e of entries)if(e.isIntersecting&&document.getElementById('motion').classList.contains('active'))selectMode(Number(e.target.dataset.mode))
+ for(const e of entries)if(e.isIntersecting)selectMode(Number(e.target.dataset.mode))
 },{rootMargin:'-20% 0px -55% 0px',threshold:0});
 [...story.children].forEach(e=>observer.observe(e));
-function tab(which){
- for(const id of ['placement','motion']){document.getElementById(id).classList.toggle('active',id===which);document.getElementById('tab-'+id).setAttribute('aria-selected',String(id===which))}
- window.dispatchEvent(new CustomEvent('robot-view',{detail:{target:which==='placement'?'placement-viewport':'robot-viewport'}}));
+document.getElementById('motion').classList.add('active');
+const viewObserver=new IntersectionObserver(entries=>{
+ for(const e of entries)if(e.isIntersecting)window.dispatchEvent(new CustomEvent('robot-view',{detail:{target:e.target.id==='case-motion'?'robot-viewport':'placement-viewport'}}));
+},{rootMargin:'-20% 0px -45% 0px',threshold:0});
+const placementSection=document.getElementById('case-explorer');
+const motionSection=document.getElementById('case-motion');
+if(placementSection&&motionSection){
+ viewObserver.observe(placementSection);
+ viewObserver.observe(motionSection);
+}else{
+ // The standalone viewer keeps its own tabs; the portfolio mounts the two views separately.
+ for(const [tabId,panelId,viewportId] of [['tab-placement','placement','placement-viewport'],['tab-motion','motion','robot-viewport']]){
+  const tab=document.getElementById(tabId);
+  tab.onclick=()=>{
+   for(const id of ['placement','motion'])document.getElementById(id).classList.toggle('active',id===panelId);
+   for(const id of ['tab-placement','tab-motion'])document.getElementById(id).setAttribute('aria-selected',String(id===tabId));
+   window.dispatchEvent(new CustomEvent('robot-view',{detail:{target:viewportId}}));
+  };
+ }
+ document.getElementById('motion').classList.remove('active');
 }
-document.getElementById('tab-placement').onclick=()=>tab('placement');
-document.getElementById('tab-motion').onclick=()=>tab('motion');
-document.querySelector('#motion .view-buttons')?.remove();
-document.getElementById('robot-status').textContent='Rear-top camera follows the robot. Orange is its side trace; white dashes preview the commanded direction on the floor grid.';
+document.getElementById('robot-status').textContent='Front-side camera follows the robot. Orange is its path trace; white dashes preview the commanded direction on the floor grid.';
 document.querySelectorAll('[data-camera]').forEach(b=>b.onclick=()=>window.dispatchEvent(new CustomEvent('robot-camera',{detail:{view:b.dataset.camera}})));
 document.getElementById('replay-assembly').onclick=()=>window.dispatchEvent(new Event('robot-assembly-replay'));
-if(location.hash==='#motion'){tab('motion');setTimeout(()=>document.getElementById('motion').scrollIntoView({block:'start'}),150)}
+if(location.hash==='#case-motion'&&motionSection)setTimeout(()=>motionSection.scrollIntoView({block:'start'}),150);

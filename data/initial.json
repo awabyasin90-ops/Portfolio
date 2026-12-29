@@ -81,7 +81,7 @@
         {
           "label": "THE PHYSICAL BUILD",
           "title": "A robot built in layers",
-          "caption": "The chassis, deck, motors and four mecanum wheels before assembly. Their positions set the logic for the 3D replay.",
+          "caption": "The full layout shows the frame, deck, motors and four mecanum wheels before assembly. Open the image to inspect every part.",
           "image": "/static/graduation/evidence/parts-layout.webp",
           "alt": "Original photograph of the robot parts laid out before assembly",
           "credit": "Original build photograph · graduation project"
@@ -113,35 +113,40 @@
         {
           "label": "MECANUM DRIVE",
           "title": "Four wheels, two roller directions",
-          "caption": "The loose wheels show two mirrored roller angles. The installed wheel order is carried into the 3D motion replay, where each wheel has its own forward or reverse command.",
+          "caption": "The loose wheels show two mirrored roller angles. The open prototype recording shows the physical robot moving on a floor; the 3D study below explains each independent wheel command.",
           "image": "/static/graduation/evidence/mecanum-wheels.webp",
+          "video": "/static/graduation/evidence/physical-drive.mp4",
+          "video_label": "Physical prototype · movement test",
+          "video_alt": "Original recording of the open four-wheel robot moving on a floor",
           "alt": "Original photograph of four loose mecanum wheels showing mirrored roller angles",
-          "credit": "Original build photograph · wheel handedness"
+          "credit": "Original wheel photograph and open-prototype test recording"
         },
         {
           "label": "MAPPING",
-          "title": "The map becomes visible",
-          "caption": "A recorded Foxglove view shows the indoor map and route overlay. The source display is in manual mode, so this clip illustrates the mapping interface rather than autonomous driving.",
-          "video": "/static/graduation/evidence/mapping-view.mp4",
+          "title": "Watch the map take shape",
+          "caption": "This accelerated recording shows LiDAR returns expanding into an indoor occupancy map in Foxglove. The source session is a development view, not a field-performance claim.",
+          "video": "/static/graduation/evidence/mapping-build.mp4",
           "poster": "/static/graduation/evidence/map-foxglove.webp",
-          "alt": "Recorded Foxglove map and route view",
-          "credit": "Recorded project interface · manual mode"
+          "alt": "Accelerated original screen recording of an indoor map forming from LiDAR returns",
+          "credit": "Original Foxglove recording · accelerated 5× for viewing"
         },
         {
-          "label": "OBJECT DETECTION",
-          "title": "Vision meets a physical target",
-          "caption": "A camera test shows live target and sign detections with labels and confidence values.",
-          "video": "/static/graduation/evidence/target-detection.mp4",
-          "alt": "Recorded live target and sign detection test",
-          "credit": "Recorded controlled vision test"
+          "label": "NAV2",
+          "title": "Then follow a navigation goal",
+          "caption": "The next recording shows the same mapped workspace with Nav2 executing a goal and a planned path. It documents a development run in the mapped environment.",
+          "video": "/static/graduation/evidence/nav2-run.mp4",
+          "alt": "Original Foxglove recording showing Nav2 executing a navigation goal on the map",
+          "credit": "Original Foxglove recording · Nav2 goal execution"
         },
         {
           "label": "MODEL DEVELOPMENT",
-          "title": "Labeled images first",
-          "caption": "The dataset view shows annotated examples used during detection development. This is evidence of data preparation, not a measured accuracy claim.",
-          "image": "/static/graduation/evidence/annotated-dataset.webp",
-          "alt": "Annotated detection dataset displayed in Roboflow",
-          "credit": "Source screenshot · annotated image set"
+          "title": "Prepare the vision data",
+          "caption": "The PPE45K setup screen records 6,493 source images and 30 classes. Rotation, grayscale, brightness, blur and cutout were configured for a proposed version; the screenshot still says no version was created. A local YOLOv8 weights file supports the separate ROS 2 detection code.",
+          "image": "/static/graduation/evidence/ppe-settings.webp",
+          "alt": "PPE45K dataset preparation screen showing image count, class count and augmentation settings",
+          "credit": "Original dataset screenshots · PPE45K preparation and separate leak annotations",
+          "secondary_image": "/static/graduation/evidence/annotated-dataset.webp",
+          "secondary_alt": "Separate annotated leak-image dataset displayed in Roboflow"
         },
         {
           "label": "TEST EVIDENCE",
@@ -159,7 +164,61 @@
           "alt": "Recorded fire-detection test and Telegram bot alert",
           "credit": "Recorded controlled alert demonstration"
         }
-      ]
+      ],
+      "fabrication": {
+        "intro": "Source meshes and the K1 Max print process explain how the chassis became a physical assembly. The previewed meshes are candidates; final photographs decide the visible as-built form.",
+        "models": [
+          {
+            "image": "/static/graduation/evidence/fabrication/motor-frame.webp",
+            "alt": "Two views of the lower motor-frame mesh",
+            "caption": "Lower motor frame · STL candidate"
+          },
+          {
+            "image": "/static/graduation/evidence/fabrication/main-deck.webp",
+            "alt": "Two views of the structural main-deck mesh",
+            "caption": "Main deck · Body1619.3mf"
+          },
+          {
+            "image": "/static/graduation/evidence/fabrication/battery-support.webp",
+            "alt": "Two views of the inner battery-support mesh",
+            "caption": "Battery support · Body1620.3mf"
+          },
+          {
+            "image": "/static/graduation/evidence/fabrication/upper-housing.webp",
+            "alt": "Two views of the upper-housing mesh",
+            "caption": "Upper housing · UpChass.3mf"
+          },
+          {
+            "image": "/static/graduation/evidence/fabrication/front-cover.webp",
+            "alt": "Two views of the front-cover mesh",
+            "caption": "Sloped front · front.3mf"
+          },
+          {
+            "image": "/static/graduation/evidence/fabrication/alternate-frame.webp",
+            "alt": "Two views of an alternate lower-frame revision",
+            "caption": "Alternate lower-frame revision · Body1621.3mf"
+          }
+        ],
+        "process": [
+          {
+            "image": "/static/graduation/evidence/fabrication/slicer-preview.webp",
+            "alt": "Creality Print preview of a robot housing and support structures",
+            "caption": "Slicer preview · walls, bridging and tree supports"
+          },
+          {
+            "image": "/static/graduation/evidence/fabrication/printer-build.webp",
+            "alt": "Creality printer with a robot chassis part on its build plate",
+            "caption": "K1 Max build · printed chassis part on the bed"
+          },
+          {
+            "image": "/static/graduation/evidence/fabrication/print-failure.webp",
+            "alt": "Robot housing print with loose strands and failed support material",
+            "caption": "Failed print · loose extrusion and support collapse visible"
+          }
+        ],
+        "settings": "Saved K1 Max G-code for the upper housing and middle deck: PLA · 0.2 mm layers · 0.4 mm nozzle · 220 °C nozzle · 50 °C bed · 15% sparse infill · automatic tree supports. These are recorded job settings, not a verified diagnosis of the failed print.",
+        "note": "The failed-print photograph shows loose strands and damaged support. The available files do not identify the exact failed job or establish whether adhesion, support design, temperature, or movement caused it."
+      }
     },
     {
       "id": "teknosudan-ugv-software-systems",
@@ -207,6 +266,30 @@
           "image": "/static/tekno/evidence/ros-interfaces.webp",
           "alt": "TeknoSudan ROS 2 node and message interface map",
           "credit": "Team design diagram · proposed interfaces"
+        },
+        {
+          "label": "GAZEBO COURSE",
+          "title": "Build the course before driving it",
+          "caption": "This Gazebo view shows the competition course model and obstacle entity. It is evidence of the simulation environment, not proof of a completed autonomous UGV run.",
+          "image": "/static/tekno/evidence/gazebo-course.webp",
+          "alt": "Gazebo Sim showing TeknoSudan course model and obstacle entity",
+          "credit": "Original Gazebo screenshot · course environment"
+        },
+        {
+          "label": "PERCEPTION DATA",
+          "title": "Make the signs detectable",
+          "caption": "A TeknoSudan dataset version contains 5,080 images, with 15 classes remapped. The saved version lists ±15° rotation, ±19% brightness and motion blur; a local YOLOv8 weights artifact exists, without a verified performance score here.",
+          "image": "/static/tekno/evidence/dataset-version.webp",
+          "alt": "TeknoSudan Roboflow version showing 5,080 images, class remapping and augmentations",
+          "credit": "Original dataset-version screenshot · 4,188 train / 585 validation / 307 test"
+        },
+        {
+          "label": "CONTROLLED VISION TEST",
+          "title": "Recognize a target and speed sign",
+          "caption": "A recorded camera test detects the course target and speed-limit sign on a handheld screen. It shows inference on controlled inputs, not a live competition run.",
+          "video": "/static/tekno/evidence/target-detection.mp4",
+          "alt": "Controlled TeknoSudan camera test detecting a target and speed-limit sign",
+          "credit": "Original controlled vision-test recording"
         }
       ]
     }

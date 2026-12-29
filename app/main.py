@@ -110,8 +110,8 @@ async def security(request:Request,call_next):
     response.headers['X-Frame-Options']='DENY'
     response.headers['Permissions-Policy']='camera=(), microphone=(), geolocation=()'
     response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self' 'sha256-S5KHZ7Ykplaceholder'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://formspree.io https://api.emailjs.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
-    # The import map is the only inline script; authorize its exact bytes.
-    response.headers['Content-Security-Policy']=response.headers['Content-Security-Policy'].replace('sha256-S5KHZ7Ykplaceholder','sha256-'+IMPORT_HASH)
+    # Authorize only the exact import maps used by the site and standalone robot viewer.
+    response.headers['Content-Security-Policy']=response.headers['Content-Security-Policy'].replace('sha256-S5KHZ7Ykplaceholder',"sha256-"+IMPORT_HASH+"' 'sha256-"+STANDALONE_IMPORT_HASH)
     if request.url.path.startswith(('/api/','/admin','/lab','/preview')):response.headers['Cache-Control']='no-store'
     elif request.url.path.endswith(('.js','.css')):response.headers['Cache-Control']='no-cache'
     if PRODUCTION:response.headers['Strict-Transport-Security']='max-age=31536000; includeSubDomains'
@@ -119,6 +119,8 @@ async def security(request:Request,call_next):
 
 IMPORT_MAP='{"imports":{"three":"/static/vendor/three/build/three.module.js","three/addons/":"/static/vendor/three/addons/"}}'
 IMPORT_HASH=base64.b64encode(hashlib.sha256(IMPORT_MAP.encode()).digest()).decode()
+STANDALONE_IMPORT_MAP='{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/addons/"}}'
+STANDALONE_IMPORT_HASH=base64.b64encode(hashlib.sha256(STANDALONE_IMPORT_MAP.encode()).digest()).decode()
 
 class Login(BaseModel):password:str=Field(max_length=512)
 @app.post('/api/login')
@@ -151,9 +153,9 @@ def get_content(row=Depends(admin)):return json.loads(setting('draft'))
 
 BUNDLED_IMAGE_ASSETS={'/static/awab-yasin.webp','/static/tekno/software-study.gif','/static/tekno/decision-lab.gif'}
 for evidence_dir in ('graduation/evidence','tekno/evidence'):
-    for evidence_file in (ROOT/'app'/'static'/evidence_dir).glob('*'):
+    for evidence_file in (ROOT/'app'/'static'/evidence_dir).rglob('*'):
         if evidence_file.is_file() and evidence_file.suffix in {'.webp','.mp4'}:
-            BUNDLED_IMAGE_ASSETS.add('/static/'+evidence_dir+'/'+evidence_file.name)
+            BUNDLED_IMAGE_ASSETS.add('/static/'+evidence_dir+'/'+str(evidence_file.relative_to(ROOT/'app'/'static'/evidence_dir)))
 def valid_link(value):
     if not value:return True
     return isinstance(value,str) and (value.startswith('/media/') or value in BUNDLED_IMAGE_ASSETS or (urlparse(value).scheme=='https' and bool(urlparse(value).netloc)))
