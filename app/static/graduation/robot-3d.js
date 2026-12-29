@@ -20,10 +20,10 @@ controls.enableDamping=true;controls.dampingFactor=.1;
 controls.minDistance=210;controls.maxDistance=900;
 controls.enablePan=false;
 let following=true,cameraGoal=new THREE.Vector3(-390,275,-390);
-const motionCameraOffset=new THREE.Vector3(-360,260,-500);
+const motionCameraOffset=new THREE.Vector3(0,680,.01);
 let focusHeight=110,focusGoal=new THREE.Vector3(0,112,0);
 camera.position.copy(cameraGoal);controls.target.copy(focusGoal);
-controls.addEventListener('start',()=>{if(mount.id==='placement-viewport')following=false});
+controls.addEventListener('start',()=>{following=false;if(currentView==='robot-viewport')document.querySelector('.motion-viewport-wrap')?.classList.add('is-orbiting')});
 scene.add(new THREE.HemisphereLight(0xffffff,0x202532,2.2));
 const key=new THREE.DirectionalLight(0xfff6ec,3.8);
 key.position.set(-220,430,-250);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
@@ -206,7 +206,7 @@ new ResizeObserver(resize).observe(document.getElementById('robot-viewport'));
 window.addEventListener('robot-view',e=>{
  currentView=e.detail.target;
  mount=document.getElementById(e.detail.target);mount.append(renderer.domElement);resize();
- controls.enabled=e.detail.target==='placement-viewport';
+ controls.enabled=true;
  selected=e.detail.target==='robot-viewport'?'':window.selectedRobotPart||'roof-shell';highlight();
  motionGrid.visible=e.detail.target==='robot-viewport';
  robot.position.set(0,0,0);robot.rotation.y=0;wheels.forEach(w=>w.rotation.x=0);
@@ -214,15 +214,18 @@ window.addEventListener('robot-view',e=>{
  assemblyStart=e.detail.target==='placement-viewport'?performance.now():-Infinity;
  const inspectBelow=e.detail.target==='placement-viewport'&&
   ['battery-support','batteries','bms','boost','buck','charger','voltage','switch','motors'].includes(selected);
- focusHeight=inspectBelow?65:110;underFill.visible=inspectBelow;
+ focusHeight=e.detail.target==='robot-viewport'?45:inspectBelow?65:110;underFill.visible=inspectBelow;
+ focusGoal.set(robot.position.x,focusHeight,robot.position.z);
+ camera.up.set(0,e.detail.target==='robot-viewport'?0:1,e.detail.target==='robot-viewport'?-1:0);
  if(e.detail.target==='robot-viewport')cameraGoal.copy(robot.position).add(motionCameraOffset);
+ if(e.detail.target==='robot-viewport')document.querySelector('.motion-viewport-wrap')?.classList.remove('is-orbiting');
  if(inspectBelow)cameraGoal.set(-80,-390,-80);
  following=true;
 });
 const presets={
  hero:[-390,275,-390],front:[0,190,-480],left:[-480,190,0],
  right:[480,190,0],rear:[0,190,480],'rear-top':[0,340,420],
- 'control-top':[0,500,240],top:[-70,610,-80],underside:[-80,-390,-80]
+ 'control-top':[0,500,240],top:[-70,610,-80],'motion-top':[0,680,.01],underside:[-80,-390,-80]
 };
 const initialView=new URLSearchParams(location.search).get('view');
 if(initialView&&presets[initialView]){
@@ -231,7 +234,9 @@ if(initialView&&presets[initialView]){
 }
 window.addEventListener('robot-camera',e=>{
  cameraGoal.set(...(presets[e.detail.view]||presets.hero)).add(robot.position);
- focusHeight=e.detail.view==='underside'?65:110;
+ if(e.detail.view==='motion-top')camera.up.set(0,0,-1);
+ if(e.detail.view==='motion-top')document.querySelector('.motion-viewport-wrap')?.classList.remove('is-orbiting');
+ focusHeight=e.detail.view==='underside'?65:e.detail.view==='motion-top'?45:110;
  underFill.visible=e.detail.view==='underside';
  focusGoal.set(robot.position.x,focusHeight,robot.position.z);following=true;
 });
@@ -366,11 +371,11 @@ function tick(now){
    pathLine.computeLineDistances();
   }
  }
- // The motion camera remains above the rear of the robot as its heading changes.
+ // Keep a fixed world-aligned top view so turns and strafes remain legible.
  const desiredFocus=new THREE.Vector3(robot.position.x,focusHeight,robot.position.z);
  const followDelta=desiredFocus.clone().sub(focusGoal);
  focusGoal.copy(desiredFocus);cameraGoal.add(followDelta);
- if(motionActive)cameraGoal.copy(robot.position).add(motionCameraOffset.clone().applyAxisAngle(new THREE.Vector3(0,1,0),robot.rotation.y));
+ if(motionActive)cameraGoal.copy(robot.position).add(motionCameraOffset);
  pathLine.visible=motionActive;pathMarker.visible=motionActive;
  previewLine.visible=motionActive;
  if(motionActive)updatePathPreview(state.speeds);

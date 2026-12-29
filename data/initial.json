@@ -65,8 +65,8 @@
         "Computer Vision",
         "CAD"
       ],
-      "image": "/static/graduation/evidence/finished-robot.webp",
-      "image_alt": "Original three-quarter photograph of the finished black four-wheel robot with sloped front bumper and roof LiDAR",
+      "image": "/static/graduation/evidence/finished-robot-front.webp",
+      "image_alt": "Original front view of the completed graduation robot with four mecanum wheels, sloped bumper and roof LiDAR",
       "explorer": "/static/graduation/component-and-motion-explorer.html",
       "problem": "Industrial monitoring needs a mobile platform that can sense its environment, map indoor spaces and inspect potential safety hazards.",
       "research": "The graduation thesis documents the drive, power, control and compute subsystems and their integration. The interactive study also uses original build photographs and selected printed-part CAD.",
@@ -76,15 +76,17 @@
       "results": "Explore the photo-guided 3D reconstruction and compare each visible assembly layer with the actual robot. Dimensions and hidden fixings that cannot be established from the available photos are marked as estimates.",
       "reflection": "The digital reconstruction reveals where source CAD revisions and final assembly photographs disagree. Physical measurements and camera calibration are the next step toward a true as-built digital twin.",
       "card_line": "A real build, a mapped space, and a camera-to-alert workflow.",
-      "hero_caption": "Finished graduation robot · original build photograph",
+      "hero_caption": "Built prototype · front view",
       "story": [
         {
           "label": "THE PHYSICAL BUILD",
           "title": "A robot built in layers",
-          "caption": "The full layout shows the frame, deck, motors and four mecanum wheels before assembly. Open the image to inspect every part.",
-          "image": "/static/graduation/evidence/parts-layout.webp",
+          "caption": "From separate motors, frame, wheels and electronics to a complete assembly.",
+          "image": "/static/graduation/evidence/parts-layout-wide.webp",
           "alt": "Original photograph of the robot parts laid out before assembly",
-          "credit": "Original build photograph · graduation project"
+          "credit": "Original parts layout · second photograph opens the complete inventory",
+          "secondary_image": "/static/graduation/evidence/complete-parts-layout.webp",
+          "secondary_alt": "Complete top-down parts layout supplied by the project author, including all four wheels, wiring, boards and frame"
         },
         {
           "label": "POWER",
@@ -124,29 +126,34 @@
         {
           "label": "MAPPING",
           "title": "Watch the map take shape",
-          "caption": "This accelerated recording shows LiDAR returns expanding into an indoor occupancy map in Foxglove. The source session is a development view, not a field-performance claim.",
-          "video": "/static/graduation/evidence/mapping-build.mp4",
+          "caption": "LiDAR returns build an occupancy map during the recorded development session.",
+          "video": "/static/graduation/evidence/mapping-session.mp4",
           "poster": "/static/graduation/evidence/map-foxglove.webp",
           "alt": "Accelerated original screen recording of an indoor map forming from LiDAR returns",
-          "credit": "Original Foxglove recording · accelerated 5× for viewing"
+          "credit": "Original mapping session · 4× playback"
         },
         {
           "label": "NAV2",
           "title": "Then follow a navigation goal",
-          "caption": "The next recording shows the same mapped workspace with Nav2 executing a goal and a planned path. It documents a development run in the mapped environment.",
-          "video": "/static/graduation/evidence/nav2-run.mp4",
+          "caption": "A planned route and navigation goal in the mapped workspace.",
+          "video": "/static/graduation/evidence/nav2-session.mp4",
           "alt": "Original Foxglove recording showing Nav2 executing a navigation goal on the map",
-          "credit": "Original Foxglove recording · Nav2 goal execution"
+          "credit": "Original Nav2 development recording"
         },
         {
           "label": "MODEL DEVELOPMENT",
           "title": "Prepare the vision data",
-          "caption": "The PPE45K setup screen records 6,493 source images and 30 classes. Rotation, grayscale, brightness, blur and cutout were configured for a proposed version; the screenshot still says no version was created. A local YOLOv8 weights file supports the separate ROS 2 detection code.",
+          "caption": "PPE45K: 6,493 source images across 30 classes. The preparation screen shows rotation, grayscale, brightness, blur and cutout settings; no trained result is claimed from that screen.",
           "image": "/static/graduation/evidence/ppe-settings.webp",
           "alt": "PPE45K dataset preparation screen showing image count, class count and augmentation settings",
           "credit": "Original dataset screenshots · PPE45K preparation and separate leak annotations",
           "secondary_image": "/static/graduation/evidence/annotated-dataset.webp",
-          "secondary_alt": "Separate annotated leak-image dataset displayed in Roboflow"
+          "secondary_alt": "Separate annotated leak-image dataset displayed in Roboflow",
+          "points": [
+            "6,493 source images · 30 classes",
+            "Rotation, grayscale, brightness, blur and cutout configured",
+            "Separate leak annotations and detection tests shown below"
+          ]
         },
         {
           "label": "TEST EVIDENCE",
@@ -159,80 +166,62 @@
         {
           "label": "ALERT FLOW",
           "title": "Detection reaches the operator",
-          "caption": "A controlled fire-image test shows verification, cooldown and a Telegram bot notification beside the live camera view.",
-          "video": "/static/graduation/evidence/fire-alert.mp4",
+          "caption": "A controlled fire test, followed by the Telegram alert.",
+          "video": "/static/graduation/evidence/fire-alert-4-33.mp4",
           "alt": "Recorded fire-detection test and Telegram bot alert",
-          "credit": "Recorded controlled alert demonstration"
+          "credit": "Original alert recording · 00:04–00:33"
         }
       ],
       "fabrication": {
-        "intro": "Source meshes and the K1 Max print process explain how the chassis became a physical assembly. The previewed meshes are candidates; final photographs decide the visible as-built form.",
-        "models": [
-          {
-            "image": "/static/graduation/evidence/fabrication/motor-frame.webp",
-            "alt": "Two views of the lower motor-frame mesh",
-            "caption": "Lower motor frame · STL candidate"
-          },
-          {
-            "image": "/static/graduation/evidence/fabrication/main-deck.webp",
-            "alt": "Two views of the structural main-deck mesh",
-            "caption": "Main deck · Body1619.3mf"
-          },
-          {
-            "image": "/static/graduation/evidence/fabrication/battery-support.webp",
-            "alt": "Two views of the inner battery-support mesh",
-            "caption": "Battery support · Body1620.3mf"
-          },
-          {
-            "image": "/static/graduation/evidence/fabrication/upper-housing.webp",
-            "alt": "Two views of the upper-housing mesh",
-            "caption": "Upper housing · UpChass.3mf"
-          },
-          {
-            "image": "/static/graduation/evidence/fabrication/front-cover.webp",
-            "alt": "Two views of the front-cover mesh",
-            "caption": "Sloped front · front.3mf"
-          },
-          {
-            "image": "/static/graduation/evidence/fabrication/alternate-frame.webp",
-            "alt": "Two views of an alternate lower-frame revision",
-            "caption": "Alternate lower-frame revision · Body1621.3mf"
-          }
-        ],
+        "intro": "Creality Print previews, K1 Max fabrication and the workbench build show how the enclosure was made.",
         "process": [
           {
-            "image": "/static/graduation/evidence/fabrication/slicer-preview.webp",
-            "alt": "Creality Print preview of a robot housing and support structures",
-            "caption": "Slicer preview · walls, bridging and tree supports"
+            "image": "/static/graduation/evidence/fabrication/upper-shell-supports.webp",
+            "alt": "Creality Print upper shell and support preview",
+            "caption": "Upper shell · support layout"
+          },
+          {
+            "image": "/static/graduation/evidence/fabrication/roof-supports.webp",
+            "alt": "Creality Print roof part support preview",
+            "caption": "Roof part · print preparation"
+          },
+          {
+            "image": "/static/graduation/evidence/fabrication/side-shell-supports.webp",
+            "alt": "Creality Print side shell support preview",
+            "caption": "Side shell · support layout"
+          },
+          {
+            "image": "/static/graduation/evidence/fabrication/lower-frame-supports.webp",
+            "alt": "Creality Print lower frame support preview",
+            "caption": "Lower frame · print preparation"
           },
           {
             "image": "/static/graduation/evidence/fabrication/printer-build.webp",
-            "alt": "Creality printer with a robot chassis part on its build plate",
-            "caption": "K1 Max build · printed chassis part on the bed"
+            "alt": "K1 Max building a robot part on its print bed",
+            "caption": "K1 Max · fabrication"
           },
           {
-            "image": "/static/graduation/evidence/fabrication/print-failure.webp",
-            "alt": "Robot housing print with loose strands and failed support material",
-            "caption": "Failed print · loose extrusion and support collapse visible"
+            "image": "/static/graduation/evidence/fabrication/build-workbench.webp",
+            "alt": "Original workshop photograph of robot parts and tools during assembly",
+            "caption": "Workbench · assembly in progress"
           }
         ],
-        "settings": "Saved K1 Max G-code for the upper housing and middle deck: PLA · 0.2 mm layers · 0.4 mm nozzle · 220 °C nozzle · 50 °C bed · 15% sparse infill · automatic tree supports. These are recorded job settings, not a verified diagnosis of the failed print.",
-        "note": "The failed-print photograph shows loose strands and damaged support. The available files do not identify the exact failed job or establish whether adhesion, support design, temperature, or movement caused it."
+        "settings": "Recorded K1 Max job: PLA · 0.2 mm layers · 0.4 mm nozzle · 15% infill · automatic tree supports."
       }
     },
     {
       "id": "teknosudan-ugv-software-systems",
       "title": "TeknoSudan — UGV Software",
       "status": "Design-stage engineering · 2026",
-      "summary": "Software and systems design for a competition UGV: sensing, mission decisions, navigation, safety and control handoffs.",
+      "summary": "A competition UGV developed from course evidence: simulation, perception training, ROS 2 interfaces and safety-led decisions.",
       "tags": [
         "ROS 2",
         "Systems Design",
         "Autonomy",
         "Software"
       ],
-      "image": "/static/tekno/software-study.gif",
-      "image_alt": "Animated diagram of the proposed TeknoSudan sensing, perception, mission, navigation and motor-bridge layers.",
+      "image": "/static/tekno/evidence/gazebo-report.webp",
+      "image_alt": "Original Gazebo course screenshot from the TeknoSudan engineering report",
       "system_showcase": true,
       "contribution": "Software and systems design",
       "problem": "An unmanned ground vehicle needs to turn mixed sensor evidence and course requirements into movement requests without allowing mission logic to override safety.",
@@ -248,21 +237,28 @@
           "caption": "Concept study for software decisions; an illustrative simulation, not a recorded UGV run."
         }
       ],
-      "card_line": "The software architecture and decisions behind a proposed autonomous UGV.",
-      "hero_caption": "Interactive software study · explanatory design visualization",
+      "card_line": "Course simulation, trained perception and a safety-led software design.",
+      "hero_caption": "Gazebo course · original team report evidence",
       "story": [
         {
           "label": "SYSTEMS DESIGN",
           "title": "Start with the whole system",
-          "caption": "The design diagram connects sensing, perception, mission decisions, navigation, command bridging and operator feedback. It is a software architecture proposal.",
+          "caption": "The team report traces camera and LiDAR inputs through perception, mission, navigation and motor control.",
           "image": "/static/tekno/evidence/architecture-source.webp",
           "alt": "TeknoSudan software architecture diagram",
-          "credit": "Team design diagram · proposed architecture"
+          "credit": "Team design diagram · proposed architecture",
+          "points": [
+            "Sensor inputs and perception",
+            "Mission and safety handoffs",
+            "Controller bridge"
+          ],
+          "secondary_image": "/static/tekno/software-study.gif",
+          "secondary_alt": "Slow five-stage animated TeknoSudan software architecture illustration"
         },
         {
           "label": "ROS 2 INTERFACES",
           "title": "Define the handoffs",
-          "caption": "This interface map names the planned ROS 2 nodes and message paths between sensors, navigation, the mission manager and the controller bridge.",
+          "caption": "ROS 2 package boundaries and message paths make each handoff explicit.",
           "image": "/static/tekno/evidence/ros-interfaces.webp",
           "alt": "TeknoSudan ROS 2 node and message interface map",
           "credit": "Team design diagram · proposed interfaces"
@@ -270,18 +266,20 @@
         {
           "label": "GAZEBO COURSE",
           "title": "Build the course before driving it",
-          "caption": "This Gazebo view shows the competition course model and obstacle entity. It is evidence of the simulation environment, not proof of a completed autonomous UGV run.",
-          "image": "/static/tekno/evidence/gazebo-course.webp",
+          "caption": "The competition course was modeled in Gazebo before integrated vehicle testing.",
+          "image": "/static/tekno/evidence/gazebo-report.webp",
           "alt": "Gazebo Sim showing TeknoSudan course model and obstacle entity",
-          "credit": "Original Gazebo screenshot · course environment"
+          "credit": "Original team report · Gazebo course"
         },
         {
           "label": "PERCEPTION DATA",
           "title": "Make the signs detectable",
-          "caption": "A TeknoSudan dataset version contains 5,080 images, with 15 classes remapped. The saved version lists ±15° rotation, ±19% brightness and motion blur; a local YOLOv8 weights artifact exists, without a verified performance score here.",
+          "caption": "5,080 images, 15 remapped classes and saved augmentation settings. The report also records YOLOv8 training curves.",
           "image": "/static/tekno/evidence/dataset-version.webp",
           "alt": "TeknoSudan Roboflow version showing 5,080 images, class remapping and augmentations",
-          "credit": "Original dataset-version screenshot · 4,188 train / 585 validation / 307 test"
+          "credit": "Dataset version and training results · original report",
+          "secondary_image": "/static/tekno/evidence/training-results.webp",
+          "secondary_alt": "YOLOv8 training curves from the team report"
         },
         {
           "label": "CONTROLLED VISION TEST",
@@ -290,6 +288,14 @@
           "video": "/static/tekno/evidence/target-detection.mp4",
           "alt": "Controlled TeknoSudan camera test detecting a target and speed-limit sign",
           "credit": "Original controlled vision-test recording"
+        },
+        {
+          "label": "SIGN AND TARGET TESTS",
+          "title": "Inspect the detections",
+          "caption": "Report captures show traffic-sign and target detections in controlled tests.",
+          "image": "/static/tekno/evidence/report-detections.webp",
+          "alt": "Team report screenshots showing traffic sign and target detections",
+          "credit": "Original team report · controlled vision tests"
         }
       ]
     }

@@ -42,3 +42,17 @@
 .graduation-explorer .velocity{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 @media(max-width:900px){.graduation-explorer{padding:14px}.graduation-explorer .grid,.graduation-explorer .motion-layout{grid-template-columns:1fr}.graduation-explorer .motion-stage{top:0}.graduation-explorer .photo img{max-height:420px}.graduation-explorer .robot-viewport{height:440px}.graduation-explorer .motion-stage .robot-viewport{height:340px}.graduation-explorer .motion-step{min-height:300px}}
 @media(max-width:480px){.graduation-explorer .motion-inset{grid-template-columns:95px 1fr;gap:8px;padding:10px}.graduation-explorer .motion-inset svg{width:95px;height:120px}.graduation-explorer .card{padding:12px}.graduation-explorer .robot-viewport{height:350px}}
+
+.graduation-explorer .motion-viewport-wrap{position:relative}
+.graduation-explorer .motion-direction{position:absolute;top:14px;right:14px;display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid #ffffff55;border-radius:8px;background:#101719d9;color:#fff;pointer-events:none;font-size:16px}
+.graduation-explorer .motion-direction span{display:grid;place-items:center;font-size:30px;line-height:1;color:#ff9b65;min-width:32px}
+.graduation-explorer .motion-camera-actions{display:flex;align-items:center;gap:12px;margin-top:12px}
+.graduation-explorer .motion-camera-actions span{color:var(--muted);font-size:13px}
+.graduation-explorer .motion-inset{grid-template-columns:190px minmax(0,1fr)}
+.graduation-explorer .motion-inset svg{width:190px;height:200px}
+@media(max-width:600px){.graduation-explorer .motion-inset{grid-template-columns:105px minmax(0,1fr)}.graduation-explorer .motion-inset svg{width:105px;height:125px}.graduation-explorer .motion-direction{top:8px;right:8px;font-size:13px;padding:6px 8px}.graduation-explorer .motion-direction span{font-size:24px}}
+.graduation-explorer .motion-wheel-arrows{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;align-items:center;justify-items:start;padding:34px 12px 26px;pointer-events:none;transition:opacity .2s}
+.graduation-explorer .motion-wheel-arrows span{font-size:13px;font-weight:750;color:#ffb383;text-shadow:0 1px 5px #000,0 0 9px #000;white-space:nowrap;background:#101719b8;border:1px solid #ff9b6566;border-radius:5px;padding:5px 7px}
+.graduation-explorer .motion-wheel-arrows span:nth-child(even){justify-self:end}
+.graduation-explorer .motion-viewport-wrap.is-orbiting .motion-wheel-arrows{opacity:0}
+@media(max-width:600px){.graduation-explorer .motion-wheel-arrows{padding:28px 5px 15px}.graduation-explorer .motion-wheel-arrows span{font-size:10px;padding:3px 4px}}

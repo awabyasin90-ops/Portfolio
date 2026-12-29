@@ -88,3 +88,22 @@ body{line-height:1.58}
 .motion-case{scroll-margin-top:20px}
 @media(max-width:900px){.fabrication-models{grid-template-columns:repeat(2,minmax(0,1fr))}.fabrication-process{grid-template-columns:1fr 1fr}.story-media img,.story-media video{max-height:none}}
 @media(max-width:600px){.fabrication-models,.fabrication-process{grid-template-columns:1fr}.fabrication-models{gap:28px}.fabrication-process{gap:32px}#case-evidence .story-media img{max-height:none;width:100%}.story-media video{aspect-ratio:auto}}
+
+/* Quiet, evidence-led project typography and short proof points. */
+:root{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif}
+.project-detail-title,.section-heading h2,.story-copy h2,.case-page .case-section>h2{font-weight:700;letter-spacing:-.052em}
+.project-lead{font-weight:550;max-width:1000px}
+.story-beat{align-items:center}
+.story-copy p{font-size:clamp(18px,1.5vw,22px);line-height:1.45;color:var(--muted)}
+.story-copy .eyebrow{font-size:14px;letter-spacing:.13em}
+.story-points{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:11px;max-width:560px}
+.story-points li{position:relative;border-top:1px solid var(--line);padding:11px 0 0 22px;font-size:clamp(17px,1.4vw,20px);line-height:1.35;font-weight:600;color:var(--ink)}
+.story-points li:before{content:"•";position:absolute;left:0;color:var(--red)}
+.story-beat[data-story-label="model-development"]{align-items:start}
+.story-beat[data-story-label="model-development"] .story-media{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.story-beat[data-story-label="model-development"] .story-media .secondary-image{margin:0}
+.story-beat[data-story-label="model-development"] .story-media figcaption{grid-column:1/-1}
+.story-beat[data-story-label="model-development"] .story-media img{width:100%;max-height:500px;object-fit:contain}
+.fabrication-process{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 22px;margin-top:36px}
+.fabrication-process-item img{max-height:640px}
+@media(max-width:760px){.story-beat[data-story-label="model-development"] .story-media{grid-template-columns:1fr}.story-beat[data-story-label="model-development"] .story-media figcaption{grid-column:1}.fabrication-process{grid-template-columns:1fr}.story-copy .eyebrow{font-size:12px}}

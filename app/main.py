@@ -193,12 +193,15 @@ def validate_content(content):
         for field in ('notes','gallery','story'):
             if not isinstance(project.get(field,[]),list):raise HTTPException(422,'Invalid project media or notes.')
             for item in project.get(field,[]):
-                if not isinstance(item,dict) or any(not isinstance(v,str) for v in item.values()):raise HTTPException(422,'Media and notes must contain text fields.')
+                if not isinstance(item,dict):raise HTTPException(422,'Media and notes must contain text fields.')
+                for key,value in item.items():
+                    if field=='story' and key=='points' and isinstance(value,list) and len(value)<=8 and all(isinstance(point,str) for point in value):continue
+                    if not isinstance(value,str):raise HTTPException(422,'Media and notes must contain text fields.')
     def walk(obj):
         if isinstance(obj,dict):
             for key,value in obj.items():
-                if key in ('linkedin','github','url','image','portrait','video','poster','hero_video','model','document') and not valid_link(value):raise HTTPException(422,'Use HTTPS links or uploaded media.')
-                if key in ('image','portrait','video','poster','hero_video','model','document') and value and not (value.startswith('/media/') or value in BUNDLED_IMAGE_ASSETS):raise HTTPException(422,'Upload media before attaching it.')
+                if key in ('linkedin','github','url','image','secondary_image','portrait','video','second_video','poster','hero_video','model','document') and not valid_link(value):raise HTTPException(422,'Use HTTPS links or uploaded media.')
+                if key in ('image','secondary_image','portrait','video','second_video','poster','hero_video','model','document') and value and not (value.startswith('/media/') or value in BUNDLED_IMAGE_ASSETS):raise HTTPException(422,'Upload media before attaching it.')
                 walk(value)
         elif isinstance(obj,list):
             for value in obj:walk(value)

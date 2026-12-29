@@ -123,6 +123,7 @@ const pathDefs=[
 ];
 function mix(m){const{x,y,z}=m;return [x-y-z,x+y+z,x-y+z,x+y-z].map(v=>Math.max(-1,Math.min(1,v)))}
 const choices=document.getElementById('motion-choices'),story=document.getElementById('motion-story');
+const directionGlyphs=['↑','↓','←','→','↖','↗','↙','↘','⤴','⤵','⤹','⤸','↺','↻','↖','↗'];
 modes.forEach((m,i)=>{
  const b=document.createElement('button');b.textContent=m.name;b.type='button';b.setAttribute('aria-pressed','false');
  b.onclick=()=>{selectMode(i);document.getElementById('motion-step-'+i).scrollIntoView({behavior:'smooth',block:'center'})};
@@ -137,6 +138,7 @@ function selectMode(i){
  if(index===i)return;
  fromIndex=index;index=i;previous=current.slice();target=mix(modes[i]);transitionAt=performance.now();
  document.getElementById('motion-title').textContent=modes[i].name;
+ const direction=document.getElementById('motion-direction');direction.querySelector('span').textContent=directionGlyphs[i];direction.querySelector('strong').textContent=modes[i].name;
  [...choices.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
  [...story.children].forEach((e,j)=>e.classList.toggle('active',i===j));
  window.dispatchEvent(new CustomEvent('robot-mode-start',{detail:{index:i,mode:modes[i],speeds:target}}));
@@ -148,6 +150,8 @@ function wheelArrow(x,y,s,label){
 }
 function renderInset(blend){
  const pathA=pathDefs[fromIndex],pathB=pathDefs[index];
+ const wheelLabels=['FL','FR','RR','RL'];
+ document.querySelectorAll('#motion-wheel-arrows [data-wheel]').forEach(node=>{const j=Number(node.dataset.wheel),v=current[j];node.textContent=`${wheelLabels[j]} ${Math.abs(v)<.025?'−':v>0?'↑':'↓'} ${Math.round(Math.abs(v)*100)}%`});
  const arrows=[[33,51],[112,51],[112,108],[33,108]].map(([x,y],j)=>wheelArrow(x,y,current[j],['FL','FR','RR','RL'][j])).join('');
  const svg=`<svg viewBox="0 0 145 160" role="img" aria-label="Top view; front bumper at top, orange arrows show wheel direction and white dashed arrow shows the body path">
  <defs><marker id="path-head" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M1 1L7 4.5 1 8" fill="none" stroke="#f4f2ee" stroke-width="1.8"/></marker></defs>
@@ -197,7 +201,8 @@ if(placementSection&&motionSection){
  }
  document.getElementById('motion').classList.remove('active');
 }
-document.getElementById('robot-status').textContent='Front-side camera follows the robot. Orange is its path trace; white dashes preview the commanded direction on the floor grid.';
+document.getElementById('robot-status').textContent='Top view follows the robot. Drag to inspect it, then return to top view. Orange shows the path; white dashes preview the commanded direction.';
 document.querySelectorAll('[data-camera]').forEach(b=>b.onclick=()=>window.dispatchEvent(new CustomEvent('robot-camera',{detail:{view:b.dataset.camera}})));
+document.getElementById('reset-motion-camera').onclick=()=>window.dispatchEvent(new CustomEvent('robot-camera',{detail:{view:'motion-top'}}));
 document.getElementById('replay-assembly').onclick=()=>window.dispatchEvent(new Event('robot-assembly-replay'));
 if(location.hash==='#case-motion'&&motionSection)setTimeout(()=>motionSection.scrollIntoView({block:'start'}),150);
