@@ -28,7 +28,7 @@ if(matchMedia('(pointer:fine)').matches&&!reduced){document.addEventListener('po
 function tags(items){const list=el('div','small-tags');for(const t of items||[])list.append(el('span','',t));return list}
 function renderProjects(filter='All'){
  const grid=$('#project-grid');grid.replaceChildren();const all=site.projects.filter(p=>p.visible!==false),projects=all.filter(p=>filter==='All'||p.tags?.includes(filter));$('.empty-project').hidden=all.length>0;
- for(const p of projects){const card=el('article','project-card spotlight');if(p.image){const image=el('img');image.src=asset(p.image);image.alt=p.image_alt||p.title;image.loading='lazy';card.append(image)}card.append(el('span','eyebrow',p.status||'PROJECT'),el('h3','',p.title),el('p','',p.summary||''),tags(p.tags));if(p.hours)card.append(el('p','project-time',`${Number(p.hours).toLocaleString()} hours invested`));card.append(link('View full project',projectUrl(p.id),'button'));grid.append(card)}
+ for(const p of projects){const card=el('article','project-card spotlight');if(p.image){const image=el('img');image.src=asset(p.image);image.alt=p.image_alt||p.title;image.loading='lazy';card.append(image)}card.append(el('span','eyebrow',p.status||'PROJECT'),el('h3','',p.title),el('p','',p.card_line||p.summary||''),tags(p.tags));card.append(link('See the evidence',projectUrl(p.id),'button'));grid.append(card)}
  if(all.length&&!projects.length)grid.append(el('p','empty-course','No projects match this filter.'));
 }
 function renderCourses(status='Current'){
@@ -56,29 +56,43 @@ function renderHome(){
 }
 const chapters=[['problem','Why this project exists'],['research','Research & reasoning'],['design','Design & build'],['architecture','System architecture'],['simulation','Simulation & experiments'],['results','Results & validation'],['operation','Using the system'],['reflection','Lessons & next iteration']];
 async function renderProject(id){
- $('#home-content').hidden=true;const article=$('#project-detail');article.hidden=false;const p=site.projects.find(p=>p.id===id&&p.visible!==false);
- article.append(link('All projects',localUrl('projects')));
+ $('#home-content').hidden=true;const article=$('#project-detail');article.hidden=false;article.dataset.project=id;const p=site.projects.find(p=>p.id===id&&p.visible!==false);
+ article.classList.add('case-page');article.append(link('← All projects',localUrl('projects'),'case-back'));
  if(!p){article.append(el('h1','project-detail-title','Project not found.'),el('p','project-lead','This project may be unpublished.'));document.title='Project not found — Awab Yasin';return}
- document.title=p.title+' — Awab Yasin';article.append(el('p','eyebrow',p.status||'PROJECT'),el('h1','project-detail-title',p.title),el('p','project-lead',p.summary||''),tags(p.tags));
- const meta=[p.contribution&&'Contribution: '+p.contribution,p.duration&&'Duration: '+p.duration,p.hours&&`${p.hours} hours invested`].filter(Boolean);article.append(el('p','project-time',meta.join(' · ')));
- if(p.image){const img=el('img','project-cover');img.src=asset(p.image);img.alt=p.image_alt||p.title;article.append(img)}
+ document.title=p.title+' — Awab Yasin';article.append(el('p','eyebrow case-status',p.status||'PROJECT'),el('h1','project-detail-title',p.title),el('p','project-lead',p.summary||''));
+ const meta=[p.contribution&&'Contribution: '+p.contribution,p.duration&&'Duration: '+p.duration].filter(Boolean);article.append(el('p','project-time',meta.join(' · ')));
+ const navigation=el('nav','case-jump');navigation.setAttribute('aria-label','Project sections');
+ if(p.story?.length)navigation.append(link('See the work ↓','#case-evidence'));
+ if(p.explorer||p.system_showcase)navigation.append(link('Explore the system ↓','#case-explorer'));
+ article.append(navigation);
+ if(p.image){const figure=el('figure','case-hero-media'),img=el('img','project-cover');img.src=asset(p.image);img.alt=p.image_alt||p.title;figure.append(img);if(p.hero_caption)figure.append(el('figcaption','',p.hero_caption));article.append(figure)}
+ const story=p.story||[];
+ function appendBeats(beats,start){for(const [offset,beat] of beats.entries()){
+  const section=el('section','story-beat reveal');if(start===0&&offset===0)section.id='case-evidence';
+  const copy=el('div','story-copy');copy.append(el('p','eyebrow',`${String(start+offset+1).padStart(2,'0')} / ${beat.label||'PROJECT EVIDENCE'}`),el('h2','',beat.title),el('p','',beat.caption||''));
+  const figure=el('figure','story-media');if(beat.image){const imageUrl=asset(beat.image),open=link('',imageUrl,'story-image-link'),img=el('img');open.target='_blank';open.rel='noreferrer';open.setAttribute('aria-label',`Open full-size image: ${beat.alt||beat.title}`);img.src=imageUrl;img.alt=beat.alt||beat.title;img.loading='lazy';open.append(img);figure.append(open)}
+  if(beat.video){const video=el('video');video.src=asset(beat.video);video.controls=true;video.playsInline=true;video.preload='metadata';if(beat.poster)video.poster=asset(beat.poster);video.setAttribute('aria-label',beat.alt||beat.title);figure.append(video)}
+  if(beat.credit)figure.append(el('figcaption','',beat.credit+(beat.image?' · Open full size ↗':'')));section.append(figure,copy);article.append(section)
+ }}
+ const firstBreak=p.explorer?4:p.system_showcase?2:story.length;appendBeats(story.slice(0,firstBreak),0);
  if(p.model){const section=el('section','case-section');section.append(el('h2','','Explore the assembly'));const mount=el('div','model-mount');section.append(mount);article.append(section);const {modelViewer}=await import('./experiments.js');modelViewer(mount,asset(p.model))}
- if(p.explorer){const section=el('section','case-section graduation-case');section.append(el('h2','','The robot, layer by layer'),el('p','','Compare the model with real build photos, replay its assembly, then follow six wheel movements. The front is the sloped bumper.'));const mount=el('div','graduation-explorer');section.append(mount);article.append(section);
-  if(!document.getElementById('graduation-explorer-style')){const css=el('link');css.id='graduation-explorer-style';css.rel='stylesheet';css.href=asset('/static/graduation/embedded.css');document.head.append(css)}
+ if(p.explorer){const section=el('section','case-section graduation-case');section.id='case-explorer';section.append(el('p','eyebrow','INTERACTIVE STUDY'),el('h2','','Take the robot apart. Move it in every direction.'),el('p','','Compare the 3D assembly with the real build, then switch between paired mecanum-wheel motions. The sloped bumper is the front.'));const mount=el('div','graduation-explorer');section.append(mount);article.append(section);
+  if(!document.getElementById('graduation-explorer-style')){const css=el('link');css.id='graduation-explorer-style';css.rel='stylesheet';css.href=asset('/static/graduation/embedded.css?v=3');document.head.append(css)}
   const response=await fetch(asset(p.explorer));if(!response.ok)throw Error('Unable to load the robot showcase.');
   const source=new DOMParser().parseFromString(await response.text(),'text/html');
   for(const selector of ['nav.tabs','#placement','#motion']){const part=source.querySelector(selector);if(!part)throw Error('The robot showcase is incomplete.');mount.append(document.importNode(part,true))}
-  await import('./graduation/robot-3d.js');await import('./graduation/explorer-ui.js');
+  await import('./graduation/robot-3d.js');await import('./graduation/explorer-ui.js?v=3');
  }
- if(p.system_showcase){const section=el('section','case-section');section.append(el('h2','','Software architecture and decision study'));const mount=el('div','tekno-showcase');section.append(mount);article.append(section);
+ if(p.system_showcase){const section=el('section','case-section system-case');section.id='case-explorer';section.append(el('p','eyebrow','INTERACTIVE DESIGN STUDY'),el('h2','','From sensing to a safe command.'));const mount=el('div','tekno-showcase');section.append(mount);article.append(section);
   if(!document.getElementById('tekno-showcase-style')){const css=el('link');css.id='tekno-showcase-style';css.rel='stylesheet';css.href=asset('/static/tekno/embedded.css');document.head.append(css)}
   const {mountTeknoShowcase}=await import('./tekno/explorer.js');mountTeknoShowcase(mount);
  }
  if(p.enable_demo){const section=el('section','case-section');section.append(el('h2','','Try the motion'),el('p','','Illustrative differential-drive model. Ideal motion, no slip or collision physics; this is not measured project performance.'));const mount=el('div');section.append(mount);article.append(section);const {driveDemo}=await import('./experiments.js');driveDemo(mount)}
- for(const [key,title] of chapters){if(!p[key])continue;const section=el('section','case-section reveal');section.append(el('h2','',title),el('p','',p[key]));article.append(section)}
+ appendBeats(story.slice(firstBreak),firstBreak);
+ const filledChapters=chapters.filter(([key])=>p[key]);if(filledChapters.length){const details=el('details','case-details');details.append(el('summary','','Engineering notes & limitations'));const body=el('div','case-notes-grid');for(const [key,title] of filledChapters){const note=el('section');note.append(el('h3','',title),el('p','',p[key]));body.append(note)}details.append(body);article.append(details)}
  if(p.video){const section=el('section','case-section');section.append(el('h2','','From idea to system'));const v=el('video','case-video');v.src=asset(p.video);v.controls=true;v.playsInline=true;v.preload='metadata';section.append(v);article.append(section)}
  if(p.notes?.length){const section=el('section','case-section');section.append(el('h2','','Field notes'));for(const note of p.notes){const d=el('details','notes-disclosure');d.append(el('summary','',note.title),el('p','',note.body));section.append(d)}article.append(section)}
- if(p.gallery?.length){const section=el('section','case-section');section.append(el('h2','','Media & working views'));const grid=el('div','case-gallery');for(const media of p.gallery){const fig=el('figure'),img=el('img');img.src=asset(media.image);img.alt=media.caption||p.title;img.loading='lazy';fig.append(img,el('figcaption','',media.caption));grid.append(fig)}section.append(grid);article.append(section)}
+ if(p.gallery?.length&&!story.length){const section=el('section','case-section');section.append(el('h2','','Media & working views'));const grid=el('div','case-gallery');for(const media of p.gallery){const fig=el('figure'),img=el('img');img.src=asset(media.image);img.alt=media.caption||p.title;img.loading='lazy';fig.append(img,el('figcaption','',media.caption));grid.append(fig)}section.append(grid);article.append(section)}
  if(p.document){const section=el('section','case-section');section.append(el('h2','','Drawings & documentation'),el('p','','Open the document to inspect drawings, dimensions and technical notes.'));const a=link('Open document',asset(p.document),'button');a.target='_blank';a.rel='noreferrer';section.append(a);article.append(section)}
  if(p.github){const a=link('View repository',p.github,'button');a.target='_blank';a.rel='noreferrer';article.append(a)}article.append(el('div','case-section'),link('Let’s talk about this project',localUrl('contact'),'button solid'));
 }

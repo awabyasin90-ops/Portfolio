@@ -94,16 +94,32 @@ window.addEventListener('robot-assembly-stage',e=>{
 });
 
 const modes=[
- {name:'Forward',x:.6,y:0,z:0,description:'All four wheels receive the same forward command. The front bumper travels straight ahead.'},
- {name:'Strafe right',x:0,y:-.6,z:0,description:'The four rollers combine to move the whole robot sideways while the bumper keeps pointing forward.'},
- {name:'Forward + right',x:.3,y:-.3,z:0,description:'Two diagonal wheels drive while the other pair pauses, giving the body a diagonal path.'},
- {name:'Curved path left',x:.5,y:0,z:.2,description:'The left wheels command 30%, the right wheels 70%. The robot follows a gentle left arc.'},
- {name:'Turn left in place',x:0,y:0,z:.6,description:'Left and right wheel pairs run in opposite directions around the robot center.'},
- {name:'Offset pivot',x:.3,y:0,z:.3,description:'The left pair pauses while the right pair drives. The path is a clearly labelled illustrative offset turn.'}
+ {name:'Forward',x:.6,y:0,z:0,description:'Four equal forward wheel commands move the bumper straight ahead.'},
+ {name:'Backward',x:-.6,y:0,z:0,description:'Reverse all four wheel commands to travel backward.'},
+ {name:'Strafe left',x:0,y:.6,z:0,description:'The mecanum rollers shift the body left while the bumper keeps facing ahead.'},
+ {name:'Strafe right',x:0,y:-.6,z:0,description:'Reverse the sideways wheel pattern to shift right.'},
+ {name:'Forward + left',x:.3,y:.3,z:0,description:'Combine forward and left commands for a diagonal path.'},
+ {name:'Forward + right',x:.3,y:-.3,z:0,description:'Mirror the diagonal wheel pattern toward the right.'},
+ {name:'Backward + left',x:-.3,y:.3,z:0,description:'Travel diagonally backward toward the left.'},
+ {name:'Backward + right',x:-.3,y:-.3,z:0,description:'Mirror the reverse diagonal toward the right.'},
+ {name:'Arc forward left',x:.5,y:0,z:.2,description:'The right pair runs faster than the left, curving the path left.'},
+ {name:'Arc forward right',x:.5,y:0,z:-.2,description:'The left pair runs faster, curving the path right.'},
+ {name:'Arc backward left',x:-.5,y:0,z:.2,description:'Reverse travel while maintaining a leftward turn.'},
+ {name:'Arc backward right',x:-.5,y:0,z:-.2,description:'Reverse travel while maintaining a rightward turn.'},
+ {name:'Rotate left',x:0,y:0,z:.6,description:'The left and right wheel pairs oppose one another to rotate on the spot.'},
+ {name:'Rotate right',x:0,y:0,z:-.6,description:'Reverse both pairs to rotate on the spot in the opposite direction.'},
+ {name:'Pivot left',x:.3,y:0,z:.3,description:'The left pair pauses while the right pair drives forward.'},
+ {name:'Pivot right',x:.3,y:0,z:-.3,description:'The right pair pauses while the left pair drives forward.'}
 ];
 const pathDefs=[
- 'M71 140 L71 13','M18 79 L128 79','M23 137 L118 19',
- 'M90 139 Q96 82 37 19','M72 43 A36 36 0 1 0 39 113','M71 138 Q103 89 57 19'
+ 'M71 140 L71 19','M71 20 L71 142',
+ 'M128 79 L18 79','M18 79 L128 79',
+ 'M120 139 L24 20','M24 139 L120 20',
+ 'M120 20 L24 140','M24 20 L120 140',
+ 'M90 139 Q96 82 37 19','M55 139 Q49 82 108 19',
+ 'M90 20 Q96 82 37 142','M55 20 Q49 82 108 142',
+ 'M72 43 A36 36 0 1 0 39 113','M72 43 A36 36 0 1 1 105 113',
+ 'M71 138 Q103 89 57 19','M75 138 Q42 89 89 19'
 ];
 function mix(m){const{x,y,z}=m;return [x-y-z,x+y+z,x-y+z,x+y-z].map(v=>Math.max(-1,Math.min(1,v)))}
 const choices=document.getElementById('motion-choices'),story=document.getElementById('motion-story');
@@ -112,7 +128,7 @@ modes.forEach((m,i)=>{
  b.onclick=()=>{selectMode(i);document.getElementById('motion-step-'+i).scrollIntoView({behavior:'smooth',block:'center'})};
  choices.append(b);
  const step=document.createElement('article');step.className='motion-step';step.id='motion-step-'+i;step.dataset.mode=i;
- step.innerHTML=`<div class="eyebrow">${String(i+1).padStart(2,'0')} / 06</div><h3>${m.name}</h3><p>${m.description}</p>`;
+ step.innerHTML=`<div class="eyebrow">${String(i+1).padStart(2,'0')} / ${modes.length}</div><h3>${m.name}</h3><p>${m.description}</p>`;
  story.append(step);
 });
 let index=0, fromIndex=0, target=mix(modes[0]), current=target.slice(), previous=target.slice(), transitionAt=performance.now()-800;

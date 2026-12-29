@@ -150,6 +150,10 @@ def public_site():return published_content()
 def get_content(row=Depends(admin)):return json.loads(setting('draft'))
 
 BUNDLED_IMAGE_ASSETS={'/static/awab-yasin.webp','/static/tekno/software-study.gif','/static/tekno/decision-lab.gif'}
+for evidence_dir in ('graduation/evidence','tekno/evidence'):
+    for evidence_file in (ROOT/'app'/'static'/evidence_dir).glob('*'):
+        if evidence_file.is_file() and evidence_file.suffix in {'.webp','.mp4'}:
+            BUNDLED_IMAGE_ASSETS.add('/static/'+evidence_dir+'/'+evidence_file.name)
 def valid_link(value):
     if not value:return True
     return isinstance(value,str) and (value.startswith('/media/') or value in BUNDLED_IMAGE_ASSETS or (urlparse(value).scheme=='https' and bool(urlparse(value).netloc)))
@@ -184,15 +188,15 @@ def validate_content(content):
             if field in project and not isinstance(project[field],str):raise HTTPException(422,'Project text fields must be text.')
         if not isinstance(project.get('tags',[]),list) or any(not isinstance(t,str) for t in project.get('tags',[])):raise HTTPException(422,'Tags must be a list of text.')
         if not isinstance(project.get('hours',0),(int,float)) or not 0<=project.get('hours',0)<=1000000:raise HTTPException(422,'Enter a valid time invested.')
-        for field in ('notes','gallery'):
+        for field in ('notes','gallery','story'):
             if not isinstance(project.get(field,[]),list):raise HTTPException(422,'Invalid project media or notes.')
             for item in project.get(field,[]):
                 if not isinstance(item,dict) or any(not isinstance(v,str) for v in item.values()):raise HTTPException(422,'Media and notes must contain text fields.')
     def walk(obj):
         if isinstance(obj,dict):
             for key,value in obj.items():
-                if key in ('linkedin','github','url','image','portrait','video','hero_video','model','document') and not valid_link(value):raise HTTPException(422,'Use HTTPS links or uploaded media.')
-                if key in ('image','portrait','video','hero_video','model','document') and value and not (value.startswith('/media/') or value in BUNDLED_IMAGE_ASSETS):raise HTTPException(422,'Upload media before attaching it.')
+                if key in ('linkedin','github','url','image','portrait','video','poster','hero_video','model','document') and not valid_link(value):raise HTTPException(422,'Use HTTPS links or uploaded media.')
+                if key in ('image','portrait','video','poster','hero_video','model','document') and value and not (value.startswith('/media/') or value in BUNDLED_IMAGE_ASSETS):raise HTTPException(422,'Upload media before attaching it.')
                 walk(value)
         elif isinstance(obj,list):
             for value in obj:walk(value)
