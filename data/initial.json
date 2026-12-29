@@ -184,9 +184,9 @@
           "label": "ALERT FLOW",
           "title": "Detection reaches the operator",
           "caption": "A fire detection on screen triggers the live Telegram message shown beside it.",
-          "video": "/static/graduation/evidence/fire-alert-live.mp4",
+          "video": "/static/graduation/evidence/fire-alert-screen-message.mp4",
           "alt": "Recorded fire-detection test and Telegram bot alert",
-          "credit": "Original screen recording · fire detection and live Telegram message"
+          "credit": "Original screen recording · 00:04–00:29 · fire detection and live Telegram message"
         }
       ],
       "fabrication": {
