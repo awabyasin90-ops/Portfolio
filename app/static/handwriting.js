@@ -25,17 +25,21 @@ const ns='http://www.w3.org/2000/svg';
  };
 
 export function handwriting(svg,words,signature=false,options={}){
- let index=0,elapsed=0,previous=0,visible=false,paused=false,animations=[],drawEnd=0,frameId=0,destroyed=false,completed=false;
+ let index=0,elapsed=0,previous=0,visible=false,paused=false,animations=[],prefixAnimations=[],prefixNodes=[],suffixNodes=[],prefixFinished=false,drawEnd=0,frameId=0,destroyed=false,completed=false;
  const once=signature||options.once,speed=Math.max(.1,options.speed||1);
- function path(d,delay,duration,transform=''){
+ const prefix=signature?'':options.persistentPrefix||'';
+ const canKeepPrefix=(from,to)=>!!prefix&&words[from]?.startsWith(prefix)&&words[to]?.startsWith(prefix);
+ function path(d,delay,duration,transform='',fixed=false){
   const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('pathLength','1');p.style.strokeDasharray='1 1';if(transform)p.setAttribute('transform',transform);svg.append(p);
-  const a=p.animate([{strokeDashoffset:1,opacity:0,offset:0},{strokeDashoffset:.98,opacity:1,offset:.03},{strokeDashoffset:0,opacity:1,offset:1}],{duration,delay,fill:'both',easing:'cubic-bezier(.25,.08,.35,1)'});a.pause();animations.push(a);
+  const a=p.animate([{strokeDashoffset:1,opacity:0,offset:0},{strokeDashoffset:.98,opacity:1,offset:.03},{strokeDashoffset:0,opacity:1,offset:1}],{duration,delay,fill:'both',easing:'cubic-bezier(.25,.08,.35,1)'});a.pause();(fixed?prefixAnimations:animations).push(a);(fixed?prefixNodes:suffixNodes).push(p);
  }
- function build(){
-  animations.forEach(a=>a.cancel());animations=[];svg.replaceChildren();
+ function build(keepPrefix=false){
+  animations.forEach(a=>a.cancel());animations=[];suffixNodes.forEach(n=>n.remove?.());suffixNodes=[];
+  if(!keepPrefix){prefixAnimations.forEach(a=>a.cancel());prefixAnimations=[];prefixNodes=[];prefixFinished=false;svg.replaceChildren()}
+  else prefixFinished=true;
   const text=signature?'Awab Yasin':words[index],width=[...text].reduce((n,c)=>n+(c===' '?25:(glyph[c]?.w||28)+6),0)-6;
-  let x=signature?(440-width-57)/2:10,t=160;const first=x;
-  for(const c of text){if(c===' '){x+=25;t+=100;continue}const g=glyph[c];if(!g)continue;const span=c===c.toUpperCase()?410:300;g.p.forEach((d,j)=>path(d,t+j*span/g.p.length,span/g.p.length,`translate(${x} 4)`));x+=g.w+6;t+=span+38}
+  let x=signature?(440-width-57)/2:10,t=keepPrefix?100:160;const first=x;
+  for(const [position,c] of [...text].entries()){if(c===' '){x+=25;t+=100;continue}const g=glyph[c];if(!g)continue;const fixed=!!prefix&&text.startsWith(prefix)&&position<prefix.length;if(keepPrefix&&fixed){x+=g.w+6;continue}const span=c===c.toUpperCase()?410:300;g.p.forEach((d,j)=>path(d,t+j*span/g.p.length,span/g.p.length,`translate(${x} 4)`,fixed));x+=g.w+6;t+=span+38}
   const underlineDelay=130,underlineDuration=650;
   x-=6;path(`M${first+8} 99 Q${first+width*.46} 87 ${x+2} 91`,t+underlineDelay,underlineDuration);drawEnd=t+underlineDelay+underlineDuration;
   if(signature){const start=t+720;path(`M${x+24} 49 l.6 -.6`,start,110);path(`M${x+44} 46 l.6 -.6`,start+130,110);path(`M${x+16} 62 C${x+24} 77 ${x+46} 76 ${x+53} 57`,start+260,460);drawEnd=Math.max(drawEnd,start+720)}
@@ -43,7 +47,7 @@ export function handwriting(svg,words,signature=false,options={}){
  }
  build();
  const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting&&!visible){elapsed=paused?drawEnd:0;previous=0;completed=false;options.onReplay?.()}visible=entry.isIntersecting},{threshold:.35});observer.observe(svg);
- function tick(now){if(destroyed)return;if(visible&&!document.hidden&&!paused){if(previous)elapsed+=Math.min(now-previous,80)*speed;if(!once&&elapsed>drawEnd+650){elapsed=0;index=(index+1)%words.length;build();completed=false}}previous=now;animations.forEach(a=>a.currentTime=elapsed);svg.style.opacity=!once&&!paused&&elapsed>drawEnd+350?Math.max(0,1-(elapsed-drawEnd-350)/300):1;if(!completed&&elapsed>=drawEnd){completed=true;options.onComplete?.()}frameId=requestAnimationFrame(tick)}
+ function tick(now){if(destroyed)return;if(visible&&!document.hidden&&!paused){if(previous)elapsed+=Math.min(now-previous,80)*speed;if(!once&&elapsed>drawEnd+650){const next=(index+1)%words.length,keep=canKeepPrefix(index,next);elapsed=0;index=next;build(keep);completed=false}}previous=now;animations.forEach(a=>a.currentTime=elapsed);if(!prefixFinished)prefixAnimations.forEach(a=>a.currentTime=elapsed);svg.style.opacity=!once&&!paused&&!canKeepPrefix(index,(index+1)%words.length)&&elapsed>drawEnd+350?Math.max(0,1-(elapsed-drawEnd-350)/300):1;if(!completed&&elapsed>=drawEnd){completed=true;options.onComplete?.()}frameId=requestAnimationFrame(tick)}
  frameId=requestAnimationFrame(tick);
- return {destroy(){destroyed=true;cancelAnimationFrame(frameId);observer.disconnect();animations.forEach(a=>a.cancel())},pause(value){paused=value;if(paused){elapsed=drawEnd}else{elapsed=0;previous=0}},replay(){elapsed=0;paused=false;previous=0;completed=false;options.onReplay?.()},get paused(){return paused}};
+ return {destroy(){destroyed=true;cancelAnimationFrame(frameId);observer.disconnect();animations.forEach(a=>a.cancel());prefixAnimations.forEach(a=>a.cancel())},pause(value){paused=value;if(paused){elapsed=drawEnd}else{elapsed=0;previous=0}},replay(){elapsed=0;paused=false;previous=0;completed=false;options.onReplay?.()},get paused(){return paused}};
 }

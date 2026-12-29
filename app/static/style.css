@@ -114,8 +114,8 @@ body{line-height:1.58}
 .project-card>a.project-open:is(:focus-visible,:hover){outline-offset:4px}
 [data-theme=dark] .project-card>a.project-open{color:#171b1d}
 .project-card>a.project-open:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0003;background:var(--ink);border-color:var(--ink)}
-[data-project="autonomous-industrial-safety-robot"] #case-evidence .story-image-link{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;background:var(--soft);border-radius:5px;overflow:hidden}
-[data-project="autonomous-industrial-safety-robot"] #case-evidence .story-media img{width:auto;height:100%;max-height:none;object-fit:contain}
+[data-project="autonomous-industrial-safety-robot"] #case-evidence .story-image-link{display:flex;align-items:center;justify-content:center;position:relative;aspect-ratio:4/3;background:var(--soft);border-radius:5px;overflow:hidden}
+[data-project="autonomous-industrial-safety-robot"] #case-evidence .story-image-link img{position:absolute;top:50%;left:50%;width:75%;height:auto;max-width:none;max-height:none;transform:translate(-50%,-50%) rotate(-90deg)}
 .story-extra-media{min-width:0}.story-extra-media .media-label{margin:9px 0 0;line-height:1.3}
 .story-beat[data-story-label="power"] .story-media,.story-beat[data-story-label="control"] .story-media,.story-beat[data-story-label="controlled-vision-test"] .story-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .story-beat[data-story-label="power"] .story-media>.story-image-link:first-child{grid-column:1;grid-row:1}

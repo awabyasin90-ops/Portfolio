@@ -1,6 +1,6 @@
 import {setupContact} from './contact.js?v=6';
 import {transitionTheme,setupAssemblyScroll} from './motion.js?v=5';
-import {handwriting} from './handwriting.js?v=6';
+import {handwriting} from './handwriting.js?v=7';
 const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const base=document.body.dataset.base||'', isStatic=document.body.dataset.static==='true',preview=location.pathname.endsWith('/preview');
 const asset=url=>url?.startsWith('/')?base+url:url;
@@ -31,7 +31,7 @@ function renderProjects(filter='All'){
  for(const p of projects){const card=el('article','project-card spotlight');if(p.image){const image=el('img');image.src=asset(p.image);image.alt=p.image_alt||p.title;image.loading='lazy';card.append(image)}card.append(el('span','eyebrow',p.status||'PROJECT'),el('h3','',p.title),el('p','',p.card_line||p.summary||''),tags(p.tags));card.append(link('View full project',projectUrl(p.id),'button project-open'));grid.append(card)}
  if(all.length&&!projects.length)grid.append(el('p','empty-course','No projects match this filter.'));
 }
-function renderCourses(status='Completed'){
+function renderCourses(status='Current'){
  $$('#course-tabs button').forEach(b=>{$('span',b).textContent=site.courses.filter(c=>c.status===b.dataset.course&&c.visible!==false).length;b.setAttribute('aria-selected',b.dataset.course===status);b.tabIndex=b.dataset.course===status?0:-1});
  const list=$('#course-list');list.replaceChildren();const courses=site.courses.filter(c=>c.status===status&&c.visible!==false);
  if(!courses.length){list.append(el('p','empty-course',`No ${status.toLowerCase()} courses listed yet. This space will grow with my learning.`));return}
@@ -99,7 +99,7 @@ async function renderProject(id){
   const placement=source.querySelector('#placement'),motion=source.querySelector('#motion');if(!placement||!motion)throw Error('The robot showcase is incomplete.');mount.append(document.importNode(placement,true));
   appendBeats(story.slice(firstBreak,firstBreak+1),firstBreak);
   const motionSection=el('section','case-section graduation-case motion-case');motionSection.id='case-motion';motionSection.append(el('p','eyebrow','05 / MECANUM DRIVE · INTERACTIVE STUDY'),el('h2','','Move the whole robot in every direction.'),el('p','','Scroll through paired movements and watch the assembled robot, wheel commands and path change together. The sloped bumper points forward.'));const motionMount=el('div','graduation-explorer');motionMount.append(document.importNode(motion,true));motionSection.append(motionMount);article.append(motionSection);
-  await import('./graduation/robot-3d.js?v=4');await import('./graduation/explorer-ui.js?v=5');
+  await import('./graduation/robot-3d.js?v=4');await import('./graduation/explorer-ui.js?v=6');
  }
  if(p.enable_demo){const section=el('section','case-section');section.append(el('h2','','Try the motion'),el('p','','Illustrative differential-drive model. Ideal motion, no slip or collision physics; this is not measured project performance.'));const mount=el('div');section.append(mount);article.append(section);const {driveDemo}=await import('./experiments.js');driveDemo(mount)}
  appendBeats(story.slice(p.explorer?firstBreak+1:firstBreak),p.explorer?firstBreak+1:firstBreak);
@@ -115,6 +115,6 @@ try{
  renderHome();
  if(preview){const banner=el('div','preview-banner','Private draft preview — changes are not public until published.');document.body.prepend(banner)}
  const projectId=new URLSearchParams(location.search).get('project')||location.pathname.match(/\/projects\/([^/]+)/)?.[1];if(projectId)await renderProject(decodeURIComponent(projectId));
- $$('.handwriting:not(.submission-writing)').forEach(svg=>handwriting(svg,(svg.dataset.words||'').split('|'),svg.hasAttribute('data-signature')));
+ $$('.handwriting:not(.submission-writing)').forEach(svg=>handwriting(svg,(svg.dataset.words||'').split('|'),svg.hasAttribute('data-signature'),{persistentPrefix:svg.dataset.persistentPrefix||''}));
  observe();if(location.hash){requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}))}
 }catch(e){$('#site-status').textContent=e.message;observe()}

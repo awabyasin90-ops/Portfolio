@@ -13,8 +13,9 @@
     "portrait": "/static/awab-yasin.webp",
     "hero_video": "",
     "titles": [
-      "Design",
+      "Designer",
       "Developer",
+      "Development",
       "Innovation"
     ],
     "formspree_id": "xpprbarq",
@@ -93,8 +94,8 @@
           "title": "A robot built in layers",
           "caption": "From separate motors, frame, wheels and electronics to a complete assembly.",
           "image": "/static/graduation/evidence/complete-parts-layout.webp",
-          "alt": "Complete original photograph of the full parts table, including frame, motors, wheels, wiring and laptop",
-          "credit": "Complete original parts table · open full size for inspection"
+          "alt": "Complete original parts-table photograph shown horizontally, including frame, motors, wheels, wiring and laptop",
+          "credit": "Complete original parts table · horizontal view · open full size for inspection"
         },
         {
           "label": "POWER",
@@ -189,9 +190,9 @@
           "label": "ALERT FLOW",
           "title": "Detection reaches the operator",
           "caption": "A fire detection on screen triggers the live Telegram message shown beside it.",
-          "video": "/static/graduation/evidence/fire-alert-screen-message.mp4",
+          "video": "/static/graduation/evidence/fire-alert-screen-message-v2.mp4",
           "alt": "Recorded fire-detection test and Telegram bot alert",
-          "credit": "Original screen recording · 00:04–00:33 · idle state, fire detection and repeated live Telegram alerts"
+          "credit": "Original screen recording · 00:04–00:27 · pre-fire state, fire detection and live Telegram alerts"
         }
       ],
       "fabrication": {
@@ -315,19 +316,28 @@
   ],
   "courses": [
     {
+      "id": "introduction-to-self-driving-cars",
+      "title": "Introduction to Self-Driving Cars",
+      "provider": "University of Toronto · offered by Syrian Youth Assembly",
+      "date": "In progress",
+      "status": "Current",
+      "url": "https://www.coursera.org/organizations/syrianyouthassembly/learn/intro-self-driving-cars"
+    },
+    {
+      "id": "self-driving-car-specialization",
+      "title": "Self-Driving Car Specialization Course",
+      "provider": "Packt · Coursera",
+      "date": "Feb 2026",
+      "status": "Completed",
+      "url": "https://coursera.org/verify/ESWWXAYP9EWJ"
+    },
+    {
       "id": "intro-ai-engineering",
       "title": "Intro to AI Engineering",
       "provider": "Scrimba · Coursera",
       "date": "Oct 2025",
       "status": "Completed",
       "url": "https://coursera.org/verify/APSDARYOTXYP"
-    },
-    {
-      "id": "self-driving-car-specialization",
-      "title": "Self-Driving Car Specialization Course",
-      "provider": "Packt",
-      "date": "Feb 2026",
-      "status": "Completed"
     }
   ],
   "settings": {

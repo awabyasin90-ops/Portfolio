@@ -22,6 +22,25 @@ test('slower handwriting loops automatically, while Submitted plays only once',(
  const submitted=canvas(),control=handwriting(submitted,['Submitted'],false,{once:true});observer([{isIntersecting:true}]);advance(16000);assert.equal(submitted.builds,1);assert.equal(submitted.style.opacity,1);control.destroy();
 });
 
+test('role handwriting keeps De across three words, then clears it for Innovation',()=>{
+ let frame,observer,time=0,removed=0;
+ globalThis.requestAnimationFrame=cb=>{frame=cb;return 1};globalThis.cancelAnimationFrame=()=>{};
+ globalThis.IntersectionObserver=class{constructor(cb){observer=cb}observe(){}disconnect(){}};
+ const nodes=[];
+ globalThis.document={hidden:false,createElementNS:()=>({style:{},setAttribute(){},remove(){removed++;nodes.splice(nodes.indexOf(this),1)},animate(){return {pause(){},cancel(){}}}})};
+ const svg={style:{},rebuilds:0,append(node){nodes.push(node)},replaceChildren(){nodes.length=0;this.rebuilds++}};
+ const control=handwriting(svg,['Designer','Developer','Development','Innovation'],false,{persistentPrefix:'De'});
+ const shared=nodes.slice(0,3);
+ observer([{isIntersecting:true}]);
+ for(let i=0;removed===0&&i<1000;i++)frame(time+=16);
+ assert.ok(removed>0,'word transitions replace the suffix');
+ assert.ok(shared.every(node=>nodes.includes(node)),'the original De paths stay mounted');
+ for(let i=0;nodes.includes(shared[0])&&i<2000;i++)frame(time+=16);
+ assert.ok(shared.every(node=>!nodes.includes(node)),'Innovation starts a fresh word');
+ assert.equal(svg.rebuilds,2);
+ control.destroy();
+});
+
 test('Submitted uses the normal cadence and draws the smile afterward on each entry',()=>{
  let frame,observer,time=0,complete=0,replay=0;
  globalThis.requestAnimationFrame=cb=>{frame=cb;return 1};globalThis.cancelAnimationFrame=()=>{};

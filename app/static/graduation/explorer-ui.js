@@ -164,9 +164,9 @@ function renderInset(blend){
  <path d="${pathB}" fill="none" stroke="#f4f2ee" stroke-width="2.8" stroke-dasharray="5 5" marker-end="url(#path-head)" opacity="${blend.toFixed(2)}"/>
  ${arrows}</svg>`;
  const labels=['FL · front left','FR · front right','RR · rear right','RL · rear left'];
- const bars=current.map((v,j)=>`<span>${labels[j]}<b>${v>0?'+':''}${Math.round(v*100)}%</b><i style="width:${Math.max(0,Math.abs(v)*100)}%"></i></span>`).join('');
+ const bars=[0,1,3,2].map(j=>{const v=current[j];return `<span>${labels[j]}<b>${v>0?'+':''}${Math.round(v*100)}%</b><i style="width:${Math.max(0,Math.abs(v)*100)}%"></i></span>`}).join('');
  document.getElementById('motion-inset').innerHTML=svg+`<div><strong>${modes[index].name}</strong><div class="speed-grid">${bars}</div><small>Orange = wheel command direction. White dashes = illustrative body path. Values are command percentages, not measured RPM.</small></div>`;
- document.getElementById('velocity').textContent=`FL ${Math.round(current[0]*100)}% · FR ${Math.round(current[1]*100)}% · RR ${Math.round(current[2]*100)}% · RL ${Math.round(current[3]*100)}%`;
+ document.getElementById('velocity').textContent=`FL ${Math.round(current[0]*100)}% · FR ${Math.round(current[1]*100)}% · RL ${Math.round(current[3]*100)}% · RR ${Math.round(current[2]*100)}%`;
 }
 function updateUi(now){
  const t=Math.max(0,Math.min(1,(now-transitionAt)/780)),blend=t*t*(3-2*t);
