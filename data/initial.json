@@ -30,7 +30,10 @@
       "items": [
         "ROS 2",
         "Robotics",
-        "Hardware–software integration"
+        "System Architecture",
+        "SLAM",
+        "Sensor Fusion",
+        "Linux"
       ]
     },
     {
@@ -40,7 +43,10 @@
       "items": [
         "Autonomous vehicles",
         "ADAS",
-        "Computer vision"
+        "Computer vision",
+        "LiDAR",
+        "Sensor calibration",
+        "Troubleshooting"
       ]
     },
     {
@@ -49,7 +55,11 @@
       "description": "Turning ideas into working systems.",
       "items": [
         "C++",
-        "Python"
+        "Python",
+        "Embedded Linux",
+        "Ubuntu",
+        "Raspberry Pi",
+        "Technical documentation"
       ]
     }
   ],
@@ -90,15 +100,10 @@
           "label": "POWER",
           "title": "Power stays low",
           "caption": "Four cells and their support sit inside the lower motor frame, with converters and protection boards close to the drive system.",
-          "image": "/static/graduation/evidence/power-bay.webp",
-          "alt": "Open lower chassis with batteries, motors, converters and wiring",
-          "credit": "Original build photograph · lower chassis",
+          "image": "/static/graduation/evidence/power-chassis.webp",
+          "alt": "Top-down original photo of the lower four-motor chassis with batteries, protection and converters",
+          "credit": "Original build photograph · lower chassis power hardware",
           "additional_images": [
-            {
-              "image": "/static/graduation/evidence/power-chassis.webp",
-              "alt": "Top-down original photo of the lower four-motor chassis with batteries, protection and converters",
-              "caption": "Power hardware · original chassis photo"
-            },
             {
               "image": "/static/graduation/evidence/power-distribution.webp",
               "alt": "Author-supplied power distribution wiring diagram showing four cells, battery protection, switch and regulated branches",
@@ -144,7 +149,7 @@
           "label": "MAPPING",
           "title": "Watch the map take shape",
           "caption": "LiDAR returns build an occupancy map during the recorded development session.",
-          "video": "/static/graduation/evidence/mapping-session.mp4",
+          "video": "/static/graduation/evidence/mapping-session-4x.mp4",
           "poster": "/static/graduation/evidence/map-foxglove.webp",
           "alt": "Accelerated original screen recording of an indoor map forming from LiDAR returns",
           "credit": "Original mapping session · first 01:10 · 4× playback"
@@ -153,9 +158,9 @@
           "label": "NAV2",
           "title": "Then follow a navigation goal",
           "caption": "A planned route and navigation goal in the mapped workspace.",
-          "video": "/static/graduation/evidence/nav2-session.mp4",
+          "video": "/static/graduation/evidence/nav2-session-4x.mp4",
           "alt": "Original Foxglove recording showing Nav2 executing a navigation goal on the map",
-          "credit": "Original Nav2 development recording · first 01:27"
+          "credit": "Original Nav2 development recording · first 01:27 · 4× playback"
         },
         {
           "label": "MODEL DEVELOPMENT",
@@ -186,7 +191,7 @@
           "caption": "A fire detection on screen triggers the live Telegram message shown beside it.",
           "video": "/static/graduation/evidence/fire-alert-screen-message.mp4",
           "alt": "Recorded fire-detection test and Telegram bot alert",
-          "credit": "Original screen recording · 00:04–00:29 · fire detection and live Telegram message"
+          "credit": "Original screen recording · 00:04–00:33 · idle state, fire detection and repeated live Telegram alerts"
         }
       ],
       "fabrication": {
@@ -255,7 +260,7 @@
         {
           "label": "SYSTEMS DESIGN",
           "title": "Start with the whole system",
-          "caption": "The team report traces camera and LiDAR inputs through perception, mission, navigation and motor control.",
+          "caption": "The team report traces camera and LiDAR inputs through perception, mission, navigation and motor control. The second diagram maps the ROS 2 interfaces between those parts.",
           "image": "/static/tekno/evidence/architecture-source.webp",
           "alt": "TeknoSudan software architecture diagram",
           "credit": "Team design diagram · proposed architecture",
@@ -263,15 +268,14 @@
             "Sensor inputs and perception",
             "Mission and safety handoffs",
             "Controller bridge"
+          ],
+          "additional_images": [
+            {
+              "image": "/static/tekno/evidence/ros-interfaces.webp",
+              "alt": "TeknoSudan ROS 2 node and message interface map",
+              "caption": "ROS 2 interfaces · proposed message paths"
+            }
           ]
-        },
-        {
-          "label": "ROS 2 INTERFACES",
-          "title": "Define the handoffs",
-          "caption": "ROS 2 package boundaries and message paths make each handoff explicit.",
-          "image": "/static/tekno/evidence/ros-interfaces.webp",
-          "alt": "TeknoSudan ROS 2 node and message interface map",
-          "credit": "Team design diagram · proposed interfaces"
         },
         {
           "label": "GAZEBO COURSE",
@@ -309,7 +313,23 @@
       ]
     }
   ],
-  "courses": [],
+  "courses": [
+    {
+      "id": "intro-ai-engineering",
+      "title": "Intro to AI Engineering",
+      "provider": "Scrimba · Coursera",
+      "date": "Oct 2025",
+      "status": "Completed",
+      "url": "https://coursera.org/verify/APSDARYOTXYP"
+    },
+    {
+      "id": "self-driving-car-specialization",
+      "title": "Self-Driving Car Specialization Course",
+      "provider": "Packt",
+      "date": "Feb 2026",
+      "status": "Completed"
+    }
+  ],
   "settings": {
     "show_courses": true,
     "show_skills": true,

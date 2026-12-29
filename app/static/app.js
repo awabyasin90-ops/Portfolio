@@ -31,7 +31,7 @@ function renderProjects(filter='All'){
  for(const p of projects){const card=el('article','project-card spotlight');if(p.image){const image=el('img');image.src=asset(p.image);image.alt=p.image_alt||p.title;image.loading='lazy';card.append(image)}card.append(el('span','eyebrow',p.status||'PROJECT'),el('h3','',p.title),el('p','',p.card_line||p.summary||''),tags(p.tags));card.append(link('View full project',projectUrl(p.id),'button project-open'));grid.append(card)}
  if(all.length&&!projects.length)grid.append(el('p','empty-course','No projects match this filter.'));
 }
-function renderCourses(status='Current'){
+function renderCourses(status='Completed'){
  $$('#course-tabs button').forEach(b=>{$('span',b).textContent=site.courses.filter(c=>c.status===b.dataset.course&&c.visible!==false).length;b.setAttribute('aria-selected',b.dataset.course===status);b.tabIndex=b.dataset.course===status?0:-1});
  const list=$('#course-list');list.replaceChildren();const courses=site.courses.filter(c=>c.status===status&&c.visible!==false);
  if(!courses.length){list.append(el('p','empty-course',`No ${status.toLowerCase()} courses listed yet. This space will grow with my learning.`));return}
