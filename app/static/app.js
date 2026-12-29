@@ -1,6 +1,6 @@
 import {setupContact} from './contact.js?v=6';
 import {transitionTheme,setupAssemblyScroll} from './motion.js?v=5';
-import {handwriting} from './handwriting.js?v=5';
+import {handwriting} from './handwriting.js?v=6';
 const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const base=document.body.dataset.base||'', isStatic=document.body.dataset.static==='true',preview=location.pathname.endsWith('/preview');
 const asset=url=>url?.startsWith('/')?base+url:url;
@@ -28,7 +28,7 @@ if(matchMedia('(pointer:fine)').matches&&!reduced){document.addEventListener('po
 function tags(items){const list=el('div','small-tags');for(const t of items||[])list.append(el('span','',t));return list}
 function renderProjects(filter='All'){
  const grid=$('#project-grid');grid.replaceChildren();const all=site.projects.filter(p=>p.visible!==false),projects=all.filter(p=>filter==='All'||p.tags?.includes(filter));$('.empty-project').hidden=all.length>0;
- for(const p of projects){const card=el('article','project-card spotlight');if(p.image){const image=el('img');image.src=asset(p.image);image.alt=p.image_alt||p.title;image.loading='lazy';card.append(image)}card.append(el('span','eyebrow',p.status||'PROJECT'),el('h3','',p.title),el('p','',p.card_line||p.summary||''),tags(p.tags));card.append(link('See the evidence',projectUrl(p.id),'button'));grid.append(card)}
+ for(const p of projects){const card=el('article','project-card spotlight');if(p.image){const image=el('img');image.src=asset(p.image);image.alt=p.image_alt||p.title;image.loading='lazy';card.append(image)}card.append(el('span','eyebrow',p.status||'PROJECT'),el('h3','',p.title),el('p','',p.card_line||p.summary||''),tags(p.tags));card.append(link('View full project →',projectUrl(p.id),'button project-open'));grid.append(card)}
  if(all.length&&!projects.length)grid.append(el('p','empty-course','No projects match this filter.'));
 }
 function renderCourses(status='Current'){
@@ -76,6 +76,7 @@ async function renderProject(id){
   if(beat.video){if(beat.video_label)figure.append(el('p','media-label',beat.video_label));const video=el('video');video.src=asset(beat.video);video.controls=true;video.playsInline=true;video.preload='metadata';if(beat.poster)video.poster=asset(beat.poster);video.setAttribute('aria-label',beat.video_alt||beat.alt||beat.title);figure.append(video)}
   if(beat.second_video){figure.append(el('p','media-label',beat.second_video_label||'Second recording'));const video=el('video');video.src=asset(beat.second_video);video.controls=true;video.playsInline=true;video.preload='metadata';video.setAttribute('aria-label',beat.second_video_alt||beat.title);figure.append(video)}
   if(beat.secondary_image){const open=link('',asset(beat.secondary_image),'story-image-link secondary-image'),img=el('img');open.target='_blank';open.rel='noreferrer';img.src=asset(beat.secondary_image);img.alt=beat.secondary_alt||beat.title;img.loading='lazy';open.append(img);figure.append(open)}
+  for(const media of beat.additional_images||[]){const item=el('div','story-extra-media'),open=link('',asset(media.image),'story-image-link'),img=el('img');open.target='_blank';open.rel='noreferrer';open.setAttribute('aria-label',`Open full-size image: ${media.alt||media.caption}`);img.src=asset(media.image);img.alt=media.alt||media.caption;img.loading='lazy';open.append(img);item.append(open,el('p','media-label',media.caption||''));figure.append(item)}
   if(beat.credit)figure.append(el('figcaption','',beat.credit+(beat.image?' · Open full size ↗':'')));section.append(figure,copy);article.append(section)
  }}
  function renderFabrication(fabrication){
@@ -84,7 +85,11 @@ async function renderProject(id){
   const process=el('div','fabrication-process');for(const item of fabrication.process){const figure=el('figure','fabrication-process-item'),img=el('img');img.src=asset(item.image);img.alt=item.alt;img.loading='lazy';figure.append(img,el('figcaption','',item.caption));process.append(figure)}section.append(process);
   if(fabrication.settings)section.append(el('p','fabrication-settings',fabrication.settings));if(fabrication.note)section.append(el('p','fabrication-note',fabrication.note));article.append(section)
  }
- const firstBreak=p.explorer?4:p.system_showcase?2:story.length;
+ const firstBreak=p.explorer?4:story.length;
+ if(p.system_showcase){const section=el('section','case-section system-case');section.id='case-explorer';section.append(el('p','eyebrow','INTERACTIVE DESIGN STUDY'),el('h2','','From sensing to a safe command.'));const mount=el('div','tekno-showcase');section.append(mount);article.append(section);
+  if(!document.getElementById('tekno-showcase-style')){const css=el('link');css.id='tekno-showcase-style';css.rel='stylesheet';css.href=asset('/static/tekno/embedded.css?v=2');document.head.append(css)}
+  const {mountTeknoShowcase}=await import('./tekno/explorer.js?v=2');mountTeknoShowcase(mount);
+ }
  if(p.fabrication){appendBeats(story.slice(0,1),0);renderFabrication(p.fabrication);appendBeats(story.slice(1,firstBreak),1)}else appendBeats(story.slice(0,firstBreak),0);
  if(p.model){const section=el('section','case-section');section.append(el('h2','','Explore the assembly'));const mount=el('div','model-mount');section.append(mount);article.append(section);const {modelViewer}=await import('./experiments.js');modelViewer(mount,asset(p.model))}
  if(p.explorer){const section=el('section','case-section graduation-case');section.id='case-explorer';section.append(el('p','eyebrow','INTERACTIVE ASSEMBLY'),el('h2','','Every part has a place.'),el('p','','Select each component to compare its 3D position with the real build. The sloped bumper is the front.'));const mount=el('div','graduation-explorer');section.append(mount);article.append(section);
@@ -95,10 +100,6 @@ async function renderProject(id){
   appendBeats(story.slice(firstBreak,firstBreak+1),firstBreak);
   const motionSection=el('section','case-section graduation-case motion-case');motionSection.id='case-motion';motionSection.append(el('p','eyebrow','05 / MECANUM DRIVE · INTERACTIVE STUDY'),el('h2','','Move the whole robot in every direction.'),el('p','','Scroll through paired movements and watch the assembled robot, wheel commands and path change together. The sloped bumper points forward.'));const motionMount=el('div','graduation-explorer');motionMount.append(document.importNode(motion,true));motionSection.append(motionMount);article.append(motionSection);
   await import('./graduation/robot-3d.js?v=4');await import('./graduation/explorer-ui.js?v=5');
- }
- if(p.system_showcase){const section=el('section','case-section system-case');section.id='case-explorer';section.append(el('p','eyebrow','INTERACTIVE DESIGN STUDY'),el('h2','','From sensing to a safe command.'));const mount=el('div','tekno-showcase');section.append(mount);article.append(section);
-  if(!document.getElementById('tekno-showcase-style')){const css=el('link');css.id='tekno-showcase-style';css.rel='stylesheet';css.href=asset('/static/tekno/embedded.css');document.head.append(css)}
-  const {mountTeknoShowcase}=await import('./tekno/explorer.js');mountTeknoShowcase(mount);
  }
  if(p.enable_demo){const section=el('section','case-section');section.append(el('h2','','Try the motion'),el('p','','Illustrative differential-drive model. Ideal motion, no slip or collision physics; this is not measured project performance.'));const mount=el('div');section.append(mount);article.append(section);const {driveDemo}=await import('./experiments.js');driveDemo(mount)}
  appendBeats(story.slice(p.explorer?firstBreak+1:firstBreak),p.explorer?firstBreak+1:firstBreak);

@@ -18,7 +18,7 @@ test('slower handwriting loops automatically, while Submitted plays only once',(
  const durations=[];globalThis.document={hidden:false,createElementNS:()=>({style:{},setAttribute(){},animate(_,options){durations.push(options.duration);return {pause(){},cancel(){}}}})};
  const canvas=()=>({style:{},builds:0,append(){},replaceChildren(){this.builds++}});
  const advance=ms=>{for(let i=0;i<ms;i+=16)frame(time+=16)};
- const role=canvas();handwriting(role,['Design','Developer']);observer([{isIntersecting:true}]);advance(4000);assert.equal(role.builds,1);advance(3300);assert.equal(role.builds,2);assert.ok(durations.includes(300));assert.ok(durations.includes(650));
+ const role=canvas();handwriting(role,['Design','Developer']);observer([{isIntersecting:true}]);advance(3200);assert.equal(role.builds,1);advance(800);assert.equal(role.builds,2);assert.ok(durations.includes(300));assert.ok(durations.includes(650));
  const submitted=canvas(),control=handwriting(submitted,['Submitted'],false,{once:true});observer([{isIntersecting:true}]);advance(16000);assert.equal(submitted.builds,1);assert.equal(submitted.style.opacity,1);control.destroy();
 });
 

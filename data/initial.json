@@ -82,11 +82,9 @@
           "label": "THE PHYSICAL BUILD",
           "title": "A robot built in layers",
           "caption": "From separate motors, frame, wheels and electronics to a complete assembly.",
-          "image": "/static/graduation/evidence/parts-layout-wide.webp",
-          "alt": "Original photograph of the robot parts laid out before assembly",
-          "credit": "Original parts layout · second photograph opens the complete inventory",
-          "secondary_image": "/static/graduation/evidence/complete-parts-layout.webp",
-          "secondary_alt": "Complete top-down parts layout supplied by the project author, including all four wheels, wiring, boards and frame"
+          "image": "/static/graduation/evidence/complete-parts-layout.webp",
+          "alt": "Complete original photograph of the full parts table, including frame, motors, wheels, wiring and laptop",
+          "credit": "Complete original parts table · open full size for inspection"
         },
         {
           "label": "POWER",
@@ -94,7 +92,19 @@
           "caption": "Four cells and their support sit inside the lower motor frame, with converters and protection boards close to the drive system.",
           "image": "/static/graduation/evidence/power-bay.webp",
           "alt": "Open lower chassis with batteries, motors, converters and wiring",
-          "credit": "Original build photograph · lower chassis"
+          "credit": "Original build photograph · lower chassis",
+          "additional_images": [
+            {
+              "image": "/static/graduation/evidence/power-chassis.webp",
+              "alt": "Top-down original photo of the lower four-motor chassis with batteries, protection and converters",
+              "caption": "Power hardware · original chassis photo"
+            },
+            {
+              "image": "/static/graduation/evidence/power-distribution.webp",
+              "alt": "Author-supplied power distribution wiring diagram showing four cells, battery protection, switch and regulated branches",
+              "caption": "Power distribution · author wiring diagram"
+            }
+          ]
         },
         {
           "label": "CONTROL",
@@ -102,7 +112,14 @@
           "caption": "The Arduino Mega and motor shield are mounted on the upper structural deck to drive the four motor channels.",
           "image": "/static/graduation/evidence/controller.webp",
           "alt": "Top view of installed Arduino Mega, motor shield and wiring",
-          "credit": "Original build photograph · controller layer"
+          "credit": "Original build photograph · controller layer",
+          "additional_images": [
+            {
+              "image": "/static/graduation/evidence/control-wiring.webp",
+              "alt": "Author-supplied Arduino Mega, motor shield and four wheel encoder wiring diagram",
+              "caption": "Motor control · author wiring diagram"
+            }
+          ]
         },
         {
           "label": "COMPUTE LAYER",
@@ -130,7 +147,7 @@
           "video": "/static/graduation/evidence/mapping-session.mp4",
           "poster": "/static/graduation/evidence/map-foxglove.webp",
           "alt": "Accelerated original screen recording of an indoor map forming from LiDAR returns",
-          "credit": "Original mapping session · 4× playback"
+          "credit": "Original mapping session · first 01:10 · 4× playback"
         },
         {
           "label": "NAV2",
@@ -138,7 +155,7 @@
           "caption": "A planned route and navigation goal in the mapped workspace.",
           "video": "/static/graduation/evidence/nav2-session.mp4",
           "alt": "Original Foxglove recording showing Nav2 executing a navigation goal on the map",
-          "credit": "Original Nav2 development recording"
+          "credit": "Original Nav2 development recording · first 01:27"
         },
         {
           "label": "MODEL DEVELOPMENT",
@@ -166,10 +183,10 @@
         {
           "label": "ALERT FLOW",
           "title": "Detection reaches the operator",
-          "caption": "A controlled fire test, followed by the Telegram alert.",
-          "video": "/static/graduation/evidence/fire-alert-4-33.mp4",
+          "caption": "A fire detection on screen triggers the live Telegram message shown beside it.",
+          "video": "/static/graduation/evidence/fire-alert-live.mp4",
           "alt": "Recorded fire-detection test and Telegram bot alert",
-          "credit": "Original alert recording · 00:04–00:33"
+          "credit": "Original screen recording · fire detection and live Telegram message"
         }
       ],
       "fabrication": {
@@ -181,14 +198,9 @@
             "caption": "Upper shell · support layout"
           },
           {
-            "image": "/static/graduation/evidence/fabrication/roof-supports.webp",
-            "alt": "Creality Print roof part support preview",
-            "caption": "Roof part · print preparation"
-          },
-          {
-            "image": "/static/graduation/evidence/fabrication/side-shell-supports.webp",
-            "alt": "Creality Print side shell support preview",
-            "caption": "Side shell · support layout"
+            "image": "/static/graduation/evidence/fabrication/sloped-front-supports.webp",
+            "alt": "Creality Print support preview of the separate sloped front panel",
+            "caption": "Sloped front · support preview"
           },
           {
             "image": "/static/graduation/evidence/fabrication/lower-frame-supports.webp",
@@ -251,9 +263,7 @@
             "Sensor inputs and perception",
             "Mission and safety handoffs",
             "Controller bridge"
-          ],
-          "secondary_image": "/static/tekno/software-study.gif",
-          "secondary_alt": "Slow five-stage animated TeknoSudan software architecture illustration"
+          ]
         },
         {
           "label": "ROS 2 INTERFACES",
@@ -283,19 +293,18 @@
         },
         {
           "label": "CONTROLLED VISION TEST",
-          "title": "Recognize a target and speed sign",
-          "caption": "A recorded camera test detects the course target and speed-limit sign on a handheld screen. It shows inference on controlled inputs, not a live competition run.",
-          "video": "/static/tekno/evidence/target-detection.mp4",
-          "alt": "Controlled TeknoSudan camera test detecting a target and speed-limit sign",
-          "credit": "Original controlled vision-test recording"
-        },
-        {
-          "label": "SIGN AND TARGET TESTS",
-          "title": "Inspect the detections",
-          "caption": "Report captures show traffic-sign and target detections in controlled tests.",
-          "image": "/static/tekno/evidence/report-detections.webp",
-          "alt": "Team report screenshots showing traffic sign and target detections",
-          "credit": "Original team report · controlled vision tests"
+          "title": "Inspect the sign and target detections",
+          "caption": "Focused stills from the original controlled recording make the speed-sign and target detections easier to inspect. They do not represent a field run.",
+          "alt": "Original controlled recording still: speed-limit sign detected on a handheld screen",
+          "credit": "Original controlled vision recording · selected still frames",
+          "image": "/static/tekno/evidence/sign-detections.webp",
+          "additional_images": [
+            {
+              "image": "/static/tekno/evidence/target-detections.webp",
+              "alt": "Original controlled recording still: target detected on a handheld screen",
+              "caption": "Target detection · selected recording still"
+            }
+          ]
         }
       ]
     }

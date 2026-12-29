@@ -43,7 +43,7 @@ export function handwriting(svg,words,signature=false,options={}){
  }
  build();
  const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting&&!visible){elapsed=paused?drawEnd:0;previous=0;completed=false;options.onReplay?.()}visible=entry.isIntersecting},{threshold:.35});observer.observe(svg);
- function tick(now){if(destroyed)return;if(visible&&!document.hidden&&!paused){if(previous)elapsed+=Math.min(now-previous,80)*speed;if(!once&&elapsed>7100){elapsed=0;index=(index+1)%words.length;build()}}previous=now;animations.forEach(a=>a.currentTime=elapsed);svg.style.opacity=!once&&!paused&&elapsed>6500?Math.max(0,1-(elapsed-6500)/300):1;if(!completed&&elapsed>=drawEnd){completed=true;options.onComplete?.()}frameId=requestAnimationFrame(tick)}
+ function tick(now){if(destroyed)return;if(visible&&!document.hidden&&!paused){if(previous)elapsed+=Math.min(now-previous,80)*speed;if(!once&&elapsed>drawEnd+650){elapsed=0;index=(index+1)%words.length;build();completed=false}}previous=now;animations.forEach(a=>a.currentTime=elapsed);svg.style.opacity=!once&&!paused&&elapsed>drawEnd+350?Math.max(0,1-(elapsed-drawEnd-350)/300):1;if(!completed&&elapsed>=drawEnd){completed=true;options.onComplete?.()}frameId=requestAnimationFrame(tick)}
  frameId=requestAnimationFrame(tick);
  return {destroy(){destroyed=true;cancelAnimationFrame(frameId);observer.disconnect();animations.forEach(a=>a.cancel())},pause(value){paused=value;if(paused){elapsed=drawEnd}else{elapsed=0;previous=0}},replay(){elapsed=0;paused=false;previous=0;completed=false;options.onReplay?.()},get paused(){return paused}};
 }

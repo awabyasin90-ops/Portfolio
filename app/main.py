@@ -196,6 +196,7 @@ def validate_content(content):
                 if not isinstance(item,dict):raise HTTPException(422,'Media and notes must contain text fields.')
                 for key,value in item.items():
                     if field=='story' and key=='points' and isinstance(value,list) and len(value)<=8 and all(isinstance(point,str) for point in value):continue
+                    if field=='story' and key=='additional_images' and isinstance(value,list) and len(value)<=4 and all(isinstance(media,dict) and set(media)<= {'image','alt','caption'} and isinstance(media.get('image'),str) and all(isinstance(text,str) for text in media.values()) for media in value):continue
                     if not isinstance(value,str):raise HTTPException(422,'Media and notes must contain text fields.')
     def walk(obj):
         if isinstance(obj,dict):
