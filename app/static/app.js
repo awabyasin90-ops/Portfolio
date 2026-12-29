@@ -38,7 +38,7 @@ function renderCourses(status='Current'){
  for(const c of courses){
   const row=el('article','course-row featured-course'),body=el('div','featured-course-copy');
   if(c.image){
-   const image=el('img','featured-course-image');image.src=asset(c.image);image.alt=c.image_alt||`${c.title} course progress`;image.loading='lazy';row.append(image);
+   const visual=el('div','featured-course-visual'),image=el('img','featured-course-image');image.src=asset(c.image);image.alt=c.image_alt||`${c.title} course progress`;image.loading='lazy';visual.append(image);row.append(visual);
   }
   body.append(el('p','featured-course-kicker',`${status.toUpperCase()} COURSE`));
   body.append(el('h3','',c.title),el('p','',[c.provider,c.date].filter(Boolean).join(' · ')));
