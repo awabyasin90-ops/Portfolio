@@ -28,7 +28,7 @@ if(matchMedia('(pointer:fine)').matches&&!reduced){document.addEventListener('po
 function tags(items){const list=el('div','small-tags');for(const t of items||[])list.append(el('span','',t));return list}
 function renderProjects(filter='All'){
  const grid=$('#project-grid');grid.replaceChildren();const all=site.projects.filter(p=>p.visible!==false),projects=all.filter(p=>filter==='All'||p.tags?.includes(filter));$('.empty-project').hidden=all.length>0;
- for(const p of projects){const card=el('article','project-card spotlight');if(p.image){const image=el('img');image.src=asset(p.image);image.alt=p.image_alt||p.title;image.loading='lazy';card.append(image)}card.append(el('span','eyebrow',p.status||'PROJECT'),el('h3','',p.title),el('p','',p.card_line||p.summary||''),tags(p.tags));card.append(link('View full project →',projectUrl(p.id),'button project-open'));grid.append(card)}
+ for(const p of projects){const card=el('article','project-card spotlight');if(p.image){const image=el('img');image.src=asset(p.image);image.alt=p.image_alt||p.title;image.loading='lazy';card.append(image)}card.append(el('span','eyebrow',p.status||'PROJECT'),el('h3','',p.title),el('p','',p.card_line||p.summary||''),tags(p.tags));card.append(link('View full project',projectUrl(p.id),'button project-open'));grid.append(card)}
  if(all.length&&!projects.length)grid.append(el('p','empty-course','No projects match this filter.'));
 }
 function renderCourses(status='Current'){
