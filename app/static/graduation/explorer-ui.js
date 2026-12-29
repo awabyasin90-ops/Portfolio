@@ -72,7 +72,6 @@ function selectPart(i){
  document.getElementById('photo-note').textContent=p.note;
  document.getElementById('part-name').textContent=p.label;
  document.getElementById('part-description').textContent=p.description;
- document.getElementById('mesh-note').textContent=p.source;
  window.selectedRobotPart=p.id;
  window.dispatchEvent(new CustomEvent('robot-part',{detail:{id:p.id}}));
  const view=['battery-support','batteries','bms','boost','buck','charger','voltage','switch','motors'].includes(p.id)?'underside':

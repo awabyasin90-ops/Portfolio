@@ -266,3 +266,8 @@ mark{background-size:0 48%;background-position:0 92%}
 .case-poster-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;font-size:12px;letter-spacing:.035em;color:var(--muted)}
 .case-poster-caption strong{font-weight:650;color:var(--ink)}
 @media(max-width:560px){.case-hero-gallery{grid-template-columns:1fr}.case-poster-media{max-width:520px}}
+
+/* Introduce the mecanum study before its source photo and recording. */
+.story-beat[data-story-label="mecanum-drive"],.story-beat[data-story-label="mecanum-drive"]:nth-of-type(even){grid-template-columns:minmax(0,1fr);align-items:start;gap:28px}
+.story-beat[data-story-label="mecanum-drive"] .story-copy,.story-beat[data-story-label="mecanum-drive"]:nth-of-type(even) .story-copy{grid-column:1;grid-row:1}
+.story-beat[data-story-label="mecanum-drive"] .story-media,.story-beat[data-story-label="mecanum-drive"]:nth-of-type(even) .story-media{grid-column:1;grid-row:2}

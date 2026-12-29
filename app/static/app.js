@@ -55,7 +55,7 @@ function renderCourses(status='Current'){
 }
 function renderHome(){
  $$('[data-field]').forEach(n=>n.textContent=site.profile[n.dataset.field]||'');
- const names=site.profile.name.split(' '), heading=$('.hero h1');heading.replaceChildren(document.createTextNode(names.shift()||'Awab'),el('br'),document.createTextNode(names.join(' ')||'Yasin'),el('span','red','.'));$('.brand .side-label').replaceChildren(document.createTextNode(site.profile.name),el('small','','Engineering, connected.'));$('.side-portrait>span').replaceChildren(document.createTextNode(site.profile.name),el('small','',site.profile.role));
+ const names=site.profile.name.split(' '), heading=$('.hero h1');heading.replaceChildren(document.createTextNode(names.shift()||'Awab'),el('br'),document.createTextNode(names.join(' ')||'Yasin'),el('span','red','.'));$('.side-portrait>span').replaceChildren(document.createTextNode(site.profile.name),el('small','',site.profile.role));
  $$('[data-portrait],.side-portrait img').forEach(n=>n.src=asset(site.profile.portrait));
  $$('[data-social]').forEach(n=>{n.href=site.profile[n.dataset.social]||'#';if(!site.profile[n.dataset.social])n.hidden=true});
  const email=$('[data-email]');email.textContent=site.profile.email;email.href='mailto:'+site.profile.email;
@@ -117,7 +117,9 @@ async function renderProject(id){
   const wideCaption=['power','control'].includes(section.dataset.storyLabel);
   for(const media of beat.additional_images||[]){const item=el('div','story-extra-media'),open=link('',asset(media.image),'story-image-link'),img=el('img');open.target='_blank';open.rel='noreferrer';open.setAttribute('aria-label',`Open full-size image: ${media.alt||media.caption}`);img.src=asset(media.image);img.alt=media.alt||media.caption;img.loading='lazy';open.append(img);item.append(open);if(!wideCaption)item.append(el('p','media-label',media.caption||''));figure.append(item)}
   if(wideCaption&&beat.additional_images?.length)figure.append(el('p','media-label media-label-wide',beat.additional_images.map(media=>media.caption).filter(Boolean).join(' · ')));
-  if(beat.credit)figure.append(el('figcaption','',beat.credit+(beat.image?' · Open full size ↗':'')));section.append(figure,copy);article.append(section)
+  if(beat.credit)figure.append(el('figcaption','',beat.credit+(beat.image?' · Open full size ↗':'')));
+  if(section.dataset.storyLabel==='mecanum-drive')section.append(copy,figure);else section.append(figure,copy);
+  article.append(section)
  }}
  function renderFabrication(fabrication){
   const section=el('section','case-section fabrication-study reveal');section.id='case-fabrication';
@@ -134,12 +136,12 @@ async function renderProject(id){
  if(p.model){const section=el('section','case-section');section.append(el('h2','','Explore the assembly'));const mount=el('div','model-mount');section.append(mount);article.append(section);const {modelViewer}=await import('./experiments.js');modelViewer(mount,asset(p.model))}
  if(p.explorer){const section=el('section','case-section graduation-case');section.id='case-explorer';section.append(el('p','eyebrow','INTERACTIVE ASSEMBLY'),el('h2','','Every part has a place.'),el('p','','Select each component to compare its 3D position with the real build. The sloped bumper is the front.'));const mount=el('div','graduation-explorer');section.append(mount);article.insertBefore(section,article.querySelector('.story-beat'));
   if(!document.getElementById('graduation-explorer-style')){const css=el('link');css.id='graduation-explorer-style';css.rel='stylesheet';css.href=asset('/static/graduation/embedded.css?v=6');document.head.append(css)}
-  const response=await fetch(asset(p.explorer)+'?v=7');if(!response.ok)throw Error('Unable to load the robot showcase.');
+  const response=await fetch(asset(p.explorer)+'?v=8');if(!response.ok)throw Error('Unable to load the robot showcase.');
   const source=new DOMParser().parseFromString(await response.text(),'text/html');
   const placement=source.querySelector('#placement'),motion=source.querySelector('#motion');if(!placement||!motion)throw Error('The robot showcase is incomplete.');mount.append(document.importNode(placement,true));
   appendBeats(story.slice(firstBreak,firstBreak+1),firstBreak);
   const motionSection=el('section','case-section graduation-case motion-case');motionSection.id='case-motion';motionSection.append(el('p','eyebrow',`${String(firstBreak+1).padStart(2,'0')} / MECANUM DRIVE · INTERACTIVE STUDY`),el('h2','','Move the whole robot in every direction.'),el('p','','Scroll through paired movements and watch the assembled robot, wheel commands and path change together. The sloped bumper points forward.'));const motionMount=el('div','graduation-explorer');motionMount.append(document.importNode(motion,true));motionSection.append(motionMount);article.append(motionSection);
-  await import('./graduation/robot-3d.js?v=4');await import('./graduation/explorer-ui.js?v=7');
+  await import('./graduation/robot-3d.js?v=4');await import('./graduation/explorer-ui.js?v=8');
  }
  if(p.enable_demo){const section=el('section','case-section');section.append(el('h2','','Try the motion'),el('p','','Illustrative differential-drive model. Ideal motion, no slip or collision physics; this is not measured project performance.'));const mount=el('div');section.append(mount);article.append(section);const {driveDemo}=await import('./experiments.js');driveDemo(mount)}
  appendBeats(story.slice(p.explorer?firstBreak+1:firstBreak),p.explorer?firstBreak+1:firstBreak);
