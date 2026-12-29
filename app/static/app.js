@@ -1,5 +1,5 @@
 import {setupContact} from './contact.js?v=6';
-import {transitionTheme} from './motion.js?v=5';
+import {transitionTheme} from './motion.js?v=6';
 import {handwriting} from './handwriting.js?v=7';
 const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const base=document.body.dataset.base||'', isStatic=document.body.dataset.static==='true',preview=location.pathname.endsWith('/preview');
@@ -10,14 +10,17 @@ function el(tag,className,text){const n=document.createElement(tag);if(className
 function link(text,href,className='text-link'){const a=el('a',className,text);a.href=href;return a}
 let site,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let theme;try{theme=localStorage.getItem('portfolio-theme')}catch{}if(!theme)theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-function setTheme(){document.documentElement.dataset.theme=theme;$('.theme-toggle').setAttribute('aria-label',`Switch to ${theme==='light'?'dark':'light'} mode`);$('meta[name=theme-color]').content=theme==='light'?'#f7f7f5':'#1e1e1e'}setTheme();
+function setTheme(){document.documentElement.dataset.theme=theme;$('.theme-toggle').setAttribute('aria-label',`Current theme: ${theme==='light'?'Light':'Dark'} mode. Switch to ${theme==='light'?'dark':'light'} mode`);$('.theme-label').textContent=`${theme==='light'?'Light':'Dark'} mode`;$('meta[name=theme-color]').content=theme==='light'?'#f7f7f5':'#1e1e1e'}setTheme();
 $('.theme-toggle').onclick=()=>{theme=theme==='light'?'dark':'light';try{localStorage.setItem('portfolio-theme',theme)}catch{}transitionTheme($('.theme-toggle'),setTheme)};
-const sidebar=$('.sidebar'),pin=$('.sidebar-pin');function syncNavigation(){sidebar.inert=matchMedia('(max-width:760px)').matches&&!sidebar.classList.contains('pinned')}syncNavigation();window.addEventListener('resize',syncNavigation);pin.onclick=()=>{const open=sidebar.classList.toggle('pinned');syncNavigation();pin.setAttribute('aria-expanded',open);pin.setAttribute('aria-label',open?'Minimize navigation':'Keep navigation expanded')};
-const mobile=el('button','mobile-menu','☰');mobile.setAttribute('aria-label','Open navigation');mobile.setAttribute('aria-expanded','false');document.body.append(mobile);mobile.onclick=()=>{pin.click();mobile.setAttribute('aria-expanded',sidebar.classList.contains('pinned'));mobile.setAttribute('aria-label',sidebar.classList.contains('pinned')?'Close navigation':'Open navigation')};
+const sidebar=$('.sidebar'),mobile=el('button','mobile-menu');sidebar.id='site-sidebar';mobile.type='button';mobile.innerHTML='<span></span><span></span><span></span>';mobile.setAttribute('aria-controls','site-sidebar');document.body.append(mobile);
+function setMobileNavigation(open){sidebar.classList.toggle('open',open);document.body.classList.toggle('nav-open',open);sidebar.inert=matchMedia('(max-width:760px)').matches&&!open;mobile.setAttribute('aria-expanded',String(open));mobile.setAttribute('aria-label',open?'Close navigation':'Open navigation')}
+setMobileNavigation(false);mobile.onclick=()=>setMobileNavigation(!sidebar.classList.contains('open'));
+window.addEventListener('resize',()=>{if(innerWidth>760&&sidebar.classList.contains('open'))setMobileNavigation(false);else sidebar.inert=innerWidth<=760&&!sidebar.classList.contains('open')});
 const mobileStyle=document.createElement('style');mobileStyle.textContent='@media(min-width:761px){.mobile-menu{display:none}}';document.head.append(mobileStyle);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){sidebar.classList.remove('pinned');syncNavigation();pin.setAttribute('aria-expanded','false');mobile.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMobileNavigation(false)});
+document.addEventListener('pointerdown',e=>{if(sidebar.classList.contains('open')&&!sidebar.contains(e.target)&&!mobile.contains(e.target))setMobileNavigation(false)});
 $$('a[href^="/#"]').forEach(a=>a.href=localUrl(a.hash.slice(1)));
-$$('.sidebar nav a').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=760){sidebar.classList.remove('pinned');syncNavigation();pin.setAttribute('aria-expanded','false');mobile.setAttribute('aria-expanded','false')}}));
+$$('.sidebar nav a').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=760)setMobileNavigation(false)}));
 function observe(){
  const io=new IntersectionObserver(entries=>entries.forEach(e=>{e.target.classList.toggle('is-visible',e.isIntersecting)}),{threshold:.07});$$('.reveal').forEach(n=>io.observe(n));
  const navObserver=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){$$('[data-section]').forEach(a=>{const active=a.dataset.section===e.target.id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}},{rootMargin:'-20% 0px -55% 0px'});$$('main section[id]').forEach(n=>navObserver.observe(n));

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {setupAssemblyScroll,transitionTheme,themeSweepFrames} from '../app/static/motion.js';
+import {setupAssemblyScroll,transitionTheme} from '../app/static/motion.js';
 import {handwriting} from '../app/static/handwriting.js';
 
 test('assembly separates with scroll, recombines, and has a reduced-motion still',()=>{
@@ -56,34 +56,21 @@ test('Submitted uses the normal cadence and draws the smile afterward on each en
  advance(4300);assert.equal(complete,2);control.destroy();
 });
 
-for(const interrupted of [false,true])test(`direct theme animation ignores Reduce Motion and cleans up (interrupted: ${interrupted})`,async()=>{
- let theme='light',mounted=[],created=[],draw;
- globalThis.innerWidth=1000;globalThis.innerHeight=800;globalThis.scrollY=350;globalThis.scrollX=0;
- globalThis.matchMedia=()=>({matches:true});
- globalThis.requestAnimationFrame=cb=>{if(interrupted)throw Error('Animation interrupted');draw=cb};
- globalThis.getComputedStyle=()=>({*[Symbol.iterator](){yield '--paper'},getPropertyValue:()=>theme,backgroundColor:theme,color:theme});
- const body={cloneNode:()=>({style:{cssText:''},querySelectorAll:()=>[]}),append(...frames){mounted.push(...frames)}};
- globalThis.document={body,documentElement:{},startViewTransition(){throw Error('Must not use native transitions')},createElement:()=>{
-  const frame={style:{setProperty(){}},setAttribute(){},append(){},remove(){mounted=mounted.filter(x=>x!==frame)}};created.push(frame);return frame
- }};
- const button={disabled:false,getBoundingClientRect:()=>({left:30,top:700,width:230,height:40}),querySelector:()=>({getBoundingClientRect:()=>({left:30,top:700,width:40,height:40})})};
- const running=transitionTheme(button,()=>theme='dark',true);
- if(!interrupted){
-  assert.equal(mounted.length,2);assert.equal(button.disabled,true);
-  draw(1000);assert.equal(created[1].style.clipPath,'circle(0px at 50px 720px)');
-  draw(1310);assert.notEqual(created[1].style.clipPath,'circle(0px at 50px 720px)');assert.equal(button.disabled,true);
-  draw(1620);
- }
- await running;
- assert.equal(created[0].style.backgroundColor,'light');assert.equal(created[1].style.backgroundColor,'dark');
- assert.equal(created[0].inert,true);assert.equal(created[1].inert,true);
- assert.equal(theme,'dark');assert.equal(mounted.length,0);assert.equal(button.disabled,false);
+test('theme reveal switches once and unlocks the control',async()=>{
+ let updates=0,finish;
+ const classes=new Set();
+ globalThis.document={documentElement:{classList:{add:x=>classes.add(x),remove:x=>classes.delete(x)}},startViewTransition(update){update();return {finished:new Promise(resolve=>finish=resolve)}}};
+ const button={disabled:false};
+ const running=transitionTheme(button,()=>updates++,false);
+ assert.equal(updates,1);assert.equal(button.disabled,true);
+ finish();await running;
+ assert.equal(button.disabled,false);assert.equal(classes.size,0);
 });
 
-test('theme circle covers every corner from desktop and mobile icon positions',()=>{
- for(const [w,h,x,y] of [[1200,860,39,760],[390,844,40,710],[860,390,800,30]]){
-  const frames=themeSweepFrames(w,h,{x,y}),end=frames.at(-1),radius=Number(end.clipPath.match(/circle\(([^p]+)/)[1]);
-  for(const [cx,cy] of [[0,0],[w,0],[0,h],[w,h]])assert.ok(radius>=Math.hypot(cx-x,cy-y));
-  assert.ok(frames.every(frame=>frame.clipPath.endsWith(`at ${x}px ${y}px)`)));
- }
+test('reduced motion changes theme without an animated transition',async()=>{
+ let updates=0;
+ globalThis.document={documentElement:{classList:{remove(){} }},startViewTransition(){throw Error('Animation should be skipped')}};
+ const button={disabled:false};
+ await transitionTheme(button,()=>updates++,true);
+ assert.equal(updates,1);assert.equal(button.disabled,false);
 });
