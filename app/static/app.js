@@ -18,7 +18,6 @@ const mobileStyle=document.createElement('style');mobileStyle.textContent='@medi
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){sidebar.classList.remove('pinned');syncNavigation();pin.setAttribute('aria-expanded','false');mobile.setAttribute('aria-expanded','false')}});
 $$('a[href^="/#"]').forEach(a=>a.href=localUrl(a.hash.slice(1)));
 $$('.sidebar nav a').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=760){sidebar.classList.remove('pinned');syncNavigation();pin.setAttribute('aria-expanded','false');mobile.setAttribute('aria-expanded','false')}}));
-$$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
 function observe(){
  const io=new IntersectionObserver(entries=>entries.forEach(e=>{e.target.classList.toggle('is-visible',e.isIntersecting)}),{threshold:.07});$$('.reveal').forEach(n=>io.observe(n));
  const navObserver=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){$$('[data-section]').forEach(a=>{const active=a.dataset.section===e.target.id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}},{rootMargin:'-20% 0px -55% 0px'});$$('main section[id]').forEach(n=>navObserver.observe(n));
@@ -53,8 +52,7 @@ function renderCourses(status='Current'){
 }
 function renderHome(){
  $$('[data-field]').forEach(n=>n.textContent=site.profile[n.dataset.field]||'');
- const names=site.profile.name.split(' '), heading=$('.hero h1');heading.replaceChildren(document.createTextNode(names.shift()||'Awab'),el('br'),document.createTextNode(names.join(' ')||'Yasin'),el('span','red','.'));$('.footer-name').replaceChildren(document.createTextNode(site.profile.name),el('span','red','.'));$('.brand .side-label').replaceChildren(document.createTextNode(site.profile.name),el('small','','Engineering, connected.'));$('.side-portrait>span').replaceChildren(document.createTextNode(site.profile.name),el('small','',site.profile.role));$('[data-employment]').textContent=`${site.profile.role} · ${site.profile.organization}`;
- $('.hero .eyebrow').lastChild.textContent=` ${site.profile.role} · ${site.profile.organization}`;
+ const names=site.profile.name.split(' '), heading=$('.hero h1');heading.replaceChildren(document.createTextNode(names.shift()||'Awab'),el('br'),document.createTextNode(names.join(' ')||'Yasin'),el('span','red','.'));$('.brand .side-label').replaceChildren(document.createTextNode(site.profile.name),el('small','','Engineering, connected.'));$('.side-portrait>span').replaceChildren(document.createTextNode(site.profile.name),el('small','',site.profile.role));$('[data-employment]').textContent=`${site.profile.role} · ${site.profile.organization}`;
  $$('[data-portrait],.side-portrait img').forEach(n=>n.src=asset(site.profile.portrait));
  $$('[data-social]').forEach(n=>{n.href=site.profile[n.dataset.social]||'#';if(!site.profile[n.dataset.social])n.hidden=true});
  const email=$('[data-email]');email.textContent=site.profile.email;email.href='mailto:'+site.profile.email;

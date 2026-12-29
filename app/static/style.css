@@ -187,3 +187,22 @@ mark{background-size:0 48%;background-position:0 92%}
 .charging-label-lidar{top:12%;left:9%}
 .charging-label-battery{top:11%;left:68%}
 @media(max-width:760px){.charging-media{grid-template-columns:1fr;gap:20px}.charging-media .charging-port{max-width:560px;margin:auto}.charging-label{font-size:clamp(11px,3vw,14px)}}
+
+/* Keep the home and footer composition quiet while giving the work its own focus. */
+.role-row{min-height:88px}
+.hero-writing{width:min(75%,390px)}
+.about-method{margin-top:30px;padding-top:25px;border-top:1px solid var(--line)}
+.about-method h3{font-size:clamp(21px,2vw,27px);letter-spacing:-.04em;margin:0 0 10px}
+.about-method p{max-width:580px;color:var(--muted);font-size:16px;line-height:1.7;margin:0}
+.assembly-story{height:145svh}
+.assembly-sticky{grid-template-columns:1fr}
+.assembly-stage{width:min(100%,820px);margin-inline:auto}
+.project-process{position:relative;padding-bottom:19px}
+.project-process mark{background-size:0 43%;background-position:0 94%;transition:background-size 1.15s .25s}
+#projects.is-visible .project-process mark{background-size:100% 43%}
+.project-process::after{content:"";position:absolute;left:0;bottom:0;width:48%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1) .4s}
+#projects.is-visible .project-process::after{transform:scaleX(1)}
+.footer{padding:64px 5vw 74px}
+.footer .signature-wrap{margin:0 auto;max-width:330px}
+@media(max-width:760px){.assembly-story{height:135svh}.assembly-sticky{gap:0}.footer{padding:58px 6vw 86px}}
+@media(prefers-reduced-motion:reduce){.assembly-story{height:auto}.project-process mark{background-size:100% 43%;transition:none}.project-process::after{transform:scaleX(1);transition:none}}
