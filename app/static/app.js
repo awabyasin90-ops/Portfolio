@@ -87,7 +87,7 @@ async function renderProject(id){
  }
  const firstBreak=p.explorer?4:story.length;
  if(p.system_showcase){const section=el('section','case-section system-case');section.id='case-explorer';section.append(el('p','eyebrow','INTERACTIVE DESIGN STUDY'),el('h2','','From sensing to a safe command.'));const mount=el('div','tekno-showcase');section.append(mount);article.append(section);
-  if(!document.getElementById('tekno-showcase-style')){const css=el('link');css.id='tekno-showcase-style';css.rel='stylesheet';css.href=asset('/static/tekno/embedded.css?v=2');document.head.append(css)}
+  if(!document.getElementById('tekno-showcase-style')){const css=el('link');css.id='tekno-showcase-style';css.rel='stylesheet';css.href=asset('/static/tekno/embedded.css?v=3');document.head.append(css)}
   const {mountTeknoShowcase}=await import('./tekno/explorer.js?v=2');mountTeknoShowcase(mount);
  }
  if(p.fabrication){appendBeats(story.slice(0,1),0);renderFabrication(p.fabrication);appendBeats(story.slice(1,firstBreak),1)}else appendBeats(story.slice(0,firstBreak),0);
