@@ -127,7 +127,7 @@ const directionGlyphs=['↑','↓','←','→','↖','↗','↙','↘','⤴','�
 modes.forEach((m,i)=>{
  const b=document.createElement('button');b.textContent=m.name;b.type='button';b.setAttribute('aria-pressed','false');
  b.onclick=()=>{selectMode(i);document.getElementById('motion-step-'+i).scrollIntoView({behavior:'smooth',block:'center'})};
- choices.append(b);
+ choices?.append(b);
  const step=document.createElement('article');step.className='motion-step';step.id='motion-step-'+i;step.dataset.mode=i;
  step.innerHTML=`<div class="eyebrow">${String(i+1).padStart(2,'0')} / ${modes.length}</div><h3>${m.name}</h3><p>${m.description}</p>`;
  story.append(step);
@@ -139,7 +139,7 @@ function selectMode(i){
  fromIndex=index;index=i;previous=current.slice();target=mix(modes[i]);transitionAt=performance.now();
  document.getElementById('motion-title').textContent=modes[i].name;
  const direction=document.getElementById('motion-direction');direction.querySelector('span').textContent=directionGlyphs[i];direction.querySelector('strong').textContent=modes[i].name;
- [...choices.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ if(choices)[...choices.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
  [...story.children].forEach((e,j)=>e.classList.toggle('active',i===j));
  window.dispatchEvent(new CustomEvent('robot-mode-start',{detail:{index:i,mode:modes[i],speeds:target}}));
 }
@@ -174,7 +174,7 @@ function updateUi(now){
  window.robotMotion={mode:modes[index],speeds:current,index,blend};
  renderInset(blend);requestAnimationFrame(updateUi);
 }
-selectMode(0);[...story.children][0].classList.add('active');choices.children[0].setAttribute('aria-pressed','true');
+selectMode(0);[...story.children][0].classList.add('active');if(choices)choices.children[0].setAttribute('aria-pressed','true');
 requestAnimationFrame(updateUi);
 const observer=new IntersectionObserver(entries=>{
  for(const e of entries)if(e.isIntersecting)selectMode(Number(e.target.dataset.mode))

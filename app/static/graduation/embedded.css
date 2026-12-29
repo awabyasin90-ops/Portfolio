@@ -56,3 +56,15 @@
 .graduation-explorer .motion-wheel-arrows span:nth-child(even){justify-self:end}
 .graduation-explorer .motion-viewport-wrap.is-orbiting .motion-wheel-arrows{opacity:0}
 @media(max-width:600px){.graduation-explorer .motion-wheel-arrows{padding:28px 5px 15px}.graduation-explorer .motion-wheel-arrows span{font-size:10px;padding:3px 4px}}
+
+/* Keep the assembly controls legible in either portfolio theme. */
+:root:not([data-theme=dark]) .graduation-explorer{--line:#d5d2cc;--muted:#52585a;--accent:#af3843;background:#f8f7f2;color:#202326;border-color:#d3d1cc}
+:root:not([data-theme=dark]) .graduation-explorer .card{background:#fffefa;border-color:#d5d2cc}
+:root:not([data-theme=dark]) .graduation-explorer :is(.part-groups,.view-buttons,.tabs) button{background:#f1efe9;color:#202326;border-color:#c7c4bd}
+:root:not([data-theme=dark]) .graduation-explorer :is(.part-groups,.tabs) button[aria-pressed=true],:root:not([data-theme=dark]) .graduation-explorer .tabs button[aria-selected=true]{background:#202326;color:#fffefa;border-color:#202326}
+:root:not([data-theme=dark]) .graduation-explorer .photo{background:#eae8e1}
+:root:not([data-theme=dark]) .graduation-explorer .photo .focus{fill:#ba3c4933;stroke:#ba3c49}
+:root:not([data-theme=dark]) .graduation-explorer .tag{background:#f4dedf;color:#842935}
+:root:not([data-theme=dark]) .graduation-explorer .assembly-telemetry{background:#f5f3ee;border-color:#d5d2cc}
+:root:not([data-theme=dark]) .graduation-explorer .assembly-map span{color:#53575a;border-color:#c7c4bd}
+:root:not([data-theme=dark]) .graduation-explorer .assembly-map span.active{color:#842935;border-color:#ba3c49}

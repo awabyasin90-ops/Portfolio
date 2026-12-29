@@ -348,7 +348,9 @@
       "provider": "Packt · Coursera",
       "date": "Feb 2026",
       "status": "Completed",
-      "url": "https://coursera.org/verify/ESWWXAYP9EWJ"
+      "url": "https://coursera.org/verify/ESWWXAYP9EWJ",
+      "image": "/static/courses/self-driving-car-specialization-certificate.jpg",
+      "image_alt": "Packt and Coursera certificate for the completed Self-Driving Car Specialization Course"
     },
     {
       "id": "intro-ai-engineering",
@@ -356,7 +358,9 @@
       "provider": "Scrimba · Coursera",
       "date": "Oct 2025",
       "status": "Completed",
-      "url": "https://coursera.org/verify/APSDARYOTXYP"
+      "url": "https://coursera.org/verify/APSDARYOTXYP",
+      "image": "/static/courses/intro-ai-engineering-certificate.jpg",
+      "image_alt": "Scrimba and Coursera certificate for the completed Intro to AI Engineering course"
     }
   ],
   "settings": {
