@@ -194,6 +194,9 @@ mark{background-size:0 48%;background-position:0 92%}
 .about-method{margin-top:30px;padding-top:25px;border-top:1px solid var(--line)}
 .about-method h3{font-size:clamp(21px,2vw,27px);letter-spacing:-.04em;margin:0 0 10px}
 .about-method p{max-width:580px;color:var(--muted);font-size:16px;line-height:1.7;margin:0}
+.about-tags{align-items:flex-start;gap:10px}
+.about-tag-column{display:flex;flex-direction:column;align-items:center;gap:10px}
+.about-tag-column span{white-space:nowrap}
 .assembly-story{height:145svh}
 .assembly-sticky{grid-template-columns:1fr}
 .assembly-stage{width:min(100%,820px);margin-inline:auto}
@@ -204,5 +207,7 @@ mark{background-size:0 48%;background-position:0 92%}
 #projects.is-visible .project-process::after{transform:scaleX(1)}
 .footer{padding:64px 5vw 74px}
 .footer .signature-wrap{margin:0 auto;max-width:330px}
+.footer-copyright{text-align:center;color:var(--muted);font-size:11px;margin:30px 0 0}
+.case-closing{padding-top:30px}
 @media(max-width:760px){.assembly-story{height:135svh}.assembly-sticky{gap:0}.footer{padding:58px 6vw 86px}}
 @media(prefers-reduced-motion:reduce){.assembly-story{height:auto}.project-process mark{background-size:100% 43%;transition:none}.project-process::after{transform:scaleX(1);transition:none}}

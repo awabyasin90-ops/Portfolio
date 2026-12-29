@@ -1,5 +1,5 @@
 import {setupContact} from './contact.js?v=6';
-import {transitionTheme,setupAssemblyScroll} from './motion.js?v=5';
+import {transitionTheme} from './motion.js?v=5';
 import {handwriting} from './handwriting.js?v=7';
 const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const base=document.body.dataset.base||'', isStatic=document.body.dataset.static==='true',preview=location.pathname.endsWith('/preview');
@@ -52,7 +52,7 @@ function renderCourses(status='Current'){
 }
 function renderHome(){
  $$('[data-field]').forEach(n=>n.textContent=site.profile[n.dataset.field]||'');
- const names=site.profile.name.split(' '), heading=$('.hero h1');heading.replaceChildren(document.createTextNode(names.shift()||'Awab'),el('br'),document.createTextNode(names.join(' ')||'Yasin'),el('span','red','.'));$('.brand .side-label').replaceChildren(document.createTextNode(site.profile.name),el('small','','Engineering, connected.'));$('.side-portrait>span').replaceChildren(document.createTextNode(site.profile.name),el('small','',site.profile.role));$('[data-employment]').textContent=`${site.profile.role} · ${site.profile.organization}`;
+ const names=site.profile.name.split(' '), heading=$('.hero h1');heading.replaceChildren(document.createTextNode(names.shift()||'Awab'),el('br'),document.createTextNode(names.join(' ')||'Yasin'),el('span','red','.'));$('.brand .side-label').replaceChildren(document.createTextNode(site.profile.name),el('small','','Engineering, connected.'));$('.side-portrait>span').replaceChildren(document.createTextNode(site.profile.name),el('small','',site.profile.role));
  $$('[data-portrait],.side-portrait img').forEach(n=>n.src=asset(site.profile.portrait));
  $$('[data-social]').forEach(n=>{n.href=site.profile[n.dataset.social]||'#';if(!site.profile[n.dataset.social])n.hidden=true});
  const email=$('[data-email]');email.textContent=site.profile.email;email.href='mailto:'+site.profile.email;
@@ -64,7 +64,6 @@ function renderHome(){
  for(const name of ['skills','courses'])if(site.settings[`show_${name}`]===false){$('#'+name).hidden=true;$$(`[data-section=${name}]`).forEach(n=>n.hidden=true)}
  $('#contact-form').hidden=site.settings.contact_form===false;
  setupContact($('#contact-form'),site.profile,{isStatic});
- setupAssemblyScroll($('.assembly-story'),reduced);
 }
 const chapters=[['problem','Why this project exists'],['research','Research & reasoning'],['design','Design & build'],['architecture','System architecture'],['simulation','Simulation & experiments'],['results','Results & validation'],['operation','Using the system'],['reflection','Lessons & next iteration']];
 async function renderProject(id){
@@ -137,7 +136,8 @@ async function renderProject(id){
  if(p.notes?.length){const section=el('section','case-section');section.append(el('h2','','Field notes'));for(const note of p.notes){const d=el('details','notes-disclosure');d.append(el('summary','',note.title),el('p','',note.body));section.append(d)}article.append(section)}
  if(p.gallery?.length&&!story.length){const section=el('section','case-section');section.append(el('h2','','Media & working views'));const grid=el('div','case-gallery');for(const media of p.gallery){const fig=el('figure'),img=el('img');img.src=asset(media.image);img.alt=media.caption||p.title;img.loading='lazy';fig.append(img,el('figcaption','',media.caption));grid.append(fig)}section.append(grid);article.append(section)}
  if(p.document){const section=el('section','case-section');section.append(el('h2','','Drawings & documentation'),el('p','','Open the document to inspect drawings, dimensions and technical notes.'));const a=link('Open document',asset(p.document),'button');a.target='_blank';a.rel='noreferrer';section.append(a);article.append(section)}
- if(p.github){const a=link('View repository',p.github,'button');a.target='_blank';a.rel='noreferrer';article.append(a)}article.append(el('div','case-section'),link('Let’s talk about this project',localUrl('contact'),'button solid'));
+ if(p.github){const a=link('View repository',p.github,'button');a.target='_blank';a.rel='noreferrer';article.append(a)}
+ const closing=el('div','case-closing');closing.append(link('Let’s talk about this project',localUrl('contact'),'button solid'));article.append(closing);
 }
 try{
  const contentVersion=new URL(import.meta.url).searchParams.get('v')||'1';
