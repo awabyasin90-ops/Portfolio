@@ -152,9 +152,9 @@ def public_site():return published_content()
 def get_content(row=Depends(admin)):return json.loads(setting('draft'))
 
 BUNDLED_IMAGE_ASSETS={'/static/awab-yasin.webp','/static/tekno/software-study.gif','/static/tekno/decision-lab.gif'}
-for evidence_dir in ('graduation/evidence','tekno/evidence'):
+for evidence_dir in ('graduation/evidence','tekno/evidence','courses'):
     for evidence_file in (ROOT/'app'/'static'/evidence_dir).rglob('*'):
-        if evidence_file.is_file() and evidence_file.suffix in {'.webp','.mp4'}:
+        if evidence_file.is_file() and evidence_file.suffix.lower() in {'.webp','.png','.jpg','.jpeg','.mp4'}:
             BUNDLED_IMAGE_ASSETS.add('/static/'+evidence_dir+'/'+str(evidence_file.relative_to(ROOT/'app'/'static'/evidence_dir)))
 def valid_link(value):
     if not value:return True

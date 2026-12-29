@@ -125,3 +125,41 @@ body{line-height:1.58}
 .story-beat[data-story-label="controlled-vision-test"] .story-media{grid-template-columns:1fr;align-items:center}
 .story-beat[data-story-label="controlled-vision-test"] .story-media img{background:#f6f7f7}
 @media(max-width:680px){.story-beat[data-story-label="power"] .story-media,.story-beat[data-story-label="control"] .story-media,.story-beat[data-story-label="controlled-vision-test"] .story-media{display:flex;flex-direction:column}.story-extra-media{width:100%}}
+
+/* Keep the charging port and the two live Foxglove readings identifiable at every size. */
+.featured-course{display:grid;grid-template-columns:minmax(0,1fr);gap:25px;align-items:start;padding:28px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-top:16px}
+.featured-course-image{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border:1px solid var(--line);border-radius:9px;background:#fff}
+.featured-course-copy{min-width:0}
+.featured-course-kicker{color:var(--red)!important;font-size:12px!important;font-weight:800;letter-spacing:.13em;margin:0 0 12px!important}
+.featured-course h3{font-size:clamp(27px,3vw,39px);line-height:1.13;letter-spacing:-.045em;margin:0 0 15px}
+.featured-course-copy>p:not(.featured-course-kicker){font-size:15px;line-height:1.55}
+.featured-course-copy>.text-link{display:inline-block;margin-top:27px}
+.course-progress{margin-top:30px}
+.course-progress-heading{display:flex;justify-content:space-between;gap:12px;margin-bottom:11px;font-size:14px;color:var(--muted)}
+.course-progress-heading strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.course-progress-track{height:12px;overflow:hidden;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
+.course-progress-fill{position:relative;display:block;height:100%;width:var(--course-progress);border-radius:inherit;background:linear-gradient(90deg,var(--red),#ffa176);animation:course-progress-reveal 1.8s cubic-bezier(.2,.7,.2,1) both}
+.course-progress-fill:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 25%,#ffffffa8 50%,transparent 75%);transform:translateX(-100%);animation:course-progress-sheen 3s ease-in-out 1.8s infinite}
+@keyframes course-progress-reveal{from{width:0}to{width:var(--course-progress)}}
+@keyframes course-progress-sheen{0%,30%{transform:translateX(-100%)}75%,100%{transform:translateX(100%)}}
+@media(max-width:850px){.featured-course{grid-template-columns:1fr;gap:22px}.featured-course-image{max-height:none}}
+@media(max-width:600px){.featured-course{padding:18px}.featured-course h3{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.course-progress-fill,.course-progress-fill:after{animation:none}}
+.story-beat.charging-story,.story-beat.charging-story:nth-of-type(even){grid-template-columns:minmax(0,1fr);gap:26px;align-items:start}
+.charging-story .story-copy,.story-beat.charging-story:nth-of-type(even) .story-copy{grid-column:1;grid-row:1;max-width:950px;padding:0}
+.charging-story .story-media,.story-beat.charging-story:nth-of-type(even) .story-media{grid-column:1;grid-row:2}
+.charging-story .story-copy h2{max-width:950px}
+.charging-media{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:16px;align-items:start}
+.charging-media .story-image-link,.charging-media .secondary-image{position:relative;display:block;min-width:0;margin:0;overflow:hidden;border-radius:6px;background:#11181a}
+.charging-media .story-image-link img{display:block;width:100%;height:auto;max-height:none;border-radius:0}
+.charging-media figcaption{grid-column:1/-1}
+.charging-overlay{position:absolute;inset:0;display:block;pointer-events:none}
+.charging-overlay svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 3px #000b)}
+.charging-overlay .callout-line{fill:none;stroke:#ff7785;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.charging-dashboard .callout-line{stroke-width:6}
+.charging-overlay .callout-target{fill:#ff778533;stroke:#fff;stroke-width:4}
+.charging-label{position:absolute;display:block;max-width:38%;padding:6px 9px;border:1px solid #ff7785;border-radius:5px;background:#11181aeb;color:#fff;font-size:clamp(10px,1.05vw,14px);font-weight:800;line-height:1.15;letter-spacing:.01em;box-shadow:0 2px 12px #0008}
+.charging-label-port{top:59%;left:55%}
+.charging-label-lidar{top:12%;left:9%}
+.charging-label-battery{top:11%;left:68%}
+@media(max-width:760px){.charging-media{grid-template-columns:1fr;gap:20px}.charging-media .charging-port{max-width:560px;margin:auto}.charging-label{font-size:clamp(11px,3vw,14px)}}

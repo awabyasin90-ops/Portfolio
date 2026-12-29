@@ -35,7 +35,22 @@ function renderCourses(status='Current'){
  $$('#course-tabs button').forEach(b=>{$('span',b).textContent=site.courses.filter(c=>c.status===b.dataset.course&&c.visible!==false).length;b.setAttribute('aria-selected',b.dataset.course===status);b.tabIndex=b.dataset.course===status?0:-1});
  const list=$('#course-list');list.replaceChildren();const courses=site.courses.filter(c=>c.status===status&&c.visible!==false);
  if(!courses.length){list.append(el('p','empty-course',`No ${status.toLowerCase()} courses listed yet. This space will grow with my learning.`));return}
- for(const c of courses){const row=el('article','course-row'),body=el('div');body.append(el('h3','',c.title),el('p','',[c.provider,c.date].filter(Boolean).join(' · ')));row.append(body);if(c.url){const a=link(status==='Completed'?'View certificate':'View course',c.url);a.target='_blank';a.rel='noreferrer';row.append(a)}list.append(row)}
+ for(const c of courses){
+  const featured=status==='Current'&&!!c.image;
+  const row=el('article',featured?'course-row featured-course':'course-row'),body=el('div',featured?'featured-course-copy':'');
+  if(featured){
+   const image=el('img','featured-course-image');image.src=asset(c.image);image.alt=c.image_alt||`${c.title} course progress`;image.loading='lazy';row.append(image);
+   body.append(el('p','featured-course-kicker','CURRENT COURSE'));
+  }
+  body.append(el('h3','',c.title),el('p','',[c.provider,c.date].filter(Boolean).join(' · ')));
+  if(featured&&Number.isFinite(Number(c.progress))){
+   const value=Math.max(0,Math.min(100,Number(c.progress))),progress=el('div','course-progress'),heading=el('div','course-progress-heading'),track=el('div','course-progress-track'),fill=el('span','course-progress-fill');
+   heading.append(el('span','','Course progress'),el('strong','',`${value}% complete`));track.setAttribute('role','progressbar');track.setAttribute('aria-label',`${c.title} completion`);track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax','100');track.setAttribute('aria-valuenow',String(value));fill.style.setProperty('--course-progress',`${value}%`);track.append(fill);progress.append(heading,track);body.append(progress);
+  }
+  row.append(body);
+  if(c.url){const a=link(status==='Completed'?'View certificate':'View course',c.url);a.target='_blank';a.rel='noreferrer';(featured?body:row).append(a)}
+  list.append(row)
+ }
 }
 function renderHome(){
  $$('[data-field]').forEach(n=>n.textContent=site.profile[n.dataset.field]||'');
@@ -68,14 +83,23 @@ async function renderProject(id){
  article.append(navigation);
  if(p.image){const figure=el('figure','case-hero-media'),img=el('img','project-cover');img.src=asset(p.image);img.alt=p.image_alt||p.title;figure.append(img);if(p.hero_caption)figure.append(el('figcaption','',p.hero_caption));article.append(figure)}
  const story=p.story||[];
+ function addChargingCallouts(open,kind){
+  open.classList.add('charging-annotated',`charging-${kind}`);
+  const overlay=el('span','charging-overlay');overlay.setAttribute('aria-hidden','true');
+  overlay.innerHTML=kind==='port'
+   ? '<svg viewBox="0 0 1200 1600" preserveAspectRatio="none"><defs><marker id="charging-port-arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#ff7785"/></marker></defs><path class="callout-line" d="M850 1010 C790 1070 700 1115 615 1130" marker-end="url(#charging-port-arrow)"/><circle class="callout-target" cx="595" cy="1137" r="18"/></svg><span class="charging-label charging-label-port">USB-C charging port</span>'
+   : '<svg viewBox="0 0 1008 662" preserveAspectRatio="none"><defs><marker id="charging-dashboard-arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#ff7785"/></marker></defs><path class="callout-line" d="M210 118 C260 142 315 178 375 204" marker-end="url(#charging-dashboard-arrow)"/><path class="callout-line" d="M820 116 C775 135 720 174 675 204" marker-end="url(#charging-dashboard-arrow)"/><circle class="callout-target" cx="383" cy="208" r="12"/><circle class="callout-target" cx="660" cy="211" r="16"/></svg><span class="charging-label charging-label-lidar">2D LiDAR points</span><span class="charging-label charging-label-battery">Live battery status</span>';
+  open.append(overlay);
+ }
  function appendBeats(beats,start){for(const [offset,beat] of beats.entries()){
   const section=el('section','story-beat reveal');section.dataset.storyLabel=(beat.label||'').toLowerCase().replace(/\s+/g,'-');if(start===0&&offset===0)section.id='case-evidence';
+  if(beat.presentation==='charging-monitoring'){section.classList.add('charging-story');section.id='case-charging'}
   const copy=el('div','story-copy');copy.append(el('p','eyebrow',`${String(start+offset+1).padStart(2,'0')} / ${beat.label||'PROJECT EVIDENCE'}`),el('h2','',beat.title),el('p','',beat.caption||''));
   if(beat.points?.length){const points=el('ul','story-points');for(const point of beat.points)points.append(el('li','',point));copy.append(points)}
-  const figure=el('figure','story-media');if(beat.image){const imageUrl=asset(beat.image),open=link('',imageUrl,'story-image-link'),img=el('img');open.target='_blank';open.rel='noreferrer';open.setAttribute('aria-label',`Open full-size image: ${beat.alt||beat.title}`);img.src=imageUrl;img.alt=beat.alt||beat.title;img.loading='lazy';open.append(img);figure.append(open)}
+  const figure=el('figure','story-media');if(beat.presentation==='charging-monitoring')figure.classList.add('charging-media');if(beat.image){const imageUrl=asset(beat.image),open=link('',imageUrl,'story-image-link'),img=el('img');open.target='_blank';open.rel='noreferrer';open.setAttribute('aria-label',`Open full-size image: ${beat.alt||beat.title}`);img.src=imageUrl;img.alt=beat.alt||beat.title;img.loading='lazy';open.append(img);if(beat.presentation==='charging-monitoring')addChargingCallouts(open,'port');figure.append(open)}
   if(beat.video){if(beat.video_label)figure.append(el('p','media-label',beat.video_label));const video=el('video');video.src=asset(beat.video);video.controls=true;video.playsInline=true;video.preload='metadata';if(beat.poster)video.poster=asset(beat.poster);video.setAttribute('aria-label',beat.video_alt||beat.alt||beat.title);figure.append(video)}
   if(beat.second_video){figure.append(el('p','media-label',beat.second_video_label||'Second recording'));const video=el('video');video.src=asset(beat.second_video);video.controls=true;video.playsInline=true;video.preload='metadata';video.setAttribute('aria-label',beat.second_video_alt||beat.title);figure.append(video)}
-  if(beat.secondary_image){const open=link('',asset(beat.secondary_image),'story-image-link secondary-image'),img=el('img');open.target='_blank';open.rel='noreferrer';img.src=asset(beat.secondary_image);img.alt=beat.secondary_alt||beat.title;img.loading='lazy';open.append(img);figure.append(open)}
+  if(beat.secondary_image){const open=link('',asset(beat.secondary_image),'story-image-link secondary-image'),img=el('img');open.target='_blank';open.rel='noreferrer';open.setAttribute('aria-label',`Open full-size image: ${beat.secondary_alt||beat.title}`);img.src=asset(beat.secondary_image);img.alt=beat.secondary_alt||beat.title;img.loading='lazy';open.append(img);if(beat.presentation==='charging-monitoring')addChargingCallouts(open,'dashboard');figure.append(open)}
   for(const media of beat.additional_images||[]){const item=el('div','story-extra-media'),open=link('',asset(media.image),'story-image-link'),img=el('img');open.target='_blank';open.rel='noreferrer';open.setAttribute('aria-label',`Open full-size image: ${media.alt||media.caption}`);img.src=asset(media.image);img.alt=media.alt||media.caption;img.loading='lazy';open.append(img);item.append(open,el('p','media-label',media.caption||''));figure.append(item)}
   if(beat.credit)figure.append(el('figcaption','',beat.credit+(beat.image?' · Open full size ↗':'')));section.append(figure,copy);article.append(section)
  }}
@@ -85,7 +109,7 @@ async function renderProject(id){
   const process=el('div','fabrication-process');for(const item of fabrication.process){const figure=el('figure','fabrication-process-item'),img=el('img');img.src=asset(item.image);img.alt=item.alt;img.loading='lazy';figure.append(img,el('figcaption','',item.caption));process.append(figure)}section.append(process);
   if(fabrication.settings)section.append(el('p','fabrication-settings',fabrication.settings));if(fabrication.note)section.append(el('p','fabrication-note',fabrication.note));article.append(section)
  }
- const firstBreak=p.explorer?4:story.length;
+ const firstBreak=p.explorer?Math.max(4,story.findIndex(beat=>beat.label==='MECANUM DRIVE')):story.length;
  if(p.system_showcase){const section=el('section','case-section system-case');section.id='case-explorer';section.append(el('p','eyebrow','INTERACTIVE DESIGN STUDY'),el('h2','','From sensing to a safe command.'));const mount=el('div','tekno-showcase');section.append(mount);article.append(section);
   if(!document.getElementById('tekno-showcase-style')){const css=el('link');css.id='tekno-showcase-style';css.rel='stylesheet';css.href=asset('/static/tekno/embedded.css?v=3');document.head.append(css)}
   const {mountTeknoShowcase}=await import('./tekno/explorer.js?v=2');mountTeknoShowcase(mount);
@@ -98,7 +122,7 @@ async function renderProject(id){
   const source=new DOMParser().parseFromString(await response.text(),'text/html');
   const placement=source.querySelector('#placement'),motion=source.querySelector('#motion');if(!placement||!motion)throw Error('The robot showcase is incomplete.');mount.append(document.importNode(placement,true));
   appendBeats(story.slice(firstBreak,firstBreak+1),firstBreak);
-  const motionSection=el('section','case-section graduation-case motion-case');motionSection.id='case-motion';motionSection.append(el('p','eyebrow','05 / MECANUM DRIVE · INTERACTIVE STUDY'),el('h2','','Move the whole robot in every direction.'),el('p','','Scroll through paired movements and watch the assembled robot, wheel commands and path change together. The sloped bumper points forward.'));const motionMount=el('div','graduation-explorer');motionMount.append(document.importNode(motion,true));motionSection.append(motionMount);article.append(motionSection);
+  const motionSection=el('section','case-section graduation-case motion-case');motionSection.id='case-motion';motionSection.append(el('p','eyebrow',`${String(firstBreak+1).padStart(2,'0')} / MECANUM DRIVE · INTERACTIVE STUDY`),el('h2','','Move the whole robot in every direction.'),el('p','','Scroll through paired movements and watch the assembled robot, wheel commands and path change together. The sloped bumper points forward.'));const motionMount=el('div','graduation-explorer');motionMount.append(document.importNode(motion,true));motionSection.append(motionMount);article.append(motionSection);
   await import('./graduation/robot-3d.js?v=4');await import('./graduation/explorer-ui.js?v=6');
  }
  if(p.enable_demo){const section=el('section','case-section');section.append(el('h2','','Try the motion'),el('p','','Illustrative differential-drive model. Ideal motion, no slip or collision physics; this is not measured project performance.'));const mount=el('div');section.append(mount);article.append(section);const {driveDemo}=await import('./experiments.js');driveDemo(mount)}
